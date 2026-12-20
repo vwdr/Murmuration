@@ -1,0 +1,4 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/flight/056-preview", "timestamp": 1797797878}
+[0.0, "o", "2026-12-20T15:17:58.712885-05:00\r\n"]
+[0.0, "o", "$ ffmpeg -v error -y -i runs/Murmuration-Flight.mp4 -vf fps=12,scale=960:540 -crf 30 -preset fast -movflags +faststart evidence/flight/preview.mp4\r\n"]
+[0.7224, "o", "Exit status 0\r\n"]

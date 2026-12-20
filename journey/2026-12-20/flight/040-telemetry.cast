@@ -1,0 +1,7 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/flight/040-telemetry", "timestamp": 1797797490}
+[0.0, "o", "2026-12-20T15:11:30.626236-05:00\r\n"]
+[0.0001, "o", "$ python mission.py\r\n"]
+[1.226, "o", "Flight, phase coherence, fitted radius (arcsec) survey11 40000 [0.94559555 0.0215648 ] 0.637524671883451\r\n"]
+[1.2261, "o", "Map cosine 0 0.3222712270393466\r\n"]
+[1.2261, "o", "Map cosine 1 -0.0018027724602226005\r\n"]
+[1.3825, "o", "Exit status 0\r\n"]

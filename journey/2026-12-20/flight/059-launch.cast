@@ -1,0 +1,7 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/flight/059-launch", "timestamp": 1797797912}
+[0.0, "o", "2026-12-20T15:18:32.887815-05:00\r\n"]
+[0.0, "o", "$ zsh Launch.command --export runs/launch-test.json\r\n"]
+[0.0289, "o", "2026-12-20T15:18:32.916584-05:00\r\n"]
+[0.029, "o", "$ python3 flight.py --export runs/launch-test.json\r\n"]
+[1.356, "o", "Exit status 0\r\n"]
+[1.3596, "o", "Exit status 0\r\n"]

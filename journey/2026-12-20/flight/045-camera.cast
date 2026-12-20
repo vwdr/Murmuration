@@ -1,0 +1,4 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/flight/045-camera", "timestamp": 1797797612}
+[0.0, "o", "2026-12-20T15:13:32.429166-05:00\r\n"]
+[0.0001, "o", "$ python -c 'from spacecraft import *; from scenery import *; cam=Camera(np.array([14.,5.,2.7]),[0,0,0],2110,(593,445),bank=-.32); im=space(cam); earth(im,cam,np.array([42164000.,0,0])); fleet(im,cam,[np.zeros(3)],1.,True).save(\"runs/shot.png\")'\r\n"]
+[0.425, "o", "Exit status 0\r\n"]

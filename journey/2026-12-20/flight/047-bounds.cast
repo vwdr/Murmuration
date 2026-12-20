@@ -1,0 +1,10 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/flight/047-bounds", "timestamp": 1797797716}
+[0.0, "o", "2026-12-20T15:15:16.960450-05:00\r\n"]
+[0.0, "o", "$ python framing.py\r\n"]
+[1.1584, "o", "camera 1 left top right bottom [ 197.  255. 1113.  825.]\r\n"]
+[1.1585, "o", "Traceback (most recent call last):\r\n"]
+[1.1585, "o", "  File \"~/Documents/ChatGPT/ISAAC/Murmuration/framing.py\", line 21, in <module>\r\n"]
+[1.1585, "o", "    assert left>5 and top>88 and right<[1590,1070,921][j] and bottom<792\r\n"]
+[1.1585, "o", "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n"]
+[1.1585, "o", "AssertionError\r\n"]
+[1.3153, "o", "Exit status 1\r\n"]

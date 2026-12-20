@@ -1,0 +1,4 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/flight/060-window", "timestamp": 1797797923}
+[0.0, "o", "2026-12-20T15:18:43.264005-05:00\r\n"]
+[0.0001, "o", "$ python -c 'import matplotlib; from console import Player,plt; from flight import Viewer,Mission; print(matplotlib.get_backend()); player=Player(Viewer(Mission())); player.fig.canvas.draw(); player.fig.savefig(\"runs/render/window.png\");plt.close(player.fig)'\r\n"]
+[1.3645, "o", "Exit status -6\r\n"]

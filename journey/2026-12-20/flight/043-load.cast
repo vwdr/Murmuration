@@ -1,0 +1,4 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/flight/043-load", "timestamp": 1797797551}
+[0.0, "o", "2026-12-20T15:12:31.322885-05:00\r\n"]
+[0.0, "o", "$ python -c 'import ctypes;ctypes.CDLL(\"./runs/render/raster.dylib\")'\r\n"]
+[0.1366, "o", "Exit status 0\r\n"]

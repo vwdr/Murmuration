@@ -1,0 +1,7 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/flight/049-framing", "timestamp": 1797797745}
+[0.0, "o", "2026-12-20T15:15:45.937257-05:00\r\n"]
+[0.0, "o", "$ python framing.py\r\n"]
+[1.2892, "o", "camera 1 left top right bottom [ 198.  269. 1117.  770.]\r\n"]
+[1.2893, "o", "camera 2 left top right bottom [248. 240. 863. 749.]\r\n"]
+[1.2893, "o", "camera 3 left top right bottom [283. 345. 768. 563.]\r\n"]
+[1.4488, "o", "Exit status 0\r\n"]

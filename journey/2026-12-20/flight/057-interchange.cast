@@ -1,0 +1,4 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/flight/057-interchange", "timestamp": 1797797909}
+[0.0, "o", "2026-12-20T15:18:29.840367-05:00\r\n"]
+[0.0, "o", "$ python transfer.py evidence/flight/flight.json.gz evidence/flight/positions.csv\r\n"]
+[0.0408, "o", "Exit status 0\r\n"]

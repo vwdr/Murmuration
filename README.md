@@ -4,6 +4,14 @@ Can a flock keep enough distance to fly together while changing its geometry fas
 
 This Python research simulator flies eight independent spacecraft for two hours. Each acts on nearby relative positions and velocities. A synthetic 1.3 mm interferometer observes an extended source behind a point lens. The experiment compares a flocking expert, imitation learning, RL and a change to the training objective. The first browser demo is preserved in archive/browser. Its transient search is outside the current physics model.
 
+## Flight replay · 20 December 2026
+
+[Watch the six-view flight](evidence/flight/preview.mp4) · [Controls and data](evidence/flight/README.md) · [Failure journal](journey/2026-12-20/flight/README.md)
+
+![Murmuration in orbit](evidence/flight/view1.png)
+
+Launch.command now starts the orbital replay. Diagnostics.command retains the original two-controller comparison. The new renderer follows a measured trajectory through spacecraft, formation, tracking and instrument views. The calibration experiment estimates station phases from a noisy point reference.
+
 ## 20 December 2026 · New survey comparison
 
 [Engineering journal](journey/2026-12-20/README.md) · [25-second encounter video](journey/2026-12-20/encounter.mp4) · [Reproduction and data](evidence/round2/README.md)
@@ -30,7 +38,7 @@ python test_sim.py
 python replay.py --models warm11 survey11 --seed 30000
 ```
 
-On the original Mac, Launch.command also recognizes the existing bird project Python environment. It launches a native Matplotlib replay with a slider and play/pause. It records terminal output locally. Use --out runs/flight.gif or --out runs/frame.png for headless output after making the runs directory. Change models or start seed to run the simulation again. Available controllers are drift, expert, and bc, cold, warm or survey followed by 11, 22 or 33. Included checkpoints require no training. Newly trained files in runs take precedence.
+On the original Mac, Diagnostics.command also recognizes the existing bird project Python environment. It launches a native Matplotlib replay with a slider and play/pause. It records terminal output locally. Use --out runs/flight.gif or --out runs/frame.png for headless output after making the runs directory. Change models or start seed to run the simulation again. Available controllers are drift, expert, and bc, cold, warm or survey followed by 11, 22 or 33. Included checkpoints require no training. Newly trained files in runs take precedence.
 
 ```sh
 python learn.py       # generate expert data, train BC, warm and cold policies

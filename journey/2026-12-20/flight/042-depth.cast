@@ -1,0 +1,4 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/flight/042-depth", "timestamp": 1797797550}
+[0.0, "o", "2026-12-20T15:12:30.860245-05:00\r\n"]
+[0.0001, "o", "$ clang++ -std=c++17 -O3 -dynamiclib raster.cpp -o runs/render/raster.dylib\r\n"]
+[0.4405, "o", "Exit status 0\r\n"]

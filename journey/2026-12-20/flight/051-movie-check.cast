@@ -1,0 +1,11 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/flight/051-movie-check", "timestamp": 1797797764}
+[0.0, "o", "2026-12-20T15:16:04.483192-05:00\r\n"]
+[0.0, "o", "$ ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=codec_name,width,height,duration,nb_read_frames runs/Murmuration.mp4\r\n"]
+[0.9996, "o", "[STREAM]\r\n"]
+[0.9997, "o", "codec_name=h264\r\n"]
+[0.9997, "o", "width=1600\r\n"]
+[0.9998, "o", "height=900\r\n"]
+[0.9998, "o", "duration=46.000000\r\n"]
+[0.9998, "o", "nb_read_frames=920\r\n"]
+[0.9998, "o", "[/STREAM]\r\n"]
+[1.0003, "o", "Exit status 0\r\n"]

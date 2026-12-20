@@ -1,5 +1,7 @@
 # Engineering journal · 20 December 2026
 
+[20 December 2026 · Session 3 — flight views, phase recovery and native window failure](2026-12-20/flight/README.md)
+
 [20 December 2026 · Session 2 — matched RL, failed close approach, lens measurement and model mismatch](2026-12-20/README.md)
 
 ## Session 1 · Initial simulator

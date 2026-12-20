@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Murmuration · Observatory</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080e16;color:#f2f6f8;font:15px system-ui;--mint:#80efcf;--line:#253340}
+main{max-width:1210px;margin:auto;padding:28px 4%}header,nav,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}header{border-bottom:1px solid var(--line);padding-bottom:19px}
+strong{font-size:20px;letter-spacing:-.7px}strong span{color:var(--mint);margin-right:12px}
+small,label,b{font:11px ui-monospace,monospace;letter-spacing:1.3px;text-transform:uppercase;color:#9fb4c6}b{color:var(--mint)}
+h1{font:normal clamp(35px,5vw,56px) Georgia;margin:26px 0 8px;letter-spacing:-1.5px}
+p{color:#adc0ce;line-height:1.55;margin:6px 0 20px}button,select,input{font:14px system-ui;background:#101d29;color:#ebf3fa;border:1px solid #344453;padding:10px 14px;border-radius:7px;cursor:pointer}
+button:hover,select:hover{border-color:var(--mint)}button.active,#play{color:#092223;background:var(--mint);border-color:var(--mint)}
+nav{margin:22px 0 16px}label{display:grid;gap:7px}input[type=number]{width:84px}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:15px}
+section,aside{background:#0c1520;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+section{display:flex;flex-direction:column}section .row,aside{padding:18px}canvas{width:100%;display:block}
+#field{background:#060c14;flex:1;min-height:0;object-fit:contain}aside canvas{margin:12px 0 16px;background:#060c14;border-radius:8px}
+aside p{font-size:13px;margin-bottom:0}footer{padding:14px}#time{accent-color:var(--mint);min-width:70px;flex:1;padding:0}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-top:16px;border-top:1px solid var(--line)}
+em{display:block;font:23px ui-monospace,monospace;margin-top:4px}details{margin:22px 0;color:#adc0ce;line-height:1.6}summary{cursor:pointer}
+@media(max-width:780px){.grid{grid-template-columns:1fr}main{padding:16px}header small{display:none}nav{gap:8px}button,select{padding:9px}aside canvas{max-height:280px;object-fit:contain}}
+</style>
+<main>
+<header><strong><span>✧</span>Murmuration</strong><small>Virtual observatory &nbsp; / &nbsp; 01</small><div><button id="ring" class="active">Einstein ring</button> <button id="nova">Kilonova</button></div></header>
+<h1 id="title"></h1><p id="goal"></p>
+<nav>
+<label>Controller<select id="policy"></select></label>
+<label>Telescopes<select id="count"><option>6</option><option selected>12</option><option>18</option><option>24</option></select></label>
+<label>Seed<input id="seed" type="number" min="0" max="999999" value="42"></label>
+<label>Playback<select id="speed"><option value="2">½×</option><option value="4" selected>1×</option><option value="12">3×</option></select></label>
+</nav>
+<div class="grid">
+<section>
+<div class="row"><small id="plane"></small><b id="action"></b></div>
+<canvas id="field" width="1040" height="660" aria-label="Telescope positions and recent trajectories"></canvas>
+<footer><button id="play">Pause</button><button id="reset">Reset</button><input type="range" id="time" min="0" max="96" value="0" aria-label="Simulation step"><small id="clock"></small></footer>
+</section>
+<aside>
+<div class="row"><small id="instrument"></small><b id="status"></b></div>
+<canvas id="data" width="640" height="390" aria-label="Simulated observations"></canvas>
+<div id="stats"></div><p id="note"></p>
+</aside>
+</div>
+<details><summary>How to read this experiment</summary><p id="guide"></p>All scales are illustrative. The simulator runs offline. Use the same seed and array size when comparing policies. Changing either or switching controllers restarts the run.</details>
+</main>
+<script src="model.js"></script><script src="policy.js"></script><script src="view.js"></script>
+</html>

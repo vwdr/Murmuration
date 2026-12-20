@@ -1,0 +1,4 @@
+{"version": 2, "width": 110, "height": 32, "title": "003-environment"}
+[0.0, "o", "$ python -c import numpy, scipy, torch, matplotlib; print(numpy.__version__, scipy.__version__, torch.__version__, matplotlib.__version__)\r\n"]
+[0.7861, "o", "2.4.6 1.17.1 2.12.0 3.10.9\r\n"]
+[0.9472, "o", "Exit status 0\r\n"]

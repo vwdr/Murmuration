@@ -1,0 +1,3 @@
+{"version": 2, "width": 110, "height": 32, "title": "016-replay"}
+[0.0, "o", "$ python replay.py --models warm11 survey11 --seed 30000 --out runs/compare.png\r\n"]
+[1.0641, "o", "Exit status 0\r\n"]

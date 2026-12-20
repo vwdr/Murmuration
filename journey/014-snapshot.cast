@@ -1,0 +1,3 @@
+{"version": 2, "width": 110, "height": 32, "title": "014-snapshot"}
+[0.0, "o", "$ python replay.py --out runs/incident.png\r\n"]
+[1.2645, "o", "Exit status 0\r\n"]

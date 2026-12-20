@@ -1,0 +1,9 @@
+{"version": 2, "width": 110, "height": 32, "title": "013-validation"}
+[0.0, "o", "$ python -u evaluate.py\r\n"]
+[1.3343, "o", "drift 32 {'utility': -23.85344, 'min_m': 241.81194, 'violation': 0.0625, 'isolated_fraction': 0.0, 'fuel_g': 0.0, 'cells': 971.875, 'cosine': 0.27498}\r\n"]
+[2.1815, "o", "expert 32 {'utility': -3.89958, 'min_m': 316.94813, 'violation': 0.0, 'isolated_fraction': 0.0, 'fuel_g': 7.10055, 'cells': 438.375, 'cosine': 0.17695}\r\n"]
+[4.9348, "o", "bc 96 {'utility': -3.90281, 'min_m': 317.19949, 'violation': 0.0, 'isolated_fraction': 0.0, 'fuel_g': 7.08782, 'cells': 438.16667, 'cosine': 0.17712}\r\n"]
+[7.5853, "o", "cold 96 {'utility': -13.08096, 'min_m': 284.87751, 'violation': 0.03125, 'isolated_fraction': 0.0, 'fuel_g': 3.67572, 'cells': 635.13542, 'cosine': 0.20373}\r\n"]
+[10.0704, "o", "warm 96 {'utility': -3.66749, 'min_m': 323.85206, 'violation': 0.0, 'isolated_fraction': 0.0, 'fuel_g': 7.21268, 'cells': 352.0625, 'cosine': 0.15538}\r\n"]
+[12.5968, "o", "survey 96 {'utility': -18.10912, 'min_m': 175.87177, 'violation': 0.0, 'isolated_fraction': 0.0, 'fuel_g': 13.4772, 'cells': 1027.60417, 'cosine': 0.36945}\r\n"]
+[12.7707, "o", "Exit status 0\r\n"]

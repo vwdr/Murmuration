@@ -1,0 +1,4 @@
+{"version": 2, "width": 110, "height": 32, "title": "019-verify"}
+[0.0, "o", "$ python -c import csv; a=list(csv.DictReader(open(\"evidence/validation.csv\"))); print(\"closest survey row\",min((float(x[\"min_m\"]),x[\"model\"],x[\"seed\"]) for x in a if x[\"model\"].startswith(\"survey\"))); assert len(a)==448\r\n"]
+[0.0159, "o", "closest survey row (125.00746258546101, 'survey22', '30024')\r\n"]
+[0.0179, "o", "Exit status 0\r\n"]

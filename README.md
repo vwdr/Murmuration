@@ -1,68 +1,69 @@
-# Murmuration
+# Murmuration • distributed telescope flight
 
-What if a telescope could fly like a flock of birds?
+Can a flock keep enough distance to fly together while changing its geometry fast enough to image a gravitational lens?
 
-Murmuration is a small, offline simulation of an observatory whose members steer individually while pursuing a shared observing goal. The two experiments separate **where spacecraft fly** from **where they look**.
+This Python research simulator flies eight independent spacecraft for two hours. Each acts on nearby relative positions and velocities. A synthetic 1.3 mm interferometer observes an extended source behind a point lens. The experiment compares a flocking expert, imitation learning, RL and a change to the training objective. The first browser demo is preserved in archive/browser. Its transient search is outside the current physics model.
 
-## Run it
+![Two trained controllers on start 30000](evidence/comparison.png)
 
-Download the repository as a ZIP, extract it and open **index.html** in a modern browser. Keep the JavaScript files alongside it. There is no server, package installation, telemetry or API key.
+The top flock learns to hold formation. The bottom flock receives an additional training reward for visiting new spatial frequencies. Both use the same initial states, thermal noise and imitation weights. The right panel reports the closest pair in 3D. The left is a centered projection, so apparent overlaps there can be misleading.
 
-1. Start with **Einstein ring**, 12 telescopes and seed 42. Run **RL · Coverage** to step 96. Record the number of Fourier cells and the image error.
-2. Repeat with **RL · Image quality** and **Compact**. Does filling more cells always make a better image?
-3. Select **Kilonova** with the same seed. Pause and scrub around step 11. Look for the first detection, the gap before both bands are measured and the slower decay of the red component.
+## Run the experiment
 
-## What drives the flock?
+Use a local Python environment with NumPy, SciPy, PyTorch, Matplotlib and Pillow. Tested on macOS arm64 with Python 3.14.2, NumPy 2.4.6, SciPy 1.17.1, Torch 2.12.0, Matplotlib 3.10.9 and Pillow 12.2.0.
 
-Every step, each agent observes other agents within 12 normalized units. For pair distance d and preferred gap g, its spacing utility is
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python test_sim.py
+python replay.py --models warm11 survey11 --seed 30000
+```
 
-    U(d) = -0.019 (d - g)^2 - 0.42 / d
+On the original Mac, Launch.command also recognizes the existing bird project Python environment. It launches a native Matplotlib replay with a slider and play/pause. It records terminal output locally. Use --out runs/flight.gif or --out runs/frame.png for headless output after making the runs directory. Change models or start seed to run the simulation again. Available controllers are drift, expert, and bc, cold, warm or survey followed by 11, 22 or 33. Included checkpoints require no training. Newly trained files in runs take precedence.
 
-The code takes a gradient toward better spacing, softens repulsion at short range, adds velocity alignment, and averages over neighbors. A shared radial and tangential steering field encourages contraction, expansion or circulation. Damping and a 0.35 acceleration cap limit motion. Updates are simultaneous. Coast retains local forces and damping. This is a utility-based model inspired by statistical teleodynamics. It does not establish arbitrage equilibrium or reproduce a specific bird model.
+```sh
+python learn.py       # generate expert data, train BC, warm and cold policies
+python survey.py      # restart at BC with a coverage bonus
+python evaluate.py    # score on 32 common initial states
+python bounds.py      # audit interferometer sampling
+python refine.py      # replay the published closest cases at finer resolution
+```
 
-### Einstein ring
+Raw reference outcomes are in [evidence/validation.csv](evidence/validation.csv). The [engineering journal](journey/README.md) contains failures, recorded terminal sessions and the earlier pilot. The pilot motivated the reward change. Its starts are excluded from validation.
 
-A static 64 × 64 synthetic brightness distribution represents an uneven ring. Every projected telescope separation samples a rounded Fourier coordinate and its conjugate. Measurements accumulate in a binary mask. An inverse discrete Fourier transform with zero-filled missing cells and known total flux gives a dirty image. RMSE compares the signed image to the input before display clipping. Angles, wavelengths and baselines are normalized. This omits lens ray tracing, orbital dynamics, noise, phase control, finite exposures and actual instrument limits.
+## Matched comparison
 
-A shared tabular Q-learning supervisor picks one of four maneuvers every six steps. Individual steering is decentralized, maneuver selection is centralized. State combines four time bins and three mean-radius bins. Two policies train for 1,200 episodes each on seeds 10000–11199 with learning rate 0.08 and discount 0.94.
+32 fresh starts (30000–30031). Each learned method uses three independently initialized policies evaluated on those same starts. Deterministic mean actions at evaluation. The 96 evaluations per learned method are correlated by start and policy. Higher cosine means closer agreement of the signed dirty map with the noiseless brightness distribution. This metric depends on the beam and does not estimate a physical lens parameter.
 
-- **Coverage** earns half the number of new mirrored cells.
-- **Image quality** earns 5,000 times the reduction in RMSE, computed from residual Fourier power. Training has privileged access to the synthetic sky. The deployed table only reads time and radius.
-- Both subtract 1.5 times summed acceleration magnitude and 5 per pair-step below one unit. These are soft penalties. Control effort is a proxy, with no physical fuel calibration.
+| Method | Mean map cosine | Mean sampled cells | Fleet fuel, g | Runs below 100 m |
+| --- | ---: | ---: | ---: | ---: |
+| Unpowered | 0.275 | 972 | 0.00 | 2/32 |
+| Local expert | 0.177 | 438 | 7.10 | 0/32 |
+| Imitation | 0.177 | 438 | 7.09 | 0/96 |
+| RL from scratch | 0.204 | 635 | 3.68 | 3/96 |
+| Imitation + formation RL | 0.155 | 352 | 7.21 | 0/96 |
+| Imitation + survey RL | 0.369 | 1,028 | 13.48 | 0/96 |
 
-### Kilonova
+Survey RL had higher average cosine at each training seed than formation RL. Its closest encounter was 125 m. The reward change costs fuel and clearance. We have not isolated whether imitation helps the survey objective. The next control is cold-start survey RL at identical rollout budget alongside a prescribed rotating formation.
 
-Positions now denote pointing centers in a synthetic sky patch. A hidden point source is drawn uniformly in a square. Each telescope has a circular field of radius 3 and a fixed blue or red filter. The first overlap instantly broadcasts the source position. A scripted follow-up law takes over. The two analytic curves represent relative flux, sampled only when covered. Detection is idealized and independent of flux. The glow is illustrative. This mode uses no trained policy, merger localization map or physical ejecta model.
+## Transfer from bird flocking
 
-## First experiment
+The original bird study highlighted a gap between alignment and spacing. Here a single local actor runs independently on every vehicle. No bird weights, proprietary simulator code, trajectories or team files were imported. The analytical expert is new. Its normalized pair potential for x = separation / 520 m is
 
-Mean final values over 50 paired seeds (1–50), 12 telescopes, 96 steps. See results.csv for individual runs. The same source is used throughout.
+    V(x) = 0.6 (x − 1)² + 0.14 (x + 1/x − 2)
 
-| Controller | Fourier cells | RMSE ↓ | Effort ↓ |
-| --- | ---: | ---: | ---: |
-| RL · Image quality | 391 | 0.08889 | 14.3 |
-| Compact | 391 | 0.08933 | 13.6 |
-| RL · Coverage | 2,830 | 0.09955 | 133.3 |
-| Coast | 388 | 0.11521 | 5.5 |
-| Cyclic sweep | 2,438 | 0.11746 | 202.0 |
-| Orbit | 2,559 | 0.14350 | 143.3 |
-| Spread | 2,157 | 0.18146 | 28.4 |
+Each spacecraft ascends negative potential and matches velocity with at most three neighbors inside 1,450 m. The expert averages commands and limits thrust. This transfers individual utility and local coordination. No equilibrium theorem or convergence claim is assumed.
 
-Coverage alone rewards many weak high-frequency samples. Compact configurations capture much of this ring's power at low frequencies. The quality policy's advantage over Compact is small. These runs test initial conditions only. Generalization to new skies and fleet sizes is open.
+The two-layer edge network computes scalar coefficients from distance, relative speed and radial velocity. It combines unit relative position and relative velocity vectors and averages visible messages. This preserves rotational equivariance and ignores ordering. Imitation fits 81,920 agent examples from 128 two-hour expert runs. RL uses 30 Monte Carlo policy-gradient updates with 12 starts and four stochastic replicas each, a leave-one-out baseline, discount 0.98 and Gaussian standard deviation 0.16 before thrust saturation. The training reward includes spacing, velocity agreement, projected baseline diversity, effort and close approaches. Survey adds twice the fraction of newly occupied independent Fourier cells at each step. The team reward is available only during training. No ground-truth map enters the actor. The actor has no sky direction input, so the learned behavior cannot explicitly retarget a new sky direction.
 
-## Reproduce and extend
+## Physics and limits
 
-With Node.js 22+ in this directory, run:
+- Full inertial point-mass translation with Earth monopole and J2. Nominal equatorial radius 42,164 km. Individual mass 150 kg, dry mass 145 kg, 12 mN vector thrust, 1,500 s specific impulse. RK4 holds force for 90 s. Pair-clearance checks use straight chords, with a separate 5 s check for the worst cases. The 100 m threshold is experimental. The controller cannot guarantee it.
+- Observer looks along inertial +Z. A 1.1 × 10¹¹ solar mass point lens with angular diameter distances 1.1, 1.7 and 0.85 Gpc yields a 0.638 arcsecond Einstein radius. Backward ray tracing conserves surface brightness of an offset Gaussian source, then sets total lensed flux to 1 Jy. This is one synthetic sky.
+- 28 simultaneous baselines. Flat-sky Fourier sampling at 90 s midpoint approximations, 224 pixels across 8 arcseconds, fourfold padding, bilinear interpolation and its gridding adjoint. Natural weighting, no deconvolution. SEFD 25,000 Jy, bandwidth 2 GHz, efficiency 0.88 give about 47 mJy thermal noise per real or imaginary component. These instrument parameters are assumptions.
+- The model assumes ideal coherent delay compensation and noiseless navigation. It omits attitude dynamics, power constraints, finite bandwidth/time smearing, clock and optical path errors, solar radiation pressure, lunar and solar gravity, eclipses, communication latency and fault recovery. Numerical agreement with a second solver validates integration under these assumptions. It does not establish flight feasibility.
 
-    node test.js
-    node experiment.js
+## References
 
-The first command checks transform accuracy, mask symmetry, seeded learning, detection and playback logic with a mock canvas. The second retrains both policies and overwrites policy.js and results.csv. Model and UI code live in model.js and view.js respectively.
-
-A useful next experiment is to vary ring width and radius during training, reserve unseen sources for evaluation, then compare image error at matched control effort. For transient search, compare detection delay and paired epochs under uncertainty in the alert location.
-
-## Background
-
-- [Venkatasubramanian, statistical teleodynamics and flocking](https://www.santafe.edu/events/arbitrage-equilibrium-and-the-invisible-hand-in-the-self-organizing-dynamics-of-ants-birds-and-people)
-- [NRAO, Principles of Interferometry](https://www.aoc.nrao.edu/events/synthesis/2024/Perley-Geometry2024.pdf)
-- [NRAO, Imaging and Deconvolution](https://science.nrao.edu/facilities/alma/naasc-workshops/nrao-cd-ru17/Intro_CASA_Imaging_Rice.pdf)
+[Earth constants and J2](https://ai-solutions.com/wp-content/uploads/2023/04/FreeFlyerUniversityGuide.pdf) · [Point lens geometry](https://www.physics.uwyo.edu/~mpierce/A5465/Lecture_18.pdf) · [NRAO baseline sensitivity](https://science.nrao.edu/facilities/vlba/docs/manuals/oss2013a/baseline-sensitivity) · [NRAO interferometry](https://www.aoc.nrao.edu/events/synthesis/2024/Perley-Geometry2024.pdf) · [Statistical teleodynamics](https://www.santafe.edu/events/arbitrage-equilibrium-and-the-invisible-hand-in-the-self-organizing-dynamics-of-ants-birds-and-people)

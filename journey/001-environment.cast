@@ -1,0 +1,7 @@
+{"version": 2, "width": 110, "height": 32, "title": "001-environment"}
+[0.0, "o", "$ python3 -c import numpy, scipy, torch, matplotlib\r\n"]
+[0.0699, "o", "Traceback (most recent call last):\r\n"]
+[0.0699, "o", "  File \"<string>\", line 1, in <module>\r\n"]
+[0.0699, "o", "    import numpy, scipy, torch, matplotlib\r\n"]
+[0.07, "o", "ModuleNotFoundError: No module named 'scipy'\r\n"]
+[0.0767, "o", "Exit status 1\r\n"]

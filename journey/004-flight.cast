@@ -1,0 +1,6 @@
+{"version": 2, "width": 110, "height": 32, "title": "004-flight"}
+[0.0, "o", "$ python -c import dynamics as d, instrument as i; print(i.THETA/i.ARC,i.SIGMA); y=d.initial([0]); print(d.closest(y,y));print(d.teacher(*d.edges(y)).shape)\r\n"]
+[0.2912, "o", "0.6381261452873785 0.04734848484848485\r\n"]
+[0.2913, "o", "[422.7698296]\r\n"]
+[0.2913, "o", "(1, 8, 3)\r\n"]
+[0.3067, "o", "Exit status 0\r\n"]

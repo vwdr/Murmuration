@@ -1,0 +1,13 @@
+{"version": 2, "width": 110, "height": 32, "title": "010-scores"}
+[0.0, "o", "$ python -u evaluate.py\r\n"]
+[0.6869, "o", "Traceback (most recent call last):\r\n"]
+[0.6869, "o", "  File \"~/Documents/ChatGPT/ISAAC/Murmuration/evaluate.py\", line 61, in <module>\r\n"]
+[0.687, "o", "    **metrics(histories[i],actions[i],seed))\r\n"]
+[0.687, "o", "      ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n"]
+[0.687, "o", "  File \"~/Documents/ChatGPT/ISAAC/Murmuration/evaluate.py\", line 35, in metrics\r\n"]
+[0.687, "o", "    sky,uv,v = inst.observe(h,seed)\r\n"]
+[0.687, "o", "               ~~~~~~~~~~~~^^^^^^^^\r\n"]
+[0.687, "o", "  File \"~/Documents/ChatGPT/ISAAC/Murmuration/instrument.py\", line 40, in observe\r\n"]
+[0.687, "o", "    raise ValueError('Baseline exceeds image Nyquist limit; increase PIX')\r\n"]
+[0.687, "o", "ValueError: Baseline exceeds image Nyquist limit; increase PIX\r\n"]
+[0.8458, "o", "Exit status 1\r\n"]

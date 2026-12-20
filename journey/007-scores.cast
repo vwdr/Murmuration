@@ -1,0 +1,8 @@
+{"version": 2, "width": 110, "height": 32, "title": "007-scores"}
+[0.0, "o", "$ python -u evaluate.py\r\n"]
+[0.8586, "o", "drift 16 {'utility': -22.99255, 'min_m': 202.15579, 'violation': 0.0625, 'isolated_fraction': 0.0, 'fuel_g': 0.0, 'cells': 1049.0, 'cosine': 0.28929}\r\n"]
+[1.096, "o", "expert 16 {'utility': -3.81486, 'min_m': 310.02128, 'violation': 0.0, 'isolated_fraction': 0.0, 'fuel_g': 7.51327, 'cells': 417.5, 'cosine': 0.16695}\r\n"]
+[1.8385, "o", "bc 48 {'utility': -3.80866, 'min_m': 309.89561, 'violation': 0.0, 'isolated_fraction': 0.0, 'fuel_g': 7.49867, 'cells': 419.04167, 'cosine': 0.16755}\r\n"]
+[2.6137, "o", "cold 48 {'utility': -9.78981, 'min_m': 264.85776, 'violation': 0.0, 'isolated_fraction': 0.0, 'fuel_g': 3.88467, 'cells': 692.16667, 'cosine': 0.20087}\r\n"]
+[3.423, "o", "warm 48 {'utility': -3.58515, 'min_m': 316.22434, 'violation': 0.0, 'isolated_fraction': 0.0, 'fuel_g': 7.49856, 'cells': 335.83333, 'cosine': 0.14752}\r\n"]
+[3.5878, "o", "Exit status 0\r\n"]

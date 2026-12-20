@@ -1,5 +1,7 @@
 # Engineering journal · 20 December 2026
 
+[20 December 2026 · Session 6 — noisy feedback and missed sensor changes](2026-12-20/feedback/README.md)
+
 [20 December 2026 · Session 5 — STARI geometry, velocity sensitivity and orbital replay](2026-12-20/stari/README.md)
 
 [20 December 2026 · Session 4 — thrust loss, guidance, signal averaging and replay](2026-12-20/guidance/README.md)

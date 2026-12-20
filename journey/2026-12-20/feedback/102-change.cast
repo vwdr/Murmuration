@@ -1,0 +1,12 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/feedback/102-change", "timestamp": 1797800175}
+[0.0, "o", "2026-12-20T15:56:15.427895-05:00\r\n"]
+[0.0, "o", "$ python -u change_study.py\r\n"]
+[1.9866, "o", "False False filter coverage 0.9460394965277781 early 0 detected 0 median latency None median RMS 0.02503375578478928\r\n"]
+[1.9868, "o", "False False trigger coverage 0.953776041666667 early 0 detected 0 median latency None median RMS 0.05075192344132483\r\n"]
+[3.2296, "o", "False True filter coverage 0.9460394965277781 early 0 detected 0 median latency None median RMS 0.02503375578478928\r\n"]
+[3.2349, "o", "False True trigger coverage 0.953776041666667 early 0 detected 0 median latency None median RMS 0.05075192344132483\r\n"]
+[4.4645, "o", "True False filter coverage 0.5007884837962966 early 0 detected 0 median latency None median RMS 0.03517555156619269\r\n"]
+[4.4649, "o", "True False trigger coverage 0.5146303530092594 early 0 detected 0 median latency None median RMS 0.05923255929927039\r\n"]
+[5.7899, "o", "True True filter coverage 0.9212456597222225 early 0 detected 58 median latency 31.537824537383333 median RMS 0.025162379055930828\r\n"]
+[5.7956, "o", "True True trigger coverage 0.9382595486111112 early 0 detected 59 median latency 31.537824537383333 median RMS 0.05088020225396751\r\n"]
+[5.8388, "o", "Exit status 0\r\n"]

@@ -1,0 +1,12 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/feedback/101-bias", "timestamp": 1797800140}
+[0.0, "o", "2026-12-20T15:55:40.553485-05:00\r\n"]
+[0.0, "o", "$ python -u bias_study.py\r\n"]
+[1.5494, "o", "reverse False augmented False filter mean NIS NEES coverage [1.38887529e+01 1.36325862e+03 1.43702980e-01] median RMS, delta-v 0.045041398812538436 4.945824397576726\r\n"]
+[1.5495, "o", "reverse False augmented False trigger mean NIS NEES coverage [1.46088209e+01 2.08655942e+03 1.45496962e-01] median RMS, delta-v 0.06112938611024299 3.110456317482564\r\n"]
+[2.7938, "o", "reverse False augmented True filter mean NIS NEES coverage [3.9839784  5.80894391 0.95245949] median RMS, delta-v 0.025068957710388542 2.892191386151412\r\n"]
+[2.794, "o", "reverse False augmented True trigger mean NIS NEES coverage [3.98514705 6.20957994 0.94684606] median RMS, delta-v 0.05588950665127128 2.1505638943567686\r\n"]
+[3.882, "o", "reverse True augmented False filter mean NIS NEES coverage [1.56149949e+01 1.17673992e+03 1.53942419e-01] median RMS, delta-v 0.050135949862152224 4.5996986308340935\r\n"]
+[3.8822, "o", "reverse True augmented False trigger mean NIS NEES coverage [1.80139871e+01 1.49285769e+03 1.53237124e-01] median RMS, delta-v 0.06563769654805854 3.1424899403374087\r\n"]
+[5.1336, "o", "reverse True augmented True filter mean NIS NEES coverage [1.76552582e+01 1.00585033e+03 4.36168981e-01] median RMS, delta-v 0.059543002859377865 4.492730533190327\r\n"]
+[5.1338, "o", "reverse True augmented True trigger mean NIS NEES coverage [2.11104294e+01 8.63849957e+02 4.40914352e-01] median RMS, delta-v 0.067420303848884 2.8740115016610943\r\n"]
+[5.1658, "o", "Exit status 0\r\n"]

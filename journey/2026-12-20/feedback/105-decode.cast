@@ -1,0 +1,4 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/feedback/105-decode", "timestamp": 1797800228}
+[0.0, "o", "2026-12-20T15:57:08.930002-05:00\r\n"]
+[0.0001, "o", "$ ffmpeg -v error -xerror -y -i runs/feedback/Feedback.mp4 -vf fps=12,scale=960:540 -crf 26 -movflags +faststart evidence/feedback/Feedback.mp4\r\n"]
+[0.2686, "o", "Exit status 0\r\n"]

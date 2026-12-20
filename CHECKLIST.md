@@ -12,11 +12,17 @@ Updated 20 December 2026. A check means the listed experiment ran and has eviden
 - [x] [Velocity sensitivity](evidence/stari/dispersion.csv) · Fit one orbit and score four later orbits. Save the largest adverse case.
 - [x] [Replay](evidence/stari/preview.mp4) · Six views with time, physical units and signed image intensities. Separate actual flight geometry from illustrative meshes.
 
-## Next experiment · Can feedback recover the failed releases?
+## S1 feedback · [Measurements and limitations](evidence/feedback/README.md)
 
-- [ ] Freeze the open-loop S1 results. Reproduce trial 126 at 0.1 mm/s before selecting controller gains. Keep this trial for development only.
-- [ ] Implement relative navigation with timestamped range, range rate and bearing measurements. Derive noise from a named sensor study or label a sweep hypothetical. Measure bias, normalized errors and filter consistency against hidden truth.
-- [ ] Compare no trim, one trim, perfect-state feedback and estimated-state feedback on new draws. Include minimum impulse, thrust direction, actuation delay and saturation. Score path RMS, threshold time, separation, impulse cost and missed observing windows. Publish all seeds.
+- [x] Freeze the open-loop S1 results. Reproduce trial 126 at 0.1 mm/s before selecting controller gains. Keep this trial for development only.
+- [x] Implement relative navigation with timestamped range, range rate and bearing measurements. Derive noise from a named sensor study or label a sweep hypothetical. Measure bias, normalized errors and filter consistency against hidden truth.
+- [x] Compare no trim, one trim, perfect-state feedback and estimated-state feedback on new draws. Include minimum impulse, thrust direction, actuation delay and saturation. Score path RMS, threshold time, separation, impulse cost and missed observing windows. Publish all seeds.
+- [x] [Detect unannounced calibration changes](evidence/feedback/change.csv) and record missed changes. Treat impulses as ideal velocity jumps with a quantized magnitude, directional errors and a delay.
+
+## Next experiment · Do fewer maneuvers produce more usable data?
+
+- [ ] Model finite burns, attitude settling and partial exposure loss. Vary the timing of the first exposure. Compare equal delta-v budgets and score integrated usable time and path error together.
+- [ ] Test slow drift, dropout and alert deadlines on fresh trajectories. Report coverage restricted to the period after the fault. Reserve the five missed changes for development only.
 - [ ] Cross-check STK. First match the two-body reference and J2-only runs from identical initial states. Save STK version, coordinate convention, constants, step controls and residuals. Then add perturbations individually. Compare against the Python solver envelopes before drawing conclusions.
 - [ ] Reconcile mean versus osculating elements with the paper. Validate the equivalent-delay convention and implement Sun, Earth limb and target availability gates before estimating optical observation time.
 

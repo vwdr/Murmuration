@@ -1,0 +1,5 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/feedback/098-reproduce", "timestamp": 1797800005}
+[0.0, "o", "2026-12-20T15:53:25.276322-05:00\r\n"]
+[0.0, "o", "$ python -c 'from dispersion import *\r\ny=start([100.])\r\nr=trial(.1,np.random.default_rng(63000).normal(size=(128,3))[126:127],np.concatenate([y,trim(y)[0]]))[0]\r\nold=np.loadtxt(\"evidence/stari/dispersion.csv\",delimiter=\",\",skiprows=1)[-2,-2:]\r\nprint(r,old)\r\nnp.testing.assert_allclose(r,old,atol=1e-5)'\r\n"]
+[0.5715, "o", "[2.08112081 2.30413276] [2.08112081 2.30413276]\r\n"]
+[0.6048, "o", "Exit status 0\r\n"]

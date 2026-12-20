@@ -4,7 +4,7 @@ Can a flock keep enough distance to fly together while changing its geometry fas
 
 This Python research simulator flies eight independent spacecraft for two hours. Each acts on nearby relative positions and velocities. A synthetic 1.3 mm interferometer observes an extended source behind a point lens. The experiment compares a flocking expert, imitation learning, RL and a change to the training objective. The first browser demo is preserved in archive/browser. Its transient search is outside the current physics model.
 
-[Research checklist](CHECKLIST.md) · [Latest engineering journal](journey/2026-12-20/stari/README.md)
+[Research checklist](CHECKLIST.md) · [Latest engineering journal](journey/2026-12-20/feedback/README.md)
 
 ## Flight replay · 20 December 2026
 
@@ -13,6 +13,12 @@ This Python research simulator flies eight independent spacecraft for two hours.
 ![Murmuration in orbit](evidence/stari/Orbit.png)
 
 Launch.command now starts the orbital replay. Diagnostics.command retains the original two-controller comparison. The new renderer follows a measured trajectory through spacecraft, formation, tracking and instrument views. The calibration experiment estimates station phases from a noisy point reference.
+
+## When should a telescope maneuver?
+
+[Feedback study](evidence/feedback/README.md) · [Failure replay](evidence/feedback/Feedback.mp4) · [Missed calibration changes](evidence/feedback/Misses.png)
+
+Across 128 matched releases, triggering a maneuver on predicted misalignment cut the median count from 30 to 14 but doubled median path RMS. The observing advantage depended on whether a burn interrupted the exposure.
 
 ## Two-spacecraft optical geometry
 

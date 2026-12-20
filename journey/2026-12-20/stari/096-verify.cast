@@ -1,0 +1,5 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/stari/096-verify", "timestamp": 1797799636}
+[0.0, "o", "2026-12-20T15:47:16.318401-05:00\r\n"]
+[0.0001, "o", "$ python -c 'from flight import *\r\nfor frame in range(1560):\r\n view,t=tour(frame/30)\r\n assert view==[0,1,2,0,3,4,5][np.searchsorted([9,20,28,33,40,44],frame/30,side=\"right\")]\r\nprint(\"Camera cut agreement on every movie frame\")'\r\n"]
+[0.749, "o", "Camera cut agreement on every movie frame\r\n"]
+[0.9204, "o", "Exit status 0\r\n"]

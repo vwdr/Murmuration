@@ -1,0 +1,11 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/stari/094-media", "timestamp": 1797799592}
+[0.0, "o", "2026-12-20T15:46:32.247877-05:00\r\n"]
+[0.0, "o", "$ ffprobe -v error -show_entries stream=duration,nb_frames,width,height,r_frame_rate runs/stari/Murmuration.mp4\r\n"]
+[0.0328, "o", "[STREAM]\r\n"]
+[0.0329, "o", "width=1600\r\n"]
+[0.0329, "o", "height=900\r\n"]
+[0.0329, "o", "r_frame_rate=30/1\r\n"]
+[0.0329, "o", "duration=52.000000\r\n"]
+[0.0329, "o", "nb_frames=1560\r\n"]
+[0.033, "o", "[/STREAM]\r\n"]
+[0.0333, "o", "Exit status 0\r\n"]

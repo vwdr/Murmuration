@@ -1,0 +1,8 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/stari/090-dispersion", "timestamp": 1797799548}
+[0.0, "o", "2026-12-20T15:45:48.634440-05:00\r\n"]
+[0.0, "o", "$ python -u dispersion.py\r\n"]
+[0.8751, "o", "0.001 wins 125 median RMS [0.26055645 0.20236164] worst trim-minus-free 0.00899377707366164 trial 46\r\n"]
+[1.4464, "o", "0.01 wins 81 median RMS [0.31736992 0.25059348] worst trim-minus-free 0.19549819888588282 trial 44\r\n"]
+[2.0201, "o", "0.03 wins 67 median RMS [0.62938467 0.53019789] worst trim-minus-free 0.21259135753368374 trial 65\r\n"]
+[2.5935, "o", "0.1 wins 63 median RMS [1.72876226 1.68026868] worst trim-minus-free 0.22301194981871486 trial 126\r\n"]
+[2.6197, "o", "Exit status 0\r\n"]

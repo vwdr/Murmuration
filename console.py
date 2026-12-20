@@ -1,5 +1,6 @@
 """Native playback shell. No web server, remote resources or browser."""
 from time import monotonic
+from mission import auto_camera
 from pathlib import Path
 from datetime import datetime
 import matplotlib as mpl
@@ -58,7 +59,7 @@ class Player:
         if self.playing:
             self.t = min(self.t+min(.3,now-self.last)*self.rate,self.v.m.duration)
             if self.auto:
-                new = int(np.searchsorted([900,3300,4500,5580,6300],self.t,side='right'))
+                new = auto_camera(self.t)
                 if new!=self.view:
                     self.home()
                     self.view = new

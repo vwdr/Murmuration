@@ -1,4 +1,4 @@
-"""Orbital replay with sparse, monochrome instrument annotations."""
+"""Orbital replay with sparse instrument annotations."""
 import argparse
 import subprocess
 from pathlib import Path
@@ -13,7 +13,7 @@ import instrument as ins
 
 VIEWS = ['Earth orbit','Formation','Tracking camera','Aperture synthesis','Phase comparison','Calibration']
 PAIR = 2
-INK = '#080808'
+INK = '#040811'
 RULE = '#474747'
 
 
@@ -26,15 +26,16 @@ def stamp(d,t,left,detail='',right=''):
 
 
 def heat(a,size,truth=False):
-    # Constant grayscale transfer for all measured images. Gray represents zero.
+    # Fixed 3-arcsecond crop. Signed visibility maps use blue for negatives.
     q = a.shape[0]//2
     p = round(1.5*ins.ARC/ins.DX)
     a = a[q-p:q+p,q-p:q+p][::-1]
     v = np.asarray(Image.fromarray(a.astype('f')).resize((size,size),Image.Resampling.BICUBIC))
     if truth:
         v = v/v.max()*.085
-    gray = np.interp(v,[-.06,-.018,0,.012,.032,.06,.085],[0,13,40,82,150,220,255])
-    return Image.fromarray(gray.astype('uint8')).convert('RGB')
+    knots = [-.06,-.018,0,.012,.032,.06,.085]
+    rgb = [(68,122,196),(24,43,82),(4,8,17),(63,30,42),(187,74,36),(255,172,72),(255,248,198)]
+    return Image.fromarray(np.stack([np.interp(v,knots,c) for c in zip(*rgb)],-1).astype('uint8'))
 
 
 def uv_plot(img,uv,xy,size,role=None):
@@ -71,7 +72,7 @@ class Viewer:
     @lru_cache(maxsize=16)
     def image(self,k,size,mode):
         if mode==-1: return heat(self.m.sky,size,True)
-        if k==0: return Image.new('RGB',(size,size),'#080808')
+        if k==0: return Image.new('RGB',(size,size),'#040811')
         return heat(self.m.image(k,mode),size)
 
     def camera(self,view,t,origin,p):
@@ -79,10 +80,15 @@ class Viewer:
         a = np.arctan2(origin[1],origin[0])
         i = self.follow
         u = t/self.m.duration
-        azi = a+.259+.053*np.sin(u*10)+self.yaw
-        h = .119+.071*np.sin(u*14)+self.elevation
+        azi = a+.28+.078*np.sin(u*15)+self.yaw
+        h = .18+.105*np.sin(u*21)+self.elevation
         axis = np.array([np.cos(azi)*np.cos(h),np.sin(azi)*np.cos(h),np.sin(h)])
-        cam = Camera(p[i]+axis*(26.8/self.zoom),p[i],2780,(615,417),bank=-.12)
+        # Second pass moves around the reflector while the boresight stays inertial.
+        if view==0:
+            theta = np.exp(-((u-.73)/.087)**2)
+            h += .72*theta
+            axis = np.array([np.cos(azi)*np.cos(h),np.sin(azi)*np.cos(h),np.sin(h)])
+        cam = Camera(p[i]+axis*(18.9/self.zoom),p[i],2110,(633,449),bank=-.103)
         if view==0: return cam,p[[i]],1.
         if view==2:
             f = min(57000,56*np.linalg.norm(p[3]-p[0]))*self.zoom
@@ -100,35 +106,36 @@ class Viewer:
         earth(img,cam,origin)
         img = fleet(img,cam,centers,detail=True)
         i = self.follow
-        stamp(ImageDraw.Draw(img),t,f'M{1+i:02}     Earth orbit',
+        stamp(ImageDraw.Draw(img),t,f'M{1+i:02}',
               f'{(np.linalg.norm(origin+p[i])-D.RE)/1000:,.1f} km altitude',
-              f'{np.linalg.norm(self.m.spline(t,1)[i])/1000:.3f} km/s')
+              f'{np.linalg.norm(self.m.spline(t,1)[i])/1000:.3f} km/s    {np.linalg.norm(self.m.commands[min(k,D.STEPS-1),i])*D.THRUST*1000:.2f} mN' if k<D.STEPS else '')
         return img
 
     def formation(self,t,origin,p,k):
         cam,centers,scale = self.camera(1,t,origin,p)
-        img = Image.new('RGB',(W,H),INK)
+        img = space(cam)
+        img.paste(INK,(952,0,W,H))
         nodes,_ = cam.project(p)
         d = ImageDraw.Draw(img)
         if self.links:
             for i,j in self.m.pairs:
-                d.line([tuple(nodes[i]),tuple(nodes[j])],fill='#303030')
-            d.line([tuple(nodes[0]),tuple(nodes[3])],fill=WHITE,width=1)
+                d.line([tuple(nodes[i]),tuple(nodes[j])],fill='#284263')
+            d.line([tuple(nodes[0]),tuple(nodes[3])],fill="#ffd397",width=2)
         a = self.m.spline(np.linspace(max(0,t-1350),t,28))
         trail = cam.project(a-a.mean(1,keepdims=True))[0]
         for i in range(D.N):
-            d.line([tuple(pt) for pt in trail[:,i]],fill=GRAY,width=1)
+            d.line([tuple(pt) for pt in trail[:,i]],fill="#82b3ea",width=2)
         img = fleet(img,cam,p,scale)
         d = ImageDraw.Draw(img)
         for i,(x,y) in enumerate(nodes):
             text(d,x,y-29,f'M{i+1:02}',16,WHITE if i in [0,3] else GRAY,'mono','mm')
         uv_plot(img,self.m.uv[:k],(1250,393),534,PAIR)
-        text(d,1250,705,'Sampled spatial frequencies',19,WHITE,'regular','mm')
-        text(d,1250,740,'0.5 million wavelengths per tick',15,GRAY,'mono','mm')
+        text(d,1250,705,'u, v   (Mλ)',19,WHITE,'regular','mm')
+        text(d,1250,740,'0.5 Mλ / div',15,GRAY,'mono','mm')
         gap = p[3]-p[0]
         stamp(d,t,'M01 – M04     Projected baseline',
-              f'{np.linalg.norm(gap[:2]):.1f} m     Flight paths to scale, vehicles enlarged 16×',
-              f'{28*k:,} measurements')
+              f'{np.linalg.norm(gap[:2]):.1f} m     Vehicles ×16',
+              f'{28*k:,} visibilities')
         return img
 
     def tracking(self,t,origin,p,k):
@@ -139,7 +146,7 @@ class Viewer:
         times = np.linspace(0,t,160)
         history = self.m.spline(times)
         values = (history[:,0,2]-history[:,3,2])*1e9/ins.C
-        text(d,935,243,'Arrival delay',22)
+        text(d,935,243,'Δt   M04 − M01',22)
         text(d,935,299,f'{values[-1]:+.2f} ns',35,WHITE,'mono')
         # Fixed vertical span derived from the physical array geometry.
         lim = max(300,100*np.ceil(max(abs(self.m.delay[:,PAIR]))*1e7))
@@ -154,8 +161,8 @@ class Viewer:
         d.ellipse((x-4,y-4,x+4,y+4),fill=WHITE)
         for j in range(3):
             text(d,936+j*250,677,f'{j*60} min',15,GRAY,'mono','mm')
-        stamp(d,t,'M04     View from M01',f'Range {np.linalg.norm(gap):.1f} m     Delay = arrival at M04 minus arrival at M01',
-              f'Horizontal field {np.degrees(2*np.arctan(W/2/cam.focal)):.2f}°')
+        stamp(d,t,'M01 / M04',f'Range {np.linalg.norm(gap):.1f} m',
+              f'FOV {np.degrees(2*np.arctan(W/2/cam.focal)):.2f}°')
         return img
 
     def science(self,t,k,view):
@@ -164,20 +171,20 @@ class Viewer:
         d = ImageDraw.Draw(img)
         if view==3:
             modes = [-1,0]
-            names = ['Input sky','Reconstruction']
+            names = ['Input sky','Dirty image']
             label = 'Einstein ring'
             val = f'{m.radius[k-1]:.4f} arcsec' if k and np.isfinite(m.radius[k-1]) else 'pending'
-            detail = f'True radius {ins.THETA/ins.ARC:.4f} arcsec     Fitted radius {val}'
+            detail = f'Model {ins.THETA/ins.ARC:.4f} arcsec     Fit {val}'
         elif view==4:
             modes = [0,1]
             names = ['50 µm path error','500 µm path error']
-            label = 'Phase stability'
-            detail = 'Same baselines and thermal noise. Station errors are ten times larger at right.'
+            label = 'Coherence'
+            detail = ''
         else:
             modes = [1,2]
             names = ['Before calibration','After calibration']
-            label = 'Reference calibration'
-            detail = 'Station phases estimated from a separate 0.20 Jy point source.'
+            label = 'Reference   0.20 Jy'
+            detail = ''
         for x,name,mode in zip([446,1154],names,modes):
             img.paste(self.image(k,612,mode),(x-306,91))
             text(d,x-306,740,name,21)
@@ -199,15 +206,16 @@ class Viewer:
 
 def tour(seconds):
     """Continuous mission time, variable playback speed, six cameras."""
-    marks = [0,7,17,24,33,40,48,52]
-    view = [0,1,2,3,4,5,5,5][max(0,np.searchsorted(marks,seconds,side='right')-1)]
-    return view,np.interp(seconds,marks,[0,900,3300,4500,5580,6300,7200,7200])
+    from mission import auto_camera
+    marks = [0,9,20,28,33,40,44,48,52]
+    t = np.interp(seconds,marks,[0,900,3300,4500,5100,6030,6480,7200,7200])
+    return auto_camera(t),t
 
 
-def movie(v,path,fps=20):
+def movie(v,path,fps=30):
     output = subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','rawvideo',
         '-vcodec','rawvideo','-s',f'{W}x{H}','-pix_fmt','rgb24','-r',str(fps),'-i','-',
-        '-c:v','libx264','-threads','4','-crf','19','-preset','fast','-pix_fmt','yuv420p',
+        '-c:v','libx264','-threads','4','-crf','16','-preset','fast','-pix_fmt','yuv420p',
         '-movflags','+faststart',path],stdin=subprocess.PIPE)
     try:
         prev = None

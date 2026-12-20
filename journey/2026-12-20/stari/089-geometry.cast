@@ -1,0 +1,9 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/stari/089-geometry", "timestamp": 1797799519}
+[0.0, "o", "2026-12-20T15:45:19.967808-05:00\r\n"]
+[0.0001, "o", "$ python -u stari.py\r\n"]
+[0.5263, "o", "kepler {'orbit': 'S1', 'model': 'kepler', 'L_m': np.float64(100.0), 'min_m': np.float64(99.99999653278155), 'max_m': np.float64(141.4213562316378), 'rms_arm_m': np.float64(0.0004107821165472681), 'max_arm_m': np.float64(0.0005808937018470365), 'fraction_double_below_50cm': np.float64(1.0), 'dv_mm_s': np.float64(0.0), 'dx_m_s': np.float64(0.0), 'dy_m_s': np.float64(0.0), 'dz_m_s': np.float64(0.0)}\r\n"]
+[0.867, "o", "J2 S1 max projection difference vs DOP853 (m) 4.4003218135912903e-07\r\n"]
+[1.4073, "o", "J2 {'orbit': 'S1', 'model': 'J2', 'L_m': np.float64(100.0), 'min_m': np.float64(99.62520035682644), 'max_m': np.float64(141.4213562316378), 'rms_arm_m': np.float64(0.26104458168091293), 'max_arm_m': np.float64(0.5431494325371986), 'fraction_double_below_50cm': np.float64(0.5934027777777777), 'dv_mm_s': np.float64(0.0), 'dx_m_s': np.float64(0.0), 'dy_m_s': np.float64(0.0), 'dz_m_s': np.float64(0.0)}\r\n"]
+[1.7494, "o", "trim S1 max projection difference vs DOP853 (m) 4.3425427520560334e-07\r\n"]
+[1.7692, "o", "trim {'orbit': 'S1', 'model': 'trim', 'L_m': np.float64(100.0), 'min_m': np.float64(99.83184362205168), 'max_m': np.float64(141.68941389006156), 'rms_arm_m': np.float64(0.20193071869633317), 'max_arm_m': np.float64(0.412004454688752), 'fraction_double_below_50cm': np.float64(0.7423611111111111), 'dv_mm_s': np.float64(0.1236188558478612), 'dx_m_s': np.float64(-0.00011037663201341066), 'dy_m_s': np.float64(5.5600948796413875e-05), 'dz_m_s': np.float64(2.674905502813091e-06)}\r\n"]
+[1.9359, "o", "Exit status 0\r\n"]

@@ -1,8 +1,8 @@
 # Flight replay · 20 December 2026
 
-[Current preview](../guidance/observatory.mp4) · [Earlier design](preview.mp4) · [Journal](../../journey/2026-12-20/flight/README.md) · [Flight samples](positions.csv) · [Calibration trials](calibration.csv)
+[Current preview](../stari/preview.mp4) · [Earlier design](preview.mp4) · [Journal](../../journey/2026-12-20/flight/README.md) · [Flight samples](positions.csv) · [Calibration trials](calibration.csv)
 
-![Orbital view](../guidance/Orbit.png)
+![Orbital view](../stari/Orbit.png)
 
 ## On a Mac
 
@@ -33,14 +33,14 @@ python transfer.py evidence/flight/flight.json.gz runs/positions.csv
 python -m unittest discover -v
 ```
 
-The movie requires FFmpeg with libx264 on PATH. The preview is a smaller encode of the 1600 × 900 master at 20 fps. The movie uses a variable time multiplier and holds the last image. The desktop replay defaults to 120×. Both cover the same two hours. Changing the controller or seed regenerates flight and measurements together. The cameras were framed for the default mission. The numerical field guard rejects baselines outside the Fourier grid.
+The movie requires FFmpeg with libx264 on PATH. The preview is a smaller encode of the 1600 × 900 master at 30 fps. The movie uses a variable time multiplier and holds the last image. The desktop replay defaults to 120×. Both cover the same two hours. Changing the controller or seed regenerates flight and measurements together. The cameras were framed for the default mission. The numerical field guard rejects baselines outside the Fourier grid.
 
 ## Which parts carry physical scale?
 
 1. **Earth orbit.** The Earth direction and nominal angular radius follow the propagated position. The spherical projection, stars, lighting, weather and 3 m dish geometry are illustrations. No ephemeris, attitude controller or deployed hardware specification is implied.
-2. **Fleet.** Perspective view of the centered positions, with camera distance following fleet extent. Spacecraft meshes are enlarged 16×. Reported distances are always unscaled 3D values. Gray trails show recent relative motion. The 28 lines represent correlations, not control links or literal beams. The actor uses at most three neighbors.
+2. **Fleet.** Perspective view of the centered positions, with camera distance following fleet extent. Spacecraft meshes are enlarged 16×. The M01–M04 readout is the baseline projected onto the sky plane in meters. The tracker reports true 3D range. Blue trails show recent relative motion. The 28 lines represent correlations, not control links or literal beams. The actor uses at most three neighbors.
 3. **Tracker.** Virtual zoom camera at M01 tracking M04. It is separate from the +Z science boresight. For equal incident wavefronts from +Z, the arrival time at M04 minus that at M01 is (z01 − z04)/c. The plot traces this delay in nanoseconds. The simulator assumes nominal geometric delay tracking.
-4. **Aperture synthesis.** The 3 arcsecond panels show the point-lens simulation and a signed dirty image, not a deconvolved photograph. East-right and north-up follow the model X and Y axes. The synthetic sky is brightness normalized. Gray levels clip outside −0.06 to +0.085 Jy/beam. The radius fit uses only completed low-residual exposures with a fixed source profile and free flux. This is separate from the joint-fit sensitivity study.
+4. **Aperture synthesis.** The 3 arcsecond panels show the point-lens simulation and a signed dirty image, not a deconvolved photograph. East-right and north-up follow the model X and Y axes. The synthetic sky is brightness normalized. Colors clip outside −0.06 to +0.085 Jy/beam. The radius fit uses only completed low-residual exposures with a fixed source profile and free flux. This is separate from the joint-fit sensitivity study.
 5. **Phase comparison.** Hold trajectories and thermal noise fixed. Change only station path RMS from 50 to 500 µm. Thermal noise is independent across pairs. Pair phase errors sharing a station are correlated.
 6. **Recovery.** Estimate the phase products from a separate noisy unresolved 0.20 Jy reference, then rotate the same high-error target measurements. The percentages accumulate across completed exposures. Coherence here is the magnitude of the mean residual unit phasor. It is a simulator diagnostic that depends on known injected errors, not an estimate of the probability that the image is correct.
 

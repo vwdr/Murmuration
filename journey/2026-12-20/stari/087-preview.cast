@@ -1,0 +1,4 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/stari/087-preview", "timestamp": 1797799474}
+[0.0, "o", "2026-12-20T15:44:34.936622-05:00\r\n"]
+[0.0, "o", "$ python flight.py --frames\r\n"]
+[2.1513, "o", "Exit status 0\r\n"]

@@ -1,0 +1,4 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/stari/092-figure", "timestamp": 1797799577}
+[0.0, "o", "2026-12-20T15:46:17.388615-05:00\r\n"]
+[0.0, "o", "$ python stari_plot.py\r\n"]
+[0.7058, "o", "Exit status 0\r\n"]

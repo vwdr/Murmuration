@@ -11,6 +11,11 @@ from calibration import reference_data, synchronize
 from radius import coords, predict, station_phase, GRID, fit
 
 
+def auto_camera(t):
+    cuts = [900,3300,4500,5100,6030,6480]
+    return [0,1,2,0,3,4,5][np.searchsorted(cuts,t,side='right')]
+
+
 class Mission:
     def __init__(self, model='survey11', seed=40000):
         self.model,self.seed = model,seed

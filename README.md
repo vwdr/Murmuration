@@ -4,13 +4,21 @@ Can a flock keep enough distance to fly together while changing its geometry fas
 
 This Python research simulator flies eight independent spacecraft for two hours. Each acts on nearby relative positions and velocities. A synthetic 1.3 mm interferometer observes an extended source behind a point lens. The experiment compares a flocking expert, imitation learning, RL and a change to the training objective. The first browser demo is preserved in archive/browser. Its transient search is outside the current physics model.
 
+[Research checklist](CHECKLIST.md) · [Latest engineering journal](journey/2026-12-20/stari/README.md)
+
 ## Flight replay · 20 December 2026
 
-[Watch the six-view flight](evidence/guidance/observatory.mp4) · [Controls and data](evidence/flight/README.md) · [Failure journal](journey/2026-12-20/guidance/README.md)
+[Watch the six-view flight](evidence/stari/preview.mp4) · [Controls and data](evidence/flight/README.md) · [Failure journal](journey/2026-12-20/guidance/README.md)
 
-![Murmuration in orbit](evidence/guidance/Orbit.png)
+![Murmuration in orbit](evidence/stari/Orbit.png)
 
 Launch.command now starts the orbital replay. Diagnostics.command retains the original two-controller comparison. The new renderer follows a measured trajectory through spacecraft, formation, tracking and instrument views. The calibration experiment estimates station phases from a noisy point reference.
+
+## Two-spacecraft optical geometry
+
+[Study and data](evidence/stari/README.md) · [Path errors](evidence/stari/Alignment.png)
+
+A separate low Earth orbit benchmark implements the five science formations from the STARI trajectory paper. An initial velocity correction reduces the nominal projected path error but loses its advantage in many perturbed releases. These optical geometry tests use a different orbit and instrument concept from the eight-vehicle movie.
 
 ## What if one telescope stops thrusting?
 

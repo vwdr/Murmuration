@@ -21,4 +21,4 @@ fi
 if (( $# != 0 )); then exit "$player_rc"; fi
 echo "Desktop window unavailable (status $player_rc). Exporting all six views instead."
 MPLBACKEND=Agg python3 record.py "replay-$tag-frames" python3 flight.py --frames --export runs/flight.json
-echo "Frames saved in $PWD/runs/render. Movie preview: $PWD/evidence/guidance/observatory.mp4"
+echo "Frames saved in $PWD/runs/render. Movie preview: $PWD/evidence/stari/preview.mp4"

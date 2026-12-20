@@ -1,0 +1,30 @@
+# Murmuration research checklist
+
+Updated 20 December 2026. A check means the listed experiment ran and has evidence. Keep failed runs under journey. For each new result record the prior reference, proposed change, units, assumptions, baseline, held-out test and a counterexample. Describe a method as new to this project until a literature review establishes priority.
+
+## Completed measurements
+
+- [x] [Flocking and learning](evidence/round2/README.md) · Compare a local utility-gradient expert, imitation, warm-start RL, scratch RL and rotating geometry on matched starts. Preserve close passes.
+- [x] [Eight-spacecraft sensor model](evidence/flight/README.md) · Project 28 pairs, estimate lens radius and measure phase recovery with a simulated reference.
+- [x] [Finite integration](evidence/guidance/integration.csv) · Compare 15 and 90 s windows at matched thermal noise.
+- [x] [Guidance](journey/2026-12-20/guidance/README.md) · Test thrust loss after each command and delayed group shutdown. Preserve the 30-minute predictor failure.
+- [x] [STARI design benchmark](evidence/stari/README.md) · Check five analytical baseline envelopes and compare two independent numerical implementations.
+- [x] [Velocity sensitivity](evidence/stari/dispersion.csv) · Fit one orbit and score four later orbits. Save the largest adverse case.
+- [x] [Replay](evidence/stari/preview.mp4) · Six views with time, physical units and signed image intensities. Separate actual flight geometry from illustrative meshes.
+
+## Next experiment · Can feedback recover the failed releases?
+
+- [ ] Freeze the open-loop S1 results. Reproduce trial 126 at 0.1 mm/s before selecting controller gains. Keep this trial for development only.
+- [ ] Implement relative navigation with timestamped range, range rate and bearing measurements. Derive noise from a named sensor study or label a sweep hypothetical. Measure bias, normalized errors and filter consistency against hidden truth.
+- [ ] Compare no trim, one trim, perfect-state feedback and estimated-state feedback on new draws. Include minimum impulse, thrust direction, actuation delay and saturation. Score path RMS, threshold time, separation, impulse cost and missed observing windows. Publish all seeds.
+- [ ] Cross-check STK. First match the two-body reference and J2-only runs from identical initial states. Save STK version, coordinate convention, constants, step controls and residuals. Then add perturbations individually. Compare against the Python solver envelopes before drawing conclusions.
+- [ ] Reconcile mean versus osculating elements with the paper. Validate the equivalent-delay convention and implement Sun, Earth limb and target availability gates before estimating optical observation time.
+
+## Instrument and flock research
+
+- [ ] Add spacecraft attitude, optical pointing jitter, beacon acquisition, fast steering and single-mode fiber coupling. Verify against optical limits and measured component curves. Keep optical beam transfer separate from millimeter-wave correlation.
+- [ ] Test a multi-burn distributed planner against the centralized safety filter with identical constraints. Evaluate single-fault escape at arbitrary times over an orbit. Include message loss.
+- [ ] Define a local observing utility from incremental independent Fourier coverage, delay rate and maneuver cost. Compare it with geometry-only flocking. Ablate separation, alignment and observation terms individually. Measure utility changes and local order parameters before making teleodynamics claims.
+- [ ] Distill feasible expert maneuvers and compare imitation, warm-start RL, scratch RL and classical planning on withheld targets. Count unsafe attempts and supervisor interventions. Report uncertainty across starts and training seeds.
+- [ ] Fit asymmetric lensed sources and mismatched profiles. Test radius bias and reconstruction residuals against a fixed array. Treat kilonova photometry as a separate target model requiring its own passbands and validation.
+- [ ] Verify the live macOS window. For Unity, verify coordinate handedness, baseline and signed delay on every exported frame before adding an independent camera.

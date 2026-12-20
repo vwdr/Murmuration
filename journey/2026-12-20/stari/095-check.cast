@@ -1,0 +1,8 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/stari/095-check", "timestamp": 1797799610}
+[0.0, "o", "2026-12-20T15:46:50.045939-05:00\r\n"]
+[0.0001, "o", "$ python -c 'import zipfile,pathlib\r\nwith zipfile.ZipFile(\"runs/stari/S1.zip\") as a:\r\n for name in [\"J2\",\"trim\"]:\r\n  with zipfile.ZipFile(\"evidence/stari/\"+name+\".zip\") as b:\r\n   for p in b.namelist():\r\n    assert b.read(p)==a.read(p)==pathlib.Path(\"runs/stari\",p).read_bytes()\r\n    print(p,\"byte match\")'\r\n"]
+[0.0263, "o", "J2/M01.e byte match\r\n"]
+[0.0263, "o", "J2/M02.e byte match\r\n"]
+[0.0264, "o", "trim/M01.e byte match\r\n"]
+[0.0264, "o", "trim/M02.e byte match\r\n"]
+[0.029, "o", "Exit status 0\r\n"]

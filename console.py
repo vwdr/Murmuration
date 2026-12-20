@@ -6,7 +6,7 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 from PIL import Image,ImageDraw
 import numpy as np
-from scenery import text,WHITE,MINT,GRAY,W,H
+from scenery import text,WHITE,GRAY,W,H
 
 LABELS = ['Orbit','Fleet','Tracker','Imaging','Phase','Recovery']
 
@@ -18,7 +18,7 @@ class Player:
         self.playing,self.auto = True,True
         self.drag = None
         self.last = monotonic()
-        self.fig = plt.figure(figsize=(13.6,8.5),facecolor='#030710')
+        self.fig = plt.figure(figsize=(13.6,8.5),facecolor='#080808')
         self.fig.canvas.manager.set_window_title('Murmuration   /   Flight replay')
         self.ax = self.fig.add_axes([0,0,1,1])
         self.ax.set_axis_off()
@@ -31,17 +31,22 @@ class Player:
             self.fig.canvas.mpl_connect(ev,fn)
 
     def frame(self):
-        img = Image.new('RGB',(W,1000),'#091524')
+        img = Image.new('RGB',(W,1000),'#0e0e0e')
         img.paste(self.v.draw(self.view,self.t))
         d = ImageDraw.Draw(img)
         buttons = [('Pause' if self.playing else 'Play',self.playing)]
         buttons += [(f'{i+1}  {label}',self.view==i) for i,label in enumerate(LABELS)]
         buttons += [('Auto',self.auto),(f'{self.rate}x',False),('Reset',False)]
+        d.line((48,895,1552,895),fill='#555555',width=2)
+        x = 48+1504*self.t/self.v.m.duration
+        d.line((48,895,x,895),fill=WHITE,width=2)
+        d.ellipse((x-4,891,x+4,899),fill=WHITE)
         for i,(label,on) in enumerate(buttons):
-            x = 45+152*i
-            d.rounded_rectangle((x,909,x+138,950),7,fill='#1a414b' if on else '#13253a')
-            text(d,x+69,929,label,18,MINT if on else WHITE,'bold','mm')
-        text(d,48,975,'Drag timeline to seek    /    Drag Orbit or Fleet to rotate    /    Scroll to zoom    /    L links    /    N next craft    /    S snapshot',16,GRAY)
+            x = 114+152*i
+            if on:
+                d.line((x-28,950,x+28,950),fill=WHITE,width=1)
+            text(d,x,929,label,18,WHITE if on else GRAY,'regular','mm')
+        text(d,48,978,'Drag to rotate     Scroll to zoom     L  Baselines     N  Next telescope     S  Save frame',15,GRAY,'mono')
         return img
 
     def redraw(self):
@@ -104,7 +109,7 @@ class Player:
         x,y = event.xdata,event.ydata
         if 909<=y<=950 and 45<=x<1565:
             return self.command(int((x-45)//152))
-        if 776<=y<=812:
+        if 882<=y<=907:
             self.drag = 'seek'
             self.playing = False
             self.move(event)

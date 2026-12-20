@@ -6,10 +6,8 @@ from PIL import Image,ImageDraw,ImageFont
 from pathlib import Path
 
 W,H = 1600,900
-WHITE = '#f3f6fb'
-MINT = '#83eedb'
-GOLD = '#ffbc81'
-GRAY = '#aabbd0'
+WHITE = '#f2f1ec'
+GRAY = '#a1a1a0'
 MONO = '/System/Library/Fonts/Menlo.ttc'
 SANS = '/System/Library/Fonts/Avenir Next.ttc'
 
@@ -58,14 +56,14 @@ STARS,BRIGHT,TINT = stars()
 
 
 def space(cam):
-    img = Image.new('RGB',(W,H),(3,7,15))
+    img = Image.new('RGB',(W,H),(1,1,2))
     a = STARS@cam.axes[2]
     ids = np.flatnonzero(a>cam.focal/np.hypot(cam.focal,1540))
     uv,z = cam.project(STARS[ids],True)
     mask = (uv[:,0]>0)&(uv[:,0]<W)&(uv[:,1]>0)&(uv[:,1]<H)
     pixels = uv[mask]
     ids = ids[mask]
-    brightness = 26+BRIGHT[ids]*177
+    brightness = 17+BRIGHT[ids]*128
     colors = np.clip(brightness[:,None]*np.stack([.87+.2*TINT[ids],.96+TINT[ids]*.04,1.12-.2*TINT[ids]],1),0,255).astype('uint8')
     a = np.asarray(img).copy()
     x,y = pixels.astype(int).T
@@ -101,15 +99,15 @@ def planet(radius,light):
         a = 4*np.exp(-12*(dx*dx+dy*dy))
         x,y = cx+dx*np.cos(a)-dy*np.sin(a),cy+dx*np.sin(a)+dy*np.cos(a)
     fractal = sum(noise(3*2**i,x,y*1.7)*(.81**i) for i in range(9))
-    cloud = np.clip((fractal-.25)*.44,0,1)
+    cloud = np.clip((fractal+.04)*.44,0,1)
     surface = np.clip(.3*noise(3,u,v)+.16*noise(7,u,v)+.08*noise(20,u,v)-.32,0,1)
     sun = unit(light)
     mu = u*sun[0]+v*sun[1]+z*sun[2]
     day = np.clip(mu+.03,0,1)**.58
     rgb = np.zeros((*r.shape,4),dtype='uint8')
-    for i,(sea,land,air) in enumerate(zip([10,52,105],[115,97,43],[68,160,255])):
+    for i,(sea,land,air) in enumerate(zip([32,55,75],[115,97,43],[85,120,155])):
         albedo = sea+land*surface+cloud*(239-sea)
-        col = (albedo*(day+.016)+[2,5,13][i])
+        col = (albedo*(day+.016)+[1,2,3][i])
         rim = np.exp(-z*5)*np.clip(mu+.5,0,1)
         col += air*(.18+.72*rim)*day
         col += air*np.exp(-abs(r-1)*105)*np.clip(mu+.45,0,1)
@@ -125,5 +123,5 @@ def earth(img,cam,origin):
     if z<=0: return
     radius = int(cam.focal*6378137./np.sqrt(np.dot(direction,direction)-6378137.**2))
     if p[0]+radius<0 or p[0]-radius>W or p[1]+radius<0 or p[1]-radius>H: return
-    body = planet(radius,(-.72,-.48,-.16))
+    body = planet(radius,(-.72,-.48,.04))
     img.paste(body,(int(p[0]-body.width/2),int(p[1]-body.height/2)),body)

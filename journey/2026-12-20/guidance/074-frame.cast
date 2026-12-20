@@ -1,0 +1,7 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/guidance/074-frame", "timestamp": 1797798672}
+[0.0, "o", "2026-12-20T15:31:12.362321-05:00\r\n"]
+[0.0, "o", "$ python framing.py\r\n"]
+[1.5984, "o", "camera 1 left top right bottom [ 175.  244. 1076.  696.]\r\n"]
+[1.5985, "o", "camera 2 left top right bottom [204. 184. 842. 713.]\r\n"]
+[1.5985, "o", "camera 3 left top right bottom [283. 345. 768. 563.]\r\n"]
+[1.7955, "o", "Exit status 0\r\n"]

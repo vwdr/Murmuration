@@ -82,7 +82,7 @@ class FlightChecks(unittest.TestCase):
         p = Player(Viewer(self.m))
         p.key(SimpleNamespace(key=' '))
         self.assertFalse(p.playing)
-        p.press(SimpleNamespace(xdata=800,ydata=794))
+        p.press(SimpleNamespace(xdata=800,ydata=895))
         p.release(None)
         self.assertEqual(p.t,3600)
         for key in '123456':

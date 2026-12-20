@@ -1,0 +1,10 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/guidance/072-horizon", "timestamp": 1797798573}
+[0.0, "o", "2026-12-20T15:29:33.790477-05:00\r\n"]
+[0.0, "o", "$ python -u horizon.py\r\n"]
+[0.696, "o", "survey22 M04-05 T+0,30,60 min [231.52962596  55.60161824 189.47833556] minimum, time (s) 51.5313781942519 1985\r\n"]
+[0.7646, "o", "guard-survey22 M04-05 T+0,30,60 min [250.3620523  125.00605301 113.15911707] minimum, time (s) 93.82553693979399 2815\r\n"]
+[5.7062, "o", "scratch 60 min failures (common, single) 3 3\r\n"]
+[10.9558, "o", "guard-scratch 60 min failures (common, single) 3 3\r\n"]
+[15.883, "o", "survey 60 min failures (common, single) 48 36\r\n"]
+[21.1147, "o", "guard-survey 60 min failures (common, single) 48 35\r\n"]
+[21.3084, "o", "Exit status 0\r\n"]

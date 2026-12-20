@@ -1,0 +1,4 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/guidance/070-stk", "timestamp": 1797798536}
+[0.0, "o", "2026-12-20T15:28:56.061589-05:00\r\n"]
+[0.0, "o", "$ python ephemeris.py\r\n"]
+[0.8457, "o", "Exit status 0\r\n"]

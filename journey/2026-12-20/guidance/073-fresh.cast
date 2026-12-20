@@ -1,0 +1,11 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/guidance/073-fresh", "timestamp": 1797798601}
+[0.0, "o", "2026-12-20T15:30:01.301777-05:00\r\n"]
+[0.0001, "o", "$ python -u extension_study.py\r\n"]
+[0.7827, "o", "60 min planner, 60015, M04/05 minimum 125.00797869389075 at 3090\r\n"]
+[10.8559, "o", "survey failures nominal, common30, single30, common60, single60 0 7 3 45 39\r\n"]
+[10.856, "o", "means 13.92146 0.02721 0.35087 slack cases 0\r\n"]
+[20.5794, "o", "guard-survey failures nominal, common30, single30, common60, single60 0 0 0 45 39\r\n"]
+[20.5796, "o", "means 13.90243 0.02731 0.3509 slack cases 0\r\n"]
+[31.2606, "o", "long-survey failures nominal, common30, single30, common60, single60 0 0 0 0 22\r\n"]
+[31.2609, "o", "means 13.5736 0.02725 0.35023 slack cases 3\r\n"]
+[31.4555, "o", "Exit status 0\r\n"]

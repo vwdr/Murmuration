@@ -1,0 +1,10 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/guidance/086-weights", "timestamp": 1797799018}
+[0.0, "o", "2026-12-20T15:36:58.380871-05:00\r\n"]
+[0.0001, "o", "$ python -c 'import numpy as np, pathlib\r\nfor p in pathlib.Path(\"checkpoints\").glob(\"*.npz\"):\r\n if p.stem.startswith((\"survey\",\"scratch\")):\r\n  a,b=np.load(p),np.load(\"runs/\"+p.name)\r\n  print(p,all(np.array_equal(a[k],b[k]) for k in a.files))'\r\n"]
+[0.0508, "o", "checkpoints/survey11.npz True\r\n"]
+[0.0509, "o", "checkpoints/scratch22.npz True\r\n"]
+[0.0509, "o", "checkpoints/scratch33.npz True\r\n"]
+[0.0509, "o", "checkpoints/survey33.npz True\r\n"]
+[0.0509, "o", "checkpoints/survey22.npz True\r\n"]
+[0.0509, "o", "checkpoints/scratch11.npz True\r\n"]
+[0.0574, "o", "Exit status 0\r\n"]

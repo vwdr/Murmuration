@@ -1,0 +1,4 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/guidance/084-desktop", "timestamp": 1797798959}
+[0.0, "o", "2026-12-20T15:35:59.225871-05:00\r\n"]
+[0.0, "o", "$ env MPLBACKEND=Agg python -c 'from console import Player,plt; from flight import Viewer,Mission; p=Player(Viewer(Mission())); p.fig.canvas.draw();p.fig.savefig(\"runs/guidance/desktop.png\");plt.close(p.fig)'\r\n"]
+[2.0506, "o", "Exit status 0\r\n"]

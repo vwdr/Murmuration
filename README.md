@@ -6,11 +6,17 @@ This Python research simulator flies eight independent spacecraft for two hours.
 
 ## Flight replay · 20 December 2026
 
-[Watch the six-view flight](evidence/flight/preview.mp4) · [Controls and data](evidence/flight/README.md) · [Failure journal](journey/2026-12-20/flight/README.md)
+[Watch the six-view flight](evidence/guidance/observatory.mp4) · [Controls and data](evidence/flight/README.md) · [Failure journal](journey/2026-12-20/guidance/README.md)
 
-![Murmuration in orbit](evidence/flight/view1.png)
+![Murmuration in orbit](evidence/guidance/Orbit.png)
 
 Launch.command now starts the orbital replay. Diagnostics.command retains the original two-controller comparison. The new renderer follows a measured trajectory through spacecraft, formation, tracking and instrument views. The calibration experiment estimates station phases from a noisy point reference.
+
+## What if one telescope stops thrusting?
+
+[Encounter film](evidence/guidance/Coast.mp4) · [Data and reproduction](evidence/guidance/README.md) · [Research, failures and next experiments](journey/2026-12-20/guidance/README.md)
+
+An hour of predicted coasting protected against joint thrust loss in one matched test. A single failure with seven craft continuing planned commands still led to close passes. A separate trial measured how much time the other craft could wait before cutting thrust. The default movie follows the original local controller. The encounter film compares that architecture with two centralized guidance variants.
 
 ## 20 December 2026 · New survey comparison
 

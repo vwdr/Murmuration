@@ -7,10 +7,10 @@ from PIL import Image,ImageDraw
 from scenery import unit,W,H
 
 DARK = (38,51,68)
-GOLD = (229,152,53)
+GOLD = (199,154,88)
 ALLOY = (169,187,202)
-FOIL = (242,197,98)
-PANEL = (32,74,153)
+FOIL = (226,199,129)
+PANEL = (30,48,72)
 
 
 @lru_cache(None)
@@ -73,8 +73,8 @@ def geometry(detail):
                     for k in (-1,0,1):
                         box([side*.048,y+k*.346,-.75],[.004,.009,1.42],FOIL)
     # Three-meter paraboloid with 1.55 m focal length, panel gaps and support truss.
-    n = 48 if detail else 16
-    nr = 9 if detail else 3
+    n = 80 if detail else 16
+    nr = 14 if detail else 3
     def point(r,t):
         return [r*np.cos(t),r*np.sin(t),r*r/6.2]
     for i in range(n):
@@ -82,11 +82,11 @@ def geometry(detail):
         for j in range(nr):
             r0 = .09+1.41*j/nr
             r1 = .09+1.41*(j+1)/nr
-            color = np.array([231,206,154])*g.uniform(.91,1.035)
+            color = np.array([201,202,196])*g.uniform(.91,1.035)
             quad(point(r0,a),point(r1,a),point(r1,b),point(r0,b),color)
         p,q = point(1.5,a),point(1.5,b)
         quad(p,q,np.array(q)-[0,0,.08],np.array(p)-[0,0,.08],GOLD)
-        if detail and i%3==0:
+        if detail and i%5==0:
             for j in range(nr):
                 rod(point(1.5*j/nr,a),point(1.5*(j+1)/nr,a),.006,DARK,3)
             rod(point(1.5,a),[0,0,-.25],.018,ALLOY,4)
@@ -121,9 +121,9 @@ def fleet(img,cam,points,scale=1.,detail=False):
         view = unit(cam.eye-center)
         normal = np.where((n@view)[:,None]<0,-n,n)
         sun = unit([.64,-.36,.84])
-        light = .24+.74*np.clip(normal@sun,0,1)
+        light = .12+.97*np.clip(normal@sun,0,1)
         spec = np.maximum(0,normal@unit(view+sun))**52
-        colors = np.clip(col*light[:,None]+spec[:,None]*135+[0,3,9],0,255)
+        colors = np.clip(col*light[:,None]+spec[:,None]*162+[0,1,3],0,255)
         xy,z = cam.project(center+p*scale)
         allp.append(np.concatenate((xy,z[:,:,None]),axis=-1))
         allc.append(colors)

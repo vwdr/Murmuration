@@ -1,0 +1,10 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/guidance/080-summary", "timestamp": 1797798892}
+[0.0, "o", "2026-12-20T15:34:52.268141-05:00\r\n"]
+[0.0001, "o", "$ python -c 'import csv\r\ndef read(s):return list(csv.DictReader(open(\"runs/guidance/\"+s+\".csv\")))\r\na=read(\"all_response\")\r\nprint(sum(q not in a for q in read(\"response\")))\r\nfor t in [\"0\",\"90\",\"180\",\"360\",\"3600\"]:\r\n r=[d for d in a if d[\"delay_s\"]==t]\r\n print(t,sum(float(d[\"min_m\"])<100 for d in r),min(r,key=lambda d:float(d[\"min_m\"])))'\r\n"]
+[0.0149, "o", "0\r\n"]
+[0.015, "o", "0 0 {'policy': 'long-survey22', 'start': '62004', 'delay_s': '0', 'failed': '1', 'cut': '60', 'min_m': '124.6315751625081', 'failed_cases': '0'}\r\n"]
+[0.015, "o", "90 0 {'policy': 'long-survey11', 'start': '62002', 'delay_s': '90', 'failed': '7', 'cut': '1', 'min_m': '112.19915582821103', 'failed_cases': '0'}\r\n"]
+[0.015, "o", "180 0 {'policy': 'long-survey11', 'start': '62002', 'delay_s': '180', 'failed': '7', 'cut': '1', 'min_m': '100.24604521093757', 'failed_cases': '0'}\r\n"]
+[0.015, "o", "360 5 {'policy': 'long-survey11', 'start': '62002', 'delay_s': '360', 'failed': '7', 'cut': '1', 'min_m': '80.33735265676457', 'failed_cases': '12'}\r\n"]
+[0.015, "o", "3600 25 {'policy': 'long-survey22', 'start': '62003', 'delay_s': '3600', 'failed': '1', 'cut': '1', 'min_m': '48.8571079615942', 'failed_cases': '15'}\r\n"]
+[0.0166, "o", "Exit status 0\r\n"]

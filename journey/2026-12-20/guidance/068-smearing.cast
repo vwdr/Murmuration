@@ -1,0 +1,10 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/guidance/068-smearing", "timestamp": 1797798511}
+[0.0, "o", "2026-12-20T15:28:31.473636-05:00\r\n"]
+[0.0001, "o", "$ python -u correlator.py\r\n"]
+[2.1797, "o", "survey22 90 worst ring, edge, mean image cosine 0.00694484085434377 0.24984424344977363 0.3817542999877293\r\n"]
+[2.1798, "o", "survey22 15 worst ring, edge, mean image cosine 0.0018976663699835639 0.07295393340098133 0.38185463933125496\r\n"]
+[4.0188, "o", "guard-survey22 90 worst ring, edge, mean image cosine 0.006923849459287146 0.2490701787989893 0.379646745495632\r\n"]
+[4.0188, "o", "guard-survey22 15 worst ring, edge, mean image cosine 0.0018976663699835639 0.07295393340098133 0.37973587293025557\r\n"]
+[5.6082, "o", "rotate 90 worst ring, edge, mean image cosine 0.009455955928080906 0.33243363128283565 0.36445801791987464\r\n"]
+[5.6083, "o", "rotate 15 worst ring, edge, mean image cosine 0.0019527959297490627 0.07502570086664795 0.3645657215856185\r\n"]
+[5.7969, "o", "Exit status 0\r\n"]

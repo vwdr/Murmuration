@@ -12,7 +12,11 @@ RUNS = Path('runs')
 
 
 @torch.no_grad()
-def simulate(name, seeds):
+def simulate(name, seeds, log=None):
+    from guidance import shield
+    protected = name.startswith(("guard-","long-"))
+    horizon = 3600 if name.startswith("long-") else 1800
+    name = name.removeprefix("guard-").removeprefix("long-")
     y = D.initial(seeds)
     actor = None if name in ('drift','expert','rotate') else load(name)
     history, utility, actions = [y], [], []
@@ -25,6 +29,7 @@ def simulate(name, seeds):
             u = D.teacher(*D.edges(y))
         else:
             u = D.limit(actor(tensor(y)).numpy().astype(float))
+        if protected: u = shield(y,u,log,horizon)
         z = D.propagate(y,u)
         history.append(z)
         utility.append(D.reward(y,z,u))

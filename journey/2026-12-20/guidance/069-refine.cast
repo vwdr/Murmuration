@@ -1,0 +1,12 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/guidance/069-refine", "timestamp": 1797798535}
+[0.0, "o", "2026-12-20T15:28:55.134460-05:00\r\n"]
+[0.0001, "o", "$ python -u coast_case.py\r\n"]
+[0.7536, "o", "Traceback (most recent call last):\r\n"]
+[0.7537, "o", "  File \"~/Documents/ChatGPT/ISAAC/Murmuration/coast_case.py\", line 48, in <module>\r\n"]
+[0.7537, "o", "    audit()\r\n"]
+[0.7537, "o", "    ~~~~~^^\r\n"]
+[0.7537, "o", "  File \"~/Documents/ChatGPT/ISAAC/Murmuration/coast_case.py\", line 24, in audit\r\n"]
+[0.7537, "o", "    k,i = np.unravel_index(b.argmin(),b.shape)\r\n"]
+[0.7537, "o", "    ^^^\r\n"]
+[0.7537, "o", "ValueError: too many values to unpack (expected 2, got 3)\r\n"]
+[0.9043, "o", "Exit status 1\r\n"]

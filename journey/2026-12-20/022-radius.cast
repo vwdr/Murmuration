@@ -1,0 +1,12 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/022-radius", "timestamp": 1797796644}
+[0.0, "o", "2026-12-20T14:57:24.720133-05:00\r\n"]
+[0.0001, "o", "$ python -u radius.py\r\n"]
+[1.1631, "o", "drift MAE (mas) for 0,100 um: [0.49910929 0.72054555] grid flags 0\r\n"]
+[1.8011, "o", "rotate MAE (mas) for 0,100 um: [0.55733107 0.79422005] grid flags 0\r\n"]
+[2.4511, "o", "scratch11 MAE (mas) for 0,100 um: [0.51301976 0.71563982] grid flags 0\r\n"]
+[3.1045, "o", "scratch22 MAE (mas) for 0,100 um: [0.57887654 0.77828051] grid flags 0\r\n"]
+[3.778, "o", "scratch33 MAE (mas) for 0,100 um: [0.51924136 0.74989361] grid flags 0\r\n"]
+[4.5186, "o", "survey11 MAE (mas) for 0,100 um: [0.45118862 0.63999501] grid flags 0\r\n"]
+[5.2611, "o", "survey22 MAE (mas) for 0,100 um: [0.46016597 0.66891451] grid flags 0\r\n"]
+[5.9984, "o", "survey33 MAE (mas) for 0,100 um: [0.45606541 0.6459468 ] grid flags 0\r\n"]
+[6.2261, "o", "Exit status 0\r\n"]

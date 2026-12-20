@@ -14,11 +14,13 @@ RUNS = Path('runs')
 @torch.no_grad()
 def simulate(name, seeds):
     y = D.initial(seeds)
-    actor = None if name in ('drift','expert') else load(name)
+    actor = None if name in ('drift','expert','rotate') else load(name)
     history, utility, actions = [y], [], []
-    for _ in range(D.STEPS):
+    for step in range(D.STEPS):
         if name=='drift':
             u = np.zeros_like(y[...,:3])
+        elif name=='rotate':
+            u = D.rotate(y, history[0], step*D.DT)
         elif name=='expert':
             u = D.teacher(*D.edges(y))
         else:
@@ -54,7 +56,7 @@ if __name__=='__main__':
     rows = []
     for policy in ['drift','expert','bc','cold','warm','survey']:
         group = []
-        for model in ([policy] if policy in ('drift','expert') else [policy+str(i) for i in (11,22,33)]):
+        for model in ([policy] if policy in ('drift','expert','rotate') else [policy+str(i) for i in (11,22,33)]):
             histories, actions, rewards = simulate(model, STARTS)
             for i,seed in enumerate(STARTS):
                 row = dict(model=model,seed=seed,utility=rewards[i],

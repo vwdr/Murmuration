@@ -1,0 +1,11 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/027-video-check", "timestamp": 1797796767}
+[0.0, "o", "2026-12-20T14:59:27.180427-05:00\r\n"]
+[0.0, "o", "$ ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=codec_name,width,height,duration,nb_read_frames runs/encounter.mp4\r\n"]
+[0.1903, "o", "[STREAM]\r\n"]
+[0.1903, "o", "codec_name=h264\r\n"]
+[0.1903, "o", "width=1440\r\n"]
+[0.1904, "o", "height=810\r\n"]
+[0.1904, "o", "duration=25.083333\r\n"]
+[0.1904, "o", "nb_read_frames=301\r\n"]
+[0.1904, "o", "[/STREAM]\r\n"]
+[0.191, "o", "Exit status 0\r\n"]

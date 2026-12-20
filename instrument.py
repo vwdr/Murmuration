@@ -12,13 +12,13 @@ THETA = np.sqrt(4*1.1e11*1.98847e30*G/C**2 * .85/(1.1*1.7*1e9*PC))
 SIGMA = SEFD/(EFF*np.sqrt(2*BAND*DT))
 
 
-def lens():
+def lens(theta=THETA, width_scale=1.):
     # Back-project each image pixel and preserve surface brightness.
     x = (np.arange(PIX)-PIX//2)*DX
     a,b = np.meshgrid(x,x)
-    scale = 1-THETA**2/np.maximum(a*a+b*b,1e-35)
-    source = np.exp(-.5*(((a*scale-.06*ARC)/(.12*ARC))**2 +
-                          ((b*scale+.025*ARC)/(.09*ARC))**2))
+    scale = 1-theta**2/np.maximum(a*a+b*b,1e-35)
+    source = np.exp(-.5*(((a*scale-.06*ARC)/(.12*ARC*width_scale))**2 +
+                          ((b*scale+.025*ARC)/(.09*ARC*width_scale))**2))
     source[PIX//2,PIX//2] = 0.
     return source/source.sum()  # nominal integrated lensed flux 1 Jy
 

@@ -1,5 +1,9 @@
 # Engineering journal · 20 December 2026
 
+[20 December 2026 · Session 2 — matched RL, failed close approach, lens measurement and model mismatch](2026-12-20/README.md)
+
+## Session 1 · Initial simulator
+
 Keep failures here, separate from validated results. For future work, run a named command with e.g. `python record.py 019-name python -u test_sim.py`. Each .cast is a timestamped terminal output recording (asciicast v2). Read as text or use asciinema play. Preserve the failed run before rerunning. Include the model, seed, symptom, mechanism, change and verification. Use a saved simulation frame or trajectory replay for behavior failures. Avoid capturing unrelated windows, credentials or private team materials.
 
 ## 00 · Wrong first deliverable

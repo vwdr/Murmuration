@@ -1,0 +1,12 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/024-inner", "timestamp": 1797796699}
+[0.0, "o", "2026-12-20T14:58:19.959116-05:00\r\n"]
+[0.0, "o", "$ ffmpeg -hide_banner -version\r\n"]
+[0.0049, "o", "ffmpeg version 6.1.1 Copyright (c) 2000-2023 the FFmpeg developers\r\n"]
+[0.005, "o", "built with Apple clang version 13.1.6 (clang-1316.0.21.2.5)\r\n"]
+[0.005, "o", "configuration: --prefix=/Volumes/tempdisk/sw --extra-cflags=-fno-stack-check --arch=arm64 --cc=/usr/bin/clang --enable-gpl --enable-libvmaf --enable-libbluray --enable-libopenjpeg --enable-libopus --enable-libmp3lame --enable-libx264 --enable-libx265 --enable-libvpx --enable-libwebp --enable-libass --enable-libfreetype --enable-fontconfig --enable-libtheora --enable-libvorbis --enable-libsnappy --enable-libaom --enable-libvidstab --enable-libzimg --enable-libsvtav1 --enable-libharfbuzz --enable-libkvazaar --enable-version3 --pkg-config-flags=--static --enable-ffplay --enable-postproc --enable-nonfree --enable-neon --enable-runtime-cpudetect --disable-indev=qtkit --disable-indev=x11grab_xcb\r\n"]
+[0.005, "o", "libavutil      58. 29.100 / 58. 29.100\r\n"]
+[0.005, "o", "libavcodec     60. 31.102 / 60. 31.102\r\n"]
+[0.005, "o", "libavformat    60. 16.100 / 60. 16.100\r\n"]
+[0.005, "o", "libavdevice    60.  3.100 / 60.  3.100\r\n"]
+[0.005, "o", "libavfilter     9. 12.100 /  9. 12.100\r\n"]
+[0.005, "o", "libswscale      7.  5.100 /  7.  5.100\r\n"]

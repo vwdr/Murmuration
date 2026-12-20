@@ -1,0 +1,7 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/025-pipe-fixed", "timestamp": 1797796700}
+[0.0, "o", "2026-12-20T14:58:20.012420-05:00\r\n"]
+[0.0, "o", "$ bash -o pipefail -c 'python record.py 2026-12-20/025-inner ffmpeg -hide_banner -version | head -3'\r\n"]
+[0.0258, "o", "2026-12-20T14:58:20.032813-05:00\r\n"]
+[0.0258, "o", "$ ffmpeg -hide_banner -version\r\n"]
+[0.0258, "o", "ffmpeg version 6.1.1 Copyright (c) 2000-2023 the FFmpeg developers\r\n"]
+[0.029, "o", "Exit status 0\r\n"]

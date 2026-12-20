@@ -1,0 +1,12 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/029-grid", "timestamp": 1797796787}
+[0.0, "o", "2026-12-20T14:59:47.356764-05:00\r\n"]
+[0.0, "o", "$ python -u sensitivity.py\r\n"]
+[7.1499, "o", "drift median / max shift (mas) 0.04731322780027192 0.2032622020778918 flags 0 wide source MAE [0.77709735 0.85778809]\r\n"]
+[14.5453, "o", "rotate median / max shift (mas) 0.08412725522710662 0.3415673213144066 flags 0 wide source MAE [0.9600291  1.10877714]\r\n"]
+[22.0039, "o", "scratch11 median / max shift (mas) 0.038255873193226986 0.27587279574592394 flags 0 wide source MAE [0.77061268 0.86049314]\r\n"]
+[28.6266, "o", "scratch22 median / max shift (mas) 0.04284489403427738 0.23357689265002257 flags 0 wide source MAE [0.82467506 0.95583278]\r\n"]
+[35.1736, "o", "scratch33 median / max shift (mas) 0.05103913823373274 0.23943040902563162 flags 0 wide source MAE [0.81007483 0.92160931]\r\n"]
+[41.6946, "o", "survey11 median / max shift (mas) 0.026558188902015 0.1328258073791666 flags 0 wide source MAE [1.24274828 1.28815853]\r\n"]
+[48.2645, "o", "survey22 median / max shift (mas) 0.024598142217668872 0.11165668210866286 flags 0 wide source MAE [1.24588657 1.24987589]\r\n"]
+[55.3389, "o", "survey33 median / max shift (mas) 0.02599987623491673 0.12325611917274326 flags 0 wide source MAE [1.24711891 1.28447097]\r\n"]
+[55.5997, "o", "Exit status 0\r\n"]

@@ -1,0 +1,12 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/030-wide", "timestamp": 1797796840}
+[0.0, "o", "2026-12-20T15:00:40.227709-05:00\r\n"]
+[0.0001, "o", "$ python -u stress.py\r\n"]
+[7.2434, "o", "drift wide fine-grid MAE [0.77236013 0.85078413]\r\n"]
+[13.1316, "o", "rotate wide fine-grid MAE [0.94183835 1.09974266]\r\n"]
+[18.9731, "o", "scratch11 wide fine-grid MAE [0.76553637 0.86097375]\r\n"]
+[24.87, "o", "scratch22 wide fine-grid MAE [0.81480437 0.9454297 ]\r\n"]
+[30.7172, "o", "scratch33 wide fine-grid MAE [0.80228913 0.91174261]\r\n"]
+[36.7885, "o", "survey11 wide fine-grid MAE [1.2340259 1.2805746]\r\n"]
+[43.1963, "o", "survey22 wide fine-grid MAE [1.234303   1.24152424]\r\n"]
+[49.9898, "o", "survey33 wide fine-grid MAE [1.23646918 1.2755736 ]\r\n"]
+[50.195, "o", "Exit status 0\r\n"]

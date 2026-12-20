@@ -1,0 +1,5 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/026-encounter", "timestamp": 1797796738}
+[0.0, "o", "2026-12-20T14:58:58.474625-05:00\r\n"]
+[0.0001, "o", "$ python -u incident.py\r\n"]
+[1.2142, "o", "Closest approach at second 5305 sampled minima [np.float64(55.98436273600528), np.float64(188.83310672587243)]\r\n"]
+[7.0301, "o", "Exit status 0\r\n"]

@@ -103,3 +103,17 @@ def reward(y, z, u):
     gap = closest(y,z)
     return (-local.mean((1,2)) + .055*diversity - .035*(u*u).sum(-1).mean(-1)
             - 3*np.maximum(0,1-gap/180)**2 - 4*(gap<KEEP))
+
+
+def rotate(y, initial_state, t, rate=1.8e-4):
+    """Centralized reference tracking, rotating initial shape about inertial +Z."""
+    def center(a):
+        return a-a.mean(axis=-2,keepdims=True)
+    c,s = np.cos(rate*t), np.sin(rate*t)
+    target = center(initial_state[...,:3]) @ np.array([[c,s,0],[-s,c,0],[0,0,1]])
+    omega = np.array([0.,0.,rate])
+    speed = np.cross(omega,target)
+    acc = np.cross(omega,speed)-center(gravity(y[...,:3]))
+    # Critical damping, 1600 s characteristic time, same actuator saturation.
+    acc += (target-center(y[...,:3]))/1600**2 + 2*(speed-center(y[...,3:6]))/1600
+    return limit(acc*y[...,6:]/THRUST)

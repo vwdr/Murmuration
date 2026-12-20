@@ -4,6 +4,16 @@ Can a flock keep enough distance to fly together while changing its geometry fas
 
 This Python research simulator flies eight independent spacecraft for two hours. Each acts on nearby relative positions and velocities. A synthetic 1.3 mm interferometer observes an extended source behind a point lens. The experiment compares a flocking expert, imitation learning, RL and a change to the training objective. The first browser demo is preserved in archive/browser. Its transient search is outside the current physics model.
 
+## 20 December 2026 · New survey comparison
+
+[Engineering journal](journey/2026-12-20/README.md) · [25-second encounter video](journey/2026-12-20/encounter.mp4) · [Reproduction and data](evidence/round2/README.md)
+
+I compared a survey policy initialized by imitation with one trained from scratch under the same reward. The warm start improved map cosine on 88 of 96 matched trials. A centralized rotating formation produced a similar mean image score using more propellant and keeping a larger minimum separation. Source assumptions changed which controller measured the ring most accurately.
+
+![Measurement and propellant comparison](evidence/round2/measurement.png)
+
+## First experiment
+
 ![Two trained controllers on start 30000](evidence/comparison.png)
 
 The top flock learns to hold formation. The bottom flock receives an additional training reward for visiting new spatial frequencies. Both use the same initial states, thermal noise and imitation weights. The right panel reports the closest pair in 3D. The left is a centered projection, so apparent overlaps there can be misleading.
@@ -45,7 +55,7 @@ Raw reference outcomes are in [evidence/validation.csv](evidence/validation.csv)
 | Imitation + formation RL | 0.155 | 352 | 7.21 | 0/96 |
 | Imitation + survey RL | 0.369 | 1,028 | 13.48 | 0/96 |
 
-Survey RL had higher average cosine at each training seed than formation RL. Its closest encounter was 125 m. The reward change costs fuel and clearance. We have not isolated whether imitation helps the survey objective. The next control is cold-start survey RL at identical rollout budget alongside a prescribed rotating formation.
+Survey RL had higher average cosine at each training seed than formation RL. Its closest encounter was 125 m. The reward change costs fuel and clearance. The first experiment alone cannot isolate whether imitation helps the survey objective. Round 2 above adds both a cold-start survey control and a prescribed rotating formation.
 
 ## Transfer from bird flocking
 

@@ -4,7 +4,13 @@
 
 This Python research simulator flies eight independent spacecraft for two hours. Each acts on nearby relative positions and velocities. A synthetic 1.3 mm interferometer observes an extended source behind a point lens. The experiment compares a flocking expert, imitation learning, RL and a change to the training objective. The first browser demo is preserved in archive/browser. Its transient search is outside the current physics model.
 
-[Research checklist](CHECKLIST.md) · [Latest engineering journal](journey/2026-12-20/adaptive/README.md)
+[Research checklist](CHECKLIST.md) · [Latest engineering journal](journey/2026-12-20/learning/README.md)
+
+## Learning from local science · 20 December 2026
+
+[Paired experiment](evidence/learning/README.md) · [Adverse flight replay](evidence/learning/77025.mp4) · [Engineering journal](journey/2026-12-20/learning/README.md)
+
+Across 48 new releases, imitation achieved 7.442 mas mean absolute radius error. Local RL fine-tuning yielded 7.531 mas. The paired difference is uncertain. Keep the raw adaptive expert as the reference while testing whether repeated observations provide independent information.
 
 ## Adaptive flight · 20 December 2026
 

@@ -1,0 +1,6 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/planning/179-shapes", "timestamp": 1797884004}
+[0.0, "o", "2026-12-21T15:13:24.286404-05:00\r\n"]
+[0.0001, "o", "$ python -c 'from burn_planning import *;from fisher import PRIOR;orbit=D.initial([91991,91992]);rel,heard=D.edges(orbit); options=L.actions(rel,heard)[...,1:11,:];flock=L.utility(rel,heard,options,orbit[...,6],\"flock\",720); picks=local_plan(rel,heard,orbit[...,6],options,np.zeros((2,8),int),np.tile(PRIOR,(2,8,1,1)),flock,True);print(global_plan(orbit,options,np.zeros(2,int),np.tile(PRIOR,(2,1,1)),flock,picks))'\r\n"]
+[1.5169, "o", "(array([[0, 3, 6, 1, 3, 4, 0, 7],\r\n"]
+[1.517, "o", "       [3, 7, 4, 6, 6, 9, 8, 8]]), array([0.13579595, 0.18819248]))\r\n"]
+[1.6989, "o", "Exit status 0\r\n"]

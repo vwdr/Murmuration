@@ -1,0 +1,7 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/bids/234-repeat", "timestamp": 1797889290}
+[0.0, "o", "2026-12-21T16:41:30.461046-05:00\r\n"]
+[0.0, "o", "$ python -u bid_repeat.py\r\n"]
+[3.7081, "o", "0 {'contrast': 'repeat exchange minus independent', 'n': 96, 'mean': np.float64(0.0004753569241001977), 'lo': np.float64(-0.0011799462054181901), 'hi': np.float64(0.0024542331057051266)}\r\n"]
+[6.7606, "o", "1 {'contrast': 'repeat exchange minus independent', 'n': 96, 'mean': np.float64(-0.003874963197831612), 'lo': np.float64(-0.007954039258757753), 'hi': np.float64(-0.0005174673627421062)}\r\n"]
+[7.2002, "o", "101022 repeat gain for vehicles 0 and 1 [0.00206026 0.01373889]\r\n"]
+[7.3565, "o", "Exit status 0\r\n"]

@@ -151,3 +151,5 @@ The two-layer edge network computes scalar coefficients from distance, relative 
 [Matched aperture study and flight replay](evidence/aperture/README.md) · 21 December 2026
 
 [Per-telescope credit and mixed roles](evidence/roles/README.md) · 21 December 2026
+
+[One-hop role negotiation and noise repeats](evidence/bids/README.md) · 21 December 2026

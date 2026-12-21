@@ -62,4 +62,6 @@ Updated 21 December 2026. A check means the listed experiment ran and has eviden
 ## Role selection · 2026-12-21
 
 - [x] [Test individual credit, role shuffling, mixed apertures and equal RMS correlated signal](evidence/roles/README.md).
-- [ ] Test whether a one-hop exchange of predicted gains prevents conflicting switches. Include zero-switch fallback, blackout trials and fresh releases.
+- [x] [Test one-hop gain exchange, all-short fallback and bid blackout on fresh releases](evidence/bids/README.md).
+
+- [ ] Train on repeated noise draws and evaluate uncertainty-aware bids against matched random vetoes on new releases.

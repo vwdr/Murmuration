@@ -1,0 +1,4 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/bids/233-decode", "timestamp": 1797889273}
+[0.0, "o", "2026-12-21T16:41:13.740299-05:00\r\n"]
+[0.0001, "o", "$ ffmpeg -v error -xerror -i runs/bids/Murmuration-Bids.mp4 -f null -\r\n"]
+[0.1116, "o", "Exit status 0\r\n"]

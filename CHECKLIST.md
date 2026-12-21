@@ -35,7 +35,8 @@ Updated 20 December 2026. A check means the listed experiment ran and has eviden
 - [x] [Replay 74087](journey/2026-12-20/learning/README.md) and test entropy fallback and on-grid calibration on independent starts.
 - [x] [Learn local science steering](evidence/learning/README.md) with imitation, warm RL and scratch RL on matched starts. Keep the adverse 77025 replay.
 - [ ] Separate raw and tempered learner inputs with a matched reward. Challenge the controller with unseen source shapes, offsets, orientations and correlated sensor error.
-- [ ] Compare sensitivity with incremental independent Fourier coverage using local memory. Preserve the wide-source reversal at 0.731 arcsec. Track executed utility after overrides and connectivity over time.
+- [x] [Compare local Fourier memory with raw, frozen and rotated controls](evidence/memory/README.md). Measure grid sensitivity and radius recovery.
+- [ ] Estimate radius information after accounting for flux and width using only local observations. Test against raw steering and memory on a crossed radius and orientation design. Preserve the wide-source reversal at 0.731 arcsec. Track executed utility after overrides and connectivity over time.
 - [ ] Extend the matched comparison of imitation, warm-start RL, scratch RL and classical planning on withheld targets. Count unsafe attempts and supervisor interventions. Report uncertainty across starts and training seeds.
 - [ ] Fit asymmetric lensed sources and mismatched profiles. Test radius bias and reconstruction residuals against a fixed array. Treat kilonova photometry as a separate target model requiring its own passbands and validation.
 - [ ] Verify the live macOS window. For Unity, verify coordinate handedness, baseline and signed delay on every exported frame before adding an independent camera.

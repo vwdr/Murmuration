@@ -4,7 +4,13 @@
 
 This Python research simulator flies eight independent spacecraft for two hours. Each acts on nearby relative positions and velocities. A synthetic 1.3 mm interferometer observes an extended source behind a point lens. The experiment compares a flocking expert, imitation learning, RL and a change to the training objective. The first browser demo is preserved in archive/browser. Its transient search is outside the current physics model.
 
-[Research checklist](CHECKLIST.md) · [Latest engineering journal](journey/2026-12-20/learning/README.md)
+[Research checklist](CHECKLIST.md) · [Latest engineering journal](journey/2026-12-20/memory/README.md)
+
+## Local observing history · 20 December 2026
+
+[Experiment and constraints](evidence/memory/README.md) · [Flight 80051](evidence/memory/80051.mp4) · [All paired starts](evidence/memory/Coverage.png)
+
+With only local records of past baselines the fleet sampled 8.3% more distinct Fourier cells. Mean absolute radius error changed by −0.016 mas with a paired 95% interval from −0.184 to +0.147. The raw local update remains the reference.
 
 ## Learning from local science · 20 December 2026
 

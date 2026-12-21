@@ -1,0 +1,5 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/planning/186-replay", "timestamp": 1797884252}
+[0.0, "o", "2026-12-21T15:17:32.774841-05:00\r\n"]
+[0.0, "o", "$ python -u planning_movie.py\r\n"]
+[9.0397, "o", "Verified all meshes and three final maps 1008\r\n"]
+[10.0419, "o", "Exit status 0\r\n"]

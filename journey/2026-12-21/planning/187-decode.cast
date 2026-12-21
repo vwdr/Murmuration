@@ -1,0 +1,4 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/planning/187-decode", "timestamp": 1797884280}
+[0.0, "o", "2026-12-21T15:18:00.583111-05:00\r\n"]
+[0.0001, "o", "$ ffmpeg -v error -xerror -i evidence/planning/Aperture.mp4 -f null -\r\n"]
+[0.0435, "o", "Exit status 0\r\n"]

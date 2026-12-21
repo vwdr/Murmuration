@@ -114,10 +114,14 @@ def raster():
     return lib
 
 
-def fleet(img,cam,points,scale=1.,detail=False):
-    p,n,col = geometry(detail)
+def fleet(img,cam,points,scale=1.,detail=False,*,body_to_inertial=None):
+    """Project body meshes at inertial centers in m, optionally applying attitude matrices."""
+    vertices,normals,col = geometry(detail)
+    if body_to_inertial is None:
+        body_to_inertial = np.broadcast_to(np.eye(3),(len(points),3,3))
     allp,allc = [],[]
-    for center in points:
+    for center,rotation in zip(points,body_to_inertial,strict=True):
+        p,n = vertices@rotation.T,normals@rotation.T
         view = unit(cam.eye-center)
         normal = np.where((n@view)[:,None]<0,-n,n)
         sun = unit([.64,-.36,.84])

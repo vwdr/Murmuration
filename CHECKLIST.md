@@ -1,6 +1,12 @@
 # Murmuration research checklist
 
-Updated 20 December 2026. A check means the listed experiment ran and has evidence. Keep failed runs under journey. For each new result record the prior reference, proposed change, units, assumptions, baseline, held-out test and a counterexample. Describe a method as new to this project until a literature review establishes priority.
+Updated 21 December 2026. A check means the listed experiment ran and has evidence. Keep failed runs under journey. For each new result record the prior reference, proposed change, units, assumptions, baseline, held-out test and a counterexample. Describe a method as new to this project until a literature review establishes priority.
+
+## Next planning experiment
+
+- [x] [Compare one burn, two burns and centralized coordinate search](evidence/planning/README.md). Integrate post-survey rigid-body motion. Check independent proximity sensing and image error.
+- [ ] Test whether local policies can create short projected baselines from identical releases. Account for maneuver cost, clearance, survey losses and delay.
+- [ ] Compare longer centralized horizons, persistent link recovery and an independently validated attitude model.
 
 ## Completed measurements
 

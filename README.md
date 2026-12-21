@@ -4,7 +4,13 @@
 
 This Python research simulator flies eight independent spacecraft for two hours. Each acts on nearby relative positions and velocities. A synthetic 1.3 mm interferometer observes an extended source behind a point lens. The experiment compares a flocking expert, imitation learning, RL and a change to the training objective. The first browser demo is preserved in archive/browser. Its transient search is outside the current physics model.
 
-[Research checklist](CHECKLIST.md) · [Latest engineering journal](journey/2026-12-20/network/README.md)
+[Research checklist](CHECKLIST.md) · [Latest engineering journal](journey/2026-12-21/planning/README.md)
+
+## Which baselines matter? · 21 December 2026
+
+[Planning study](evidence/planning/README.md) · [3D aperture replay](evidence/planning/Aperture.mp4) · [Deployment images](evidence/planning/Deployment.png)
+
+Two-burn guidance gave no clear radius improvement. A separate prescribed compact deployment reduced normalized image error by 32% on 16 fresh starts with reduced clearance. The next test is whether independent telescopes can create useful short baselines from the same initial conditions.
 
 ## Science sharing during outages · 20 December 2026
 

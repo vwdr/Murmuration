@@ -1,0 +1,5 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/risk/238-lint", "timestamp": 1797889728}
+[0.0, "o", "2026-12-21T16:48:48.207273-05:00\r\n"]
+[0.0, "o", "$ ruff check risk_credit.py risk_study.py\r\n"]
+[0.0359, "o", "All checks passed!\r\n"]
+[0.0365, "o", "Exit status 0\r\n"]

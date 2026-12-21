@@ -1,0 +1,3 @@
+# Follow-up · 20 December 2026
+
+After 174 the per-identity transition estimates lost to persistence. Test pooling transition counts over senders separately inside each receiver. Retain each link's current state. Compare forecasts of the next three channel states for currently heard links along identical unpooled collective trajectories. Compare pooled and per-ID decisions separately. Use 32 new starts 90000–90031, 0.707 arcsec, 90 degrees, width 1.15, clean and burst arms. Primary follow-up statistic is pooled minus persistence Brier score on burst flights, averaging per-start scores. Also report the clean cost. No tuning on these starts. This is a new diagnostic, separate from the frozen trial.

@@ -1,0 +1,7 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/fisher/159-train", "timestamp": 1797817520}
+[0.0, "o", "2026-12-20T20:45:20.814281-05:00\r\n"]
+[0.0001, "o", "$ python -u fisher_train.py\r\n"]
+[2.4413, "o", "Expert commands 6130 validation 1534\r\n"]
+[3.122, "o", "bc agreement 0.9269882440567017\r\n"]
+[4.4686, "o", "warm agreement 0.6486310362815857\r\n"]
+[4.7815, "o", "Exit status 0\r\n"]

@@ -1,0 +1,5 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/fisher/158-smoke", "timestamp": 1797817496}
+[0.0, "o", "2026-12-20T20:44:56.637759-05:00\r\n"]
+[0.0001, "o", "$ python -c 'from fisher_flight import *; a=survey(range(82000,82002),.547); print(flight(a,'\"'\"'fisher'\"'\"')[3].shape)'\r\n"]
+[1.7713, "o", "(2, 12, 8, 3)\r\n"]
+[1.9676, "o", "Exit status 0\r\n"]

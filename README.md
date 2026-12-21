@@ -4,7 +4,13 @@
 
 This Python research simulator flies eight independent spacecraft for two hours. Each acts on nearby relative positions and velocities. A synthetic 1.3 mm interferometer observes an extended source behind a point lens. The experiment compares a flocking expert, imitation learning, RL and a change to the training objective. The first browser demo is preserved in archive/browser. Its transient search is outside the current physics model.
 
-[Research checklist](CHECKLIST.md) · [Latest engineering journal](journey/2026-12-20/local/README.md)
+[Research checklist](CHECKLIST.md) · [Latest engineering journal](journey/2026-12-20/adaptive/README.md)
+
+## Adaptive flight · 20 December 2026
+
+[3D replay](evidence/adaptive/AdaptiveFlight.mp4) · [Target-swap experiment](evidence/adaptive/README.md) · [Every paired start](evidence/adaptive/Swap.png)
+
+After 48 minutes each telescope updates its own science priorities using nearby measurements. The initial comparison was inconclusive. In a fresh two-target experiment, using the correct local data reduced mean radius error by 6.7% against unchanged weights and 6.9% against swapped observations. This is an analytical controller. The original RL checkpoints remain available for comparison.
 
 ## Local decisions and the Einstein radius
 

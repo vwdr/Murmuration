@@ -1,5 +1,7 @@
 # Engineering journal · 20 December 2026
 
+[20 December 2026 · Session 8 — local scientific feedback and the target-swap test](2026-12-20/adaptive/README.md)
+
 [20 December 2026 · Session 7 — local science utility and replication](2026-12-20/local/README.md)
 
 [20 December 2026 · Session 6 — noisy feedback and missed sensor changes](2026-12-20/feedback/README.md)

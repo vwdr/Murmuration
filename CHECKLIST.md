@@ -58,3 +58,8 @@ Updated 21 December 2026. A check means the listed experiment ran and has eviden
 - [ ] Demonstrate autonomous specialization. Both sources selected short in the first experiment.
 - [ ] Compare mixed baselines at controlled signal level and test independent learner seeds.
 - [ ] Run independent STK exports through stk_compare.py. Analytic and DOP853 checks passed.
+
+## Role selection · 2026-12-21
+
+- [x] [Test individual credit, role shuffling, mixed apertures and equal RMS correlated signal](evidence/roles/README.md).
+- [ ] Test whether a one-hop exchange of predicted gains prevents conflicting switches. Include zero-switch fallback, blackout trials and fresh releases.

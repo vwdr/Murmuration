@@ -1,0 +1,4 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/roles/225-video", "timestamp": 1797888704}
+[0.0, "o", "2026-12-21T16:31:44.886629-05:00\r\n"]
+[0.0001, "o", "$ ffmpeg -v error -xerror -i runs/roles/Murmuration-Roles.mp4 -f null -\r\n"]
+[0.1091, "o", "Exit status 0\r\n"]

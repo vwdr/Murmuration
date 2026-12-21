@@ -1,0 +1,9 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/roles/222-film", "timestamp": 1797888672}
+[0.0, "o", "2026-12-21T16:31:12.610710-05:00\r\n"]
+[0.0001, "o", "$ python -u role_movie.py\r\n"]
+[0.8633, "o", "Release 98016 target 1\r\n"]
+[0.8652, "o", "short long vehicle IDs []\r\n"]
+[0.9182, "o", "local long vehicle IDs [1]\r\n"]
+[0.962, "o", "shuffled long vehicle IDs [6]\r\n"]
+[7.9191, "o", "Verified all meshes and final maps 491\r\n"]
+[8.8302, "o", "Exit status 0\r\n"]

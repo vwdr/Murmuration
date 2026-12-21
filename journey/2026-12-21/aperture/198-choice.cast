@@ -1,0 +1,10 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/aperture/198-choice", "timestamp": 1797887555}
+[0.0, "o", "2026-12-21T16:12:35.970064-05:00\r\n"]
+[0.0, "o", "$ python -u aperture_choice.py\r\n"]
+[3.9344, "o", "Target 0 training errors [np.float64(0.8428861762890829), np.float64(0.9181493703036644)] selected band 0\r\n"]
+[3.9345, "o", "Target 1 training errors [np.float64(0.9251761353478836), np.float64(1.1032748124538674)] selected band 0\r\n"]
+[8.1477, "o", "Target 0 mean errors 0.8235964461990323 0.8996481734797491 short wins 19 of 24\r\n"]
+[8.1478, "o", "Worst long band penalty 96022 0.30534135927308925\r\n"]
+[8.1478, "o", "Target 1 mean errors 0.8795175122090432 1.0778740401725457 short wins 24 of 24\r\n"]
+[8.1479, "o", "Worst long band penalty 96013 0.46369910409392257\r\n"]
+[8.322, "o", "Exit status 0\r\n"]

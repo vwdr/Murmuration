@@ -1,0 +1,5 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/aperture/199-render", "timestamp": 1797887591}
+[0.0, "o", "2026-12-21T16:13:11.020366-05:00\r\n"]
+[0.0, "o", "$ python -u aperture_movie.py\r\n"]
+[8.1791, "o", "Verified all meshes and final maps 504\r\n"]
+[9.0508, "o", "Exit status 0\r\n"]

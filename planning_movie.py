@@ -34,32 +34,43 @@ def render():
     indices = np.arange(len(POLICIES))*len(STARTS)
     with np.load(CACHE/f'{RADIUS_ARCSEC}.npz') as archive:
         orbit,commands,gains,attitude = (archive[key][indices] for key in ('orbit','commands','gains','attitude'))
-    epoch_sec = D.DT*np.arange(CUT,D.STEPS+1)
-    path = CubicHermiteSpline(epoch_sec,orbit[1,CUT:,:,:3],orbit[1,CUT:,:,3:6])
-    rotations = [Slerp(epoch_sec,Rotation.from_quat(attitude[1,:,i,[1,2,3,0]].T))
-                 for i in range(D.N)]
     counts = observing(commands)[:,CUT:].sum(-1).cumsum(1)
     spectra = [observe(o,u,g,STARTS.start,RADIUS_ARCSEC) for o,u,g in zip(orbit,commands,gains,strict=True)]
     truth = restored(I.lens(RADIUS_ARCSEC*I.ARC,WIDTH_SCALE))
-    tiles = [sky_tile(truth)]+[Image.new('RGB',(SIDE_PX,SIDE_PX),INK) for _ in POLICIES]
+    def verify(j,estimate):
+        with np.load(CACHE/f'{RADIUS_ARCSEC}-{POLICIES[j]}.npz') as saved:
+            np.testing.assert_allclose(estimate,saved['reconstruction'],atol=1e-10)
+    replay(orbit[:,CUT:],attitude,counts,spectra,truth,verify,LABELS,STARTS.start,
+           'Two burns',CACHE/'Aperture.mp4',ROOT/'Aperture')
+
+
+def replay(orbit,attitude,counts,spectra,truth,verify,labels,start,controller,master,destination):
+    """Track the second flight, comparing synchronized quiet integrations."""
+    epoch_sec = D.DT*np.arange(CUT,D.STEPS+1)
+    path = CubicHermiteSpline(epoch_sec,orbit[1,:,:,:3],orbit[1,:,:,3:6])
+    rotations = [Slerp(epoch_sec,Rotation.from_quat(attitude[1,:,i,[1,2,3,0]].T))
+                 for i in range(D.N)]
+    tiles = [sky_tile(truth)]+[Image.new('RGB',(SIDE_PX,SIDE_PX),INK) for _ in spectra]
     final_frame = FRAMES_PER_STEP*(D.STEPS-CUT)
     vertices = geometry(False)[0]*MESH_SCALE
     encoder = subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24',
         '-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-crf','17','-pix_fmt','yuv420p',
-        '-movflags','+faststart',str(CACHE/'Aperture.mp4')],stdin=subprocess.PIPE)
+        '-movflags','+faststart',str(master)],stdin=subprocess.PIPE)
     with encoder.stdin as video:
         for frame in range(final_frame+HOLD_FRAMES):
             elapsed = min(frame,final_frame)
             met_sec = epoch_sec[0]+elapsed*D.DT/FRAMES_PER_STEP
             step = elapsed//FRAMES_PER_STEP
-            if frame==elapsed and step and elapsed%FRAMES_PER_STEP==0 and SCIENCE[CUT+step-1]:
+            if frame==elapsed and step and elapsed%FRAMES_PER_STEP==0 and SCIENCE[CUT+step-1] and counts[1,step-1]:
                 for j,(uv,vis) in enumerate(spectra):
                     end = counts[j,step-1]
                     estimate = restored(reconstruct(uv[:end],vis[:end]))
                     tiles[j+1] = sky_tile(estimate)
                     if frame==final_frame:
-                        with np.load(CACHE/f'{RADIUS_ARCSEC}-{POLICIES[j]}.npz') as saved:
-                            np.testing.assert_allclose(estimate,saved['reconstruction'],atol=1e-10)
+                        verify(j,estimate)
+            if len(spectra)==2 and elapsed%FRAMES_PER_STEP==0 and frame==elapsed:
+                tiles = tiles[:3]+[sky_tile(restored(I.dirty(*[axis[:counts[1,step-1]] for axis in spectra[1]])))
+                                   if step and counts[1,step-1] else Image.new('RGB',(SIDE_PX,SIDE_PX),INK)]
             trail = path(np.linspace(max(epoch_sec[0],met_sec-1200),met_sec,48))
             trail -= trail.mean(1,keepdims=True)
             axes = np.stack([rotation(met_sec).as_matrix() for rotation in rotations])
@@ -79,7 +90,7 @@ def render():
             pen = ImageDraw.Draw(scene)
             for j,sky in enumerate(tiles):
                 x,y = 921+(j%2)*334,84+(j//2)*354
-                text(pen,x,y-26,LABELS[j],22)
+                text(pen,x,y-26,labels[j],22)
                 scene.paste(sky,(x,y))
             span_arcsec = (2*HALF_CROP_PIX+1)*I.DX/I.ARC
             bar_px = round(.5*SIDE_PX/span_arcsec)
@@ -87,16 +98,16 @@ def render():
             text(pen,936+bar_px,752,'0.5 arcsec',16,GRAY,'mono')
             text(pen,1530,752,'0–0.10   unit L2',16,GRAY,'mono','rm')
             samples = counts[1,step-1] if step else 0
-            stamp(pen,met_sec,'Two burns    /    8 spacecraft',f'Mesh scale ×{MESH_SCALE:g}    /    Start {STARTS.start}',
+            stamp(pen,met_sec,f'{controller}    /    8 spacecraft',f'Mesh scale ×{MESH_SCALE:g}    /    Start {start}',
                   f'{samples} pair samples')
             if frame==final_frame:
-                scene.save(ROOT/'Aperture.png')
+                scene.save(destination.with_suffix('.png'))
             video.write(scene.tobytes())
     if encoder.wait():
         raise RuntimeError('Encoder failed')
-    print('Verified all meshes and three final maps',samples)
-    subprocess.run(['ffmpeg','-v','error','-y','-i',str(CACHE/'Aperture.mp4'),'-vf','scale=960:540',
-                    '-crf','26','-movflags','+faststart',str(ROOT/'Aperture.mp4')],check=True)
+    print('Verified all meshes and final maps',samples)
+    subprocess.run(['ffmpeg','-v','error','-y','-i',str(master),'-vf','scale=960:540',
+                    '-crf','26','-movflags','+faststart',str(destination.with_suffix('.mp4'))],check=True)
 
 
 if __name__=='__main__':

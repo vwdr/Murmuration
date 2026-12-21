@@ -22,13 +22,13 @@ def prepare(seeds, radius, rotated, width):
     return (*common[:5], *scenarios(seeds))
 
 
-def fly(batch, mode, actor=None, demos=None, sample=False):
+def fly(batch, mode, actor=None, demos=None, sample=False, pooled=False):
     h,u,w,initial,eps,links,torque = batch
     n = len(h)
     row = np.arange(n)[:,None,None]
     y = h[:, -1]
     model = w.argmax(-1)
-    tracker = Tracker(n)
+    tracker = Tracker(n, pooled=pooled)
     attitude = np.zeros((n,D.N,3,2))
     local, remote = initial.copy(), np.zeros_like(initial)
     isolated, overrides, shared = np.zeros((3,n),int)

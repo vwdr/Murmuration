@@ -1,0 +1,5 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/network/176-movie", "timestamp": 1797818391}
+[0.0, "o", "2026-12-20T20:59:51.292941-05:00\r\n"]
+[0.0001, "o", "$ python -u network_movie.py\r\n"]
+[0.9882, "o", "Release 88012 receiver 5 RMS arcsec 11.74245434385333\r\n"]
+[8.8107, "o", "Exit status 0\r\n"]

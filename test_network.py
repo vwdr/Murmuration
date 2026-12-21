@@ -67,3 +67,14 @@ class LinkTests(unittest.TestCase):
         cmd = np.full((1,8,3),.1)
         check = independent(y,cmd[:,None])
         np.testing.assert_allclose(check[:,1],D.propagate(y,cmd),rtol=0,atol=1e-5)
+
+    def test_pool_stays_with_receiver(self):
+        tracker = Tracker(1,pooled=True)
+        ids = np.tile(np.arange(3),(1,8,1))
+        valid = np.ones_like(ids,bool)
+        tracker.update(ids,valid,valid)
+        next_state = valid.copy()
+        next_state[:,0,0] = False
+        p = tracker.update(ids,valid,next_state)
+        self.assertAlmostEqual(p[0,0,0,1],3/5)
+        self.assertAlmostEqual(p[0,1,0,1],4/5)

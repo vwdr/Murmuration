@@ -24,7 +24,8 @@ def scenarios(seeds, stress=True):
 
 class Tracker:
     """Count transitions only across successive opportunities to hear the same ID."""
-    def __init__(self, n):
+    def __init__(self, n, pooled=False):
+        self.pooled = pooled
         self.last = np.full((n,D.N,D.N), -1, int)
         self.counts = np.zeros((n,D.N,D.N,2,2))
 
@@ -35,7 +36,8 @@ class Tracker:
         self.counts[b,i,ids[b,i,k],last[b,i,k],heard[b,i,k].astype(int)] += 1
         self.last.fill(-1)
         self.last[batch,I,ids] = np.where(eligible, heard.astype(int), -1)
-        counts = self.counts[batch,I,ids]
+        counts = (self.counts.sum(2,keepdims=True) if self.pooled
+                  else self.counts[batch,I,ids])
         # Independent Beta(1,1) transition priors. No simulator probabilities.
         p = (counts[...,1]+1)/(counts.sum(-1)+2)
         current = heard.astype(float)

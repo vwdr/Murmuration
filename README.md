@@ -1,6 +1,6 @@
 # Murmuration • distributed telescope flight
 
-Can a flock keep enough distance to fly together while changing its geometry fast enough to image a gravitational lens?
+> **Can a collection of independently acting spacecraft, each optimizing its own local scientific utility, collectively construct an adaptive astronomical instrument without centralized formation guidance?**
 
 This Python research simulator flies eight independent spacecraft for two hours. Each acts on nearby relative positions and velocities. A synthetic 1.3 mm interferometer observes an extended source behind a point lens. The experiment compares a flocking expert, imitation learning, RL and a change to the training objective. The first browser demo is preserved in archive/browser. Its transient search is outside the current physics model.
 

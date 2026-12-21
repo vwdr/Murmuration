@@ -1,0 +1,12 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/adaptive/133-repeat", "timestamp": 1797815345}
+[0.0, "o", "2026-12-20T20:09:05.387874-05:00\r\n"]
+[0.0001, "o", "$ python -u adaptive_repeat.py\r\n"]
+[0.5667, "o", "Scoring static\r\n"]
+[18.3672, "o", "Scoring adapt1.35\r\n"]
+[35.9052, "o", "original {'mode': 'adapt', 'base': 'static', 'field': 'mae_mas', 'radius': None, 'n': 128, 'lower_count': np.int64(89), 'mean_new': np.float64(7.832925014784022), 'mean_base': np.float64(8.378412437989663), 'mean_delta': np.float64(-0.5454874232056399), 'low': np.float64(-0.7746776193134515), 'high': np.float64(-0.3036874775808027)}\r\n"]
+[35.9052, "o", "adapt flags 218\r\n"]
+[35.9053, "o", "static flags 183\r\n"]
+[35.911, "o", "expanded {'mode': 'adapt', 'base': 'static', 'field': 'mae_mas', 'radius': None, 'n': 128, 'lower_count': np.int64(89), 'mean_new': np.float64(7.9525300456465), 'mean_base': np.float64(8.502808954483996), 'mean_delta': np.float64(-0.5502789088374955), 'low': np.float64(-0.7983422596600697), 'high': np.float64(-0.2897918244349184)}\r\n"]
+[35.911, "o", "adapt flags 53\r\n"]
+[35.911, "o", "static flags 41\r\n"]
+[36.0601, "o", "Exit status 0\r\n"]

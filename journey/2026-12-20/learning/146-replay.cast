@@ -1,0 +1,5 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/learning/146-replay", "timestamp": 1797816488}
+[0.0, "o", "2026-12-20T20:28:08.725655-05:00\r\n"]
+[0.0, "o", "$ python -u pilot_movie.py\r\n"]
+[0.7573, "o", "MAE, mas [11.57486249 13.56426547]\r\n"]
+[6.4923, "o", "Exit status 0\r\n"]

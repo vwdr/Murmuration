@@ -1,0 +1,4 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/roles/220-terminal", "timestamp": 1797888634}
+[0.0, "o", "2026-12-21T16:30:34.125083-05:00\r\n"]
+[0.0, "o", "$ ffmpeg -v error -y -framerate 1/4 -i runs/roles/terminal%d.png -vf fps=12 -pix_fmt yuv420p -c:v libx264 journey/2026-12-21/roles/Import.mp4\r\n"]
+[0.1737, "o", "Exit status 0\r\n"]

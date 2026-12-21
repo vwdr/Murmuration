@@ -1,0 +1,5 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/roles/218-lint", "timestamp": 1797888624}
+[0.0, "o", "2026-12-21T16:30:24.499058-05:00\r\n"]
+[0.0001, "o", "$ ruff check role_audit.py mixed_roles.py\r\n"]
+[0.034, "o", "All checks passed!\r\n"]
+[0.0347, "o", "Exit status 0\r\n"]

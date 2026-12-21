@@ -1,0 +1,8 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/fisher/163-repeat", "timestamp": 1797817645}
+[0.0, "o", "2026-12-20T20:47:25.970976-05:00\r\n"]
+[0.0001, "o", "$ python -u fisher_counterfactual.py\r\n"]
+[2.8253, "o", "nominal {'best_fraction': 0.96484375, 'oracle_gain': 0.021477429274162563, 'forecast_gain': 0.021212509244319045, 'flown_gain': 0.013082490296974033}\r\n"]
+[2.8253, "o", "loss {'best_fraction': 0.4934895833333333, 'oracle_gain': 0.01727370092439446, 'forecast_gain': 0.013862541506078324, 'flown_gain': 0.008557572306557836}\r\n"]
+[2.8254, "o", "nav {'best_fraction': 0.9596354166666666, 'oracle_gain': 0.021475405478603632, 'forecast_gain': 0.021205155886634963, 'flown_gain': 0.013078040558887482}\r\n"]
+[2.8254, "o", "both {'best_fraction': 0.5065104166666666, 'oracle_gain': 0.017262072600119225, 'forecast_gain': 0.013856792664965633, 'flown_gain': 0.008562140222236031}\r\n"]
+[3.0429, "o", "Exit status 0\r\n"]

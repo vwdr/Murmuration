@@ -34,8 +34,8 @@ def fleet_prior(survey, commands, nav, model):
     return PRIOR+information(slopes,observing(commands)).sum(1)
 
 
-def simulate(batch, seeds, policy, burst):
-    """Fly 72 minutes after the survey. No scientific target labels enter guidance."""
+def simulate(batch, seeds, policy, burst, *, local=None, joint=None):
+    """Fly 72 minutes after the survey. Optional planners receive navigation and their own observing program."""
     survey, burns, weights, prior, nav, links, disturbance = batch
     count = len(seeds)
     rows = np.arange(count)
@@ -69,7 +69,12 @@ def simulate(batch, seeds, policy, burst):
             remaining_sec = (D.STEPS-k)*D.DT
             flock = L.utility(relative,heard,options,mass_kg,'flock',remaining_sec)
             horizon = policy=='two' and k+L.STRIDE<D.STEPS
-            choice = local_plan(relative,heard,mass_kg,options,model,local_info,flock,horizon)
+            if joint is not None:
+                choice = joint(k,estimate,options,flock)
+            elif local is not None:
+                choice = local(k,relative,heard,mass_kg,options,flock)
+            else:
+                choice = local_plan(relative,heard,mass_kg,options,model,local_info,flock,horizon)
             if policy=='central':
                 choice,improvement = global_plan(estimate,options,fleet_model,fleet_info,flock,choice)
                 improvements += improvement

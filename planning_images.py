@@ -47,15 +47,16 @@ def restored(image):
     return crop/norm
 
 
-def observe(orbit,commands,gains,seed,radius_arcsec):
+def observe(orbit,commands,gains,seed,radius_arcsec,width=WIDTH_SCALE,window=slice(None)):
     """Use exactly the first held noise draw and motion average from the radius fit."""
     baseline_m = D.baselines(orbit[None,CUT:])[0]
     mid_m = (baseline_m[1:]+baseline_m[:-1])/2
-    edge = predict(radius_arcsec,coords(baseline_m),WIDTH_SCALE)
-    middle = predict(radius_arcsec,coords(mid_m),WIDTH_SCALE)
+    edge = predict(radius_arcsec,coords(baseline_m),width)
+    middle = predict(radius_arcsec,coords(mid_m),width)
     phase,noise = draw(seed-STARTS.start,STARTS.start)
     vis_jy = phase[0]*gains*FLUX_JY*(edge[1:]+4*middle+edge[:-1])/6+noise[0]
     mask = observing(commands[None])[0,CUT:]
+    mask &= np.isin(np.arange(len(mask)),np.arange(len(mask))[window])[:,None]
     return mid_m[mask,:2]/I.WAVE,vis_jy[mask]
 
 

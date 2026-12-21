@@ -1,0 +1,5 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/network/169-index", "timestamp": 1797818131}
+[0.0, "o", "2026-12-20T20:55:31.358196-05:00\r\n"]
+[0.0, "o", "$ python -u -c 'from network_flight import *; a=prepare(range(86000,86003),.53,False,1.); d=fly(a,\"collective\"); print(d[\"shared\"],d[\"isolated\"],d[\"gains\"].min())'\r\n"]
+[1.4951, "o", "[501 487 580] [4 3 3] 0.9311387862604286\r\n"]
+[1.6711, "o", "Exit status 0\r\n"]

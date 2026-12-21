@@ -51,12 +51,14 @@ def precision(f):
     return a-(g*b*b-2*e*b*c+d*c*c)/(d*g-e*e)
 
 
-def forecast(rel, ok, mass, commands, model, f):
+def forecast(rel, ok, mass, commands, model, f, availability=None):
     t = TIMES[:, None, None]
     v = rel[..., None, None, :, 3:]
     dv = commands[..., None, None, :]*(D.THRUST*D.DT/mass[..., None, None, None, None])
     r = rel[..., None, None, :, :3]+v*t-dv*(t-D.DT/2)
     valid = ok[..., None, None, :] & (np.linalg.norm(r, axis=-1)<D.RANGE)
+    if availability is not None:
+        valid = valid*availability[..., None, :, :]
     jac = jacobian(r, model)
     # Sum exposures within one neighbor, then all available neighbors jointly.
     by_edge = information(jac.swapaxes(-3, -2), valid.swapaxes(-2, -1))

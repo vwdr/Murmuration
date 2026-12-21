@@ -1,0 +1,11 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/network/170-train", "timestamp": 1797818160}
+[0.0, "o", "2026-12-20T20:56:00.593998-05:00\r\n"]
+[0.0001, "o", "$ python -u network_train.py\r\n"]
+[4.5773, "o", "Demos and validation 9026 3013\r\n"]
+[5.4716, "o", "bc 11 validation agreement 0.9329571723937988\r\n"]
+[7.327, "o", "nominal 11 validation agreement 0.8572850823402405\r\n"]
+[9.082, "o", "robust 11 validation agreement 0.8426817059516907\r\n"]
+[9.3522, "o", "bc 22 validation agreement 0.9306339025497437\r\n"]
+[11.2057, "o", "nominal 22 validation agreement 0.8167939186096191\r\n"]
+[13.3657, "o", "robust 22 validation agreement 0.8051775693893433\r\n"]
+[13.7329, "o", "Exit status 0\r\n"]

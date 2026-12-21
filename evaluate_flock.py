@@ -22,13 +22,15 @@ def policies():
                 yield name, seed, 'tempered', actor.eval()
 
 
-def score(h, u, *, starts=STARTS, target=TARGET, source_width=1.35):
+def score(h, u, *, starts=STARTS, target=TARGET, source_width=1.35, voltage=None):
     use = SCIENCE[CUT:]
     mask = observing(u)[:, CUT:][:, use]
     b = D.baselines(h[:, CUT:])
     q = coords(((b[:, 1:]+b[:, :-1])/2)[:, use])
     v = predict(target, coords(b), source_width)
     sky = .15*((v[:, 1:]+v[:, :-1])[:, use]+4*predict(target, q, source_width))/6
+    if voltage is not None:
+        sky *= voltage[:, use]
     data = []
     for i in range(len(h)):
         phase, noise = draw(i % len(starts), starts.start)

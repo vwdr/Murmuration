@@ -1,0 +1,8 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/bids/229-credit", "timestamp": 1797889230}
+[0.0, "o", "2026-12-21T16:40:30.940471-05:00\r\n"]
+[0.0001, "o", "$ python -u bid_audit.py\r\n"]
+[5.9151, "o", "0 {'contrast': 'top bid minus uniform gain', 'n': 19, 'mean': np.float64(-0.001954067395313999), 'lo': np.float64(-0.00764086107872605), 'hi': np.float64(0.003389189286312486)}\r\n"]
+[5.9152, "o", "Highest bid was best 9 of 19\r\n"]
+[12.7766, "o", "1 {'contrast': 'top bid minus uniform gain', 'n': 34, 'mean': np.float64(0.004263335509761037), 'lo': np.float64(-0.005368914428511951), 'hi': np.float64(0.013311380268663693)}\r\n"]
+[12.7766, "o", "Highest bid was best 13 of 34\r\n"]
+[12.9381, "o", "Exit status 0\r\n"]

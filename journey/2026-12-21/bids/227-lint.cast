@@ -1,0 +1,5 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/bids/227-lint", "timestamp": 1797889187}
+[0.0, "o", "2026-12-21T16:39:47.713110-05:00\r\n"]
+[0.0, "o", "$ ruff check bid_study.py\r\n"]
+[0.0373, "o", "All checks passed!\r\n"]
+[0.0377, "o", "Exit status 0\r\n"]

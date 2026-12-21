@@ -4,7 +4,13 @@
 
 This Python research simulator flies eight independent spacecraft for two hours. Each acts on nearby relative positions and velocities. A synthetic 1.3 mm interferometer observes an extended source behind a point lens. The experiment compares a flocking expert, imitation learning, RL and a change to the training objective. The first browser demo is preserved in archive/browser. Its transient search is outside the current physics model.
 
-[Research checklist](CHECKLIST.md) · [Latest engineering journal](journey/2026-12-20/memory/README.md)
+[Research checklist](CHECKLIST.md) · [Latest engineering journal](journey/2026-12-20/fisher/README.md)
+
+## Local Fisher information · 20 December 2026
+
+[Results and method](evidence/fisher/README.md) · [Adverse flight](evidence/fisher/Fisher.mp4) · [First-burn diagnostics](evidence/fisher/Results.png)
+
+Each telescope estimates the additional radius precision available from its next burn while allowing source width and brightness to vary in the fit. The nominal radius error change was −0.171 mas [−0.442, +0.103]. Packet loss sharply reduced first-burn ranking accuracy. Retain the original adaptive controller as reference.
 
 ## Local observing history · 20 December 2026
 

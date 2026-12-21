@@ -1,0 +1,6 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/aperture/205-signal", "timestamp": 1797887697}
+[0.0, "o", "2026-12-21T16:14:57.799690-05:00\r\n"]
+[0.0, "o", "$ python aperture_signal.py\r\n"]
+[0.6778, "o", "0 16.685454812202085 11.93553118365339 {'contrast': 'short minus long mJy', 'n': 24, 'mean': np.float64(4.749923628548692), 'lo': np.float64(3.76369572485278), 'hi': np.float64(5.740654138772554)}\r\n"]
+[0.6779, "o", "1 30.127397731679636 27.160510266629974 {'contrast': 'short minus long mJy', 'n': 24, 'mean': np.float64(2.9668874650496577), 'lo': np.float64(1.3187687081082797), 'hi': np.float64(4.609111395408777)}\r\n"]
+[0.87, "o", "Exit status 0\r\n"]

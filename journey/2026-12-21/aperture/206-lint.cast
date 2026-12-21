@@ -1,0 +1,5 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/aperture/206-lint", "timestamp": 1797887698}
+[0.0, "o", "2026-12-21T16:14:58.694258-05:00\r\n"]
+[0.0001, "o", "$ ruff check aperture.py aperture_audit.py aperture_choice.py aperture_movie.py aperture_signal.py aperture_study.py planning_movie.py planning_study.py planning_images.py stk_compare.py test_aperture.py\r\n"]
+[0.0345, "o", "All checks passed!\r\n"]
+[0.0353, "o", "Exit status 0\r\n"]

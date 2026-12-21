@@ -28,7 +28,7 @@ def response(b,theta=PRIOR):
 
 
 @lru_cache(None)
-def ensemble_table():
+def sensitivity_bank():
     """Preflight sky prior. No true radius or other spacecraft states."""
     def spectrum(r,width):
         return I.fft(np.pad(I.lens(r*I.ARC,width),I.PIX*(I.PAD-1)//2))
@@ -37,14 +37,28 @@ def ensemble_table():
         for width in [1.,1.3]:
             deriv = (spectrum(r+.002,width)-spectrum(r-.002,width))/.004
             values.append(abs(deriv)**2)
-    return np.mean(values,axis=0)
+    return values
 
 
-def ensemble(b):
+@lru_cache(None)
+def ensemble_table():
+    return np.mean(sensitivity_bank(),axis=0)
+
+
+def ensemble(b,weights=None):
     xy = b[...,:2][...,::-1]*(I.FIELD*I.PAD/I.WAVE)+I.PIX*I.PAD/2
     if xy.min()<1 or xy.max()>=I.PIX*I.PAD-1:
         raise ValueError("Projected pair outside prior")
-    return map_coordinates(ensemble_table(),np.moveaxis(xy,-1,0),order=1)
+    q = np.moveaxis(xy,-1,0)
+    if weights is None:
+        return map_coordinates(ensemble_table(),q,order=1)
+    # Agent-specific mixture over sky hypotheses. No reduction across agents.
+    if weights.shape != b.shape[:-4]+(10,):
+        raise ValueError("Expected one set of ten weights per agent")
+    result = np.zeros(b.shape[:-1])
+    for j,table in enumerate(sensitivity_bank()):
+        result += weights[...,j,None,None,None]*map_coordinates(table,q,order=1)
+    return result
 
 
 def actions(rel,ok):
@@ -56,7 +70,7 @@ def actions(rel,ok):
     return THROTTLE*np.concatenate([base,D.teacher(rel,ok)[...,None,:]],axis=-2)
 
 
-def utility(rel,ok,act,mass,mode,remaining):
+def utility(rel,ok,act,mass,mode,remaining,weights=None):
     """Inputs have arbitrary agent axes, then action or neighbor. No fleet state."""
     # Predictor uses relative inertial coast plus self finite acceleration, neglecting tides.
     # Truth integration retains J2. Neighbor thrust is unknown.
@@ -79,7 +93,7 @@ def utility(rel,ok,act,mass,mode,remaining):
     # Keep the close-approach penalty even for the spacing ablation.
     hazard = (np.maximum(0,(210-d)/100)**2*valid).sum(-1)
     drift = ((v[...,2]-dv[...,2])/.1)**2
-    gain = ensemble(r) if mode=='ensemble' else response(r,.40 if mode=='wrong' else PRIOR)
+    gain = ensemble(r,weights) if mode=='ensemble' else response(r,.40 if mode=='wrong' else PRIOR)
     if mode=='flock':
         gain *= 0
     score = (.18*flock-spacing.sum(-1)-30*hazard+
@@ -87,11 +101,11 @@ def utility(rel,ok,act,mass,mode,remaining):
     return score.mean(-1)-.025*np.linalg.norm(act,axis=-1)
 
 
-def decide(rel,ok,mass,mode,remaining):
+def decide(rel,ok,mass,mode,remaining,weights=None):
     options = actions(rel,ok)
     if mode.startswith('fixed_'):
         options = options[...,:11,:]
-    scores = utility(rel,ok,options,mass,mode.removeprefix("fixed_"),remaining)
+    scores = utility(rel,ok,options,mass,mode.removeprefix("fixed_"),remaining,weights)
     if mode.startswith('fixed_'):
         idx = 1+scores[...,1:].argmax(-1)
         best = np.take_along_axis(options,idx[...,None,None],axis=-2)[...,0,:]
@@ -113,7 +127,12 @@ def avoid(rel,ok,u):
     return np.where(urgent[...,None],-axis/np.maximum(1e-12,D.norm(axis)),u)
 
 
-def fly(mode,seeds,noise=1.):
+def fly(mode,seeds,noise=1.,*,update_at=None,weights=None):
+    if weights is not None:
+        if mode!='fixed_ensemble' or update_at is None or update_at%STRIDE or not 0<update_at<D.STEPS:
+            raise ValueError("Use a valid ensemble decision boundary")
+        if weights.shape!=(len(seeds),D.N,10) or (weights<0).any() or not np.allclose(weights.sum(-1),1):
+            raise ValueError("Invalid local mixture")
     y = D.initial(seeds)
     history,commands,gains = [y],[],[]
     rngs = [np.random.default_rng([s,800]) for s in seeds]
@@ -138,7 +157,8 @@ def fly(mode,seeds,noise=1.):
                 with torch.no_grad():
                     u = THROTTLE*D.limit(actor(torch.tensor(inp,dtype=torch.float32)).numpy().astype(float))
             elif mode!='coast':
-                u,gain = decide(rel,ok,y[...,6],mode,(D.STEPS-k)*D.DT)
+                current = weights if weights is not None and k>=update_at else None
+                u,gain = decide(rel,ok,y[...,6],mode,(D.STEPS-k)*D.DT,current)
             if mode!="coast":
                 u = avoid(rel,ok,u)
             left = np.maximum(0,BUDGET-(D.MASS-y[...,6:]))

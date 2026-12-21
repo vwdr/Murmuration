@@ -17,7 +17,7 @@ GRID = np.arange(.45,.821,.01)
 
 def observing(u):
     on = np.linalg.norm(u,axis=-1)<1e-10
-    return on[...,D.I] & on[...,D.J] & SCIENCE[None,:,None]
+    return on[...,D.I] & on[...,D.J] & SCIENCE[None,:u.shape[1],None]
 
 
 def metrics(h,u,g,mask):

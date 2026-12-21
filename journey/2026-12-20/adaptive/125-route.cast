@@ -1,0 +1,8 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/adaptive/125-route", "timestamp": 1797815144}
+[0.0, "o", "2026-12-20T20:05:44.605502-05:00\r\n"]
+[0.0, "o", "$ python -c 'from adaptive import *\r\nseeds=range(72000,72004)\r\nh,u,_=fly(\"fixed_ensemble\",seeds)\r\nv=measurements(h,seeds,.731,1.35)\r\ny,a,w,c=branch(h,u,seeds,v)\r\nprint(c,w.max(-1).mean(),np.sum(np.linalg.norm(a-u,axis=-1)>1e-5))'\r\n"]
+[1.0738, "o", "[[72 72 72 72 72 72 72 72]\r\n"]
+[1.0739, "o", " [72 72 72 72 72 72 72 72]\r\n"]
+[1.0739, "o", " [72 72 72 72 72 72 72 72]\r\n"]
+[1.0739, "o", " [72 72 72 72 72 72 72 72]] 0.34881065926365096 277\r\n"]
+[1.2513, "o", "Exit status 0\r\n"]

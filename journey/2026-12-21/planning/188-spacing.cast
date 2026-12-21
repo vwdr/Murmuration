@@ -1,0 +1,8 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/planning/188-spacing", "timestamp": 1797884301}
+[0.0, "o", "2026-12-21T15:18:21.296241-05:00\r\n"]
+[0.0001, "o", "$ python -u spacing_check.py\r\n"]
+[6.0997, "o", "actual 0.9185944556232996\r\n"]
+[6.0998, "o", "ideal 0.6186511842320404\r\n"]
+[6.0998, "o", "compressed 0.6913939760364439\r\n"]
+[6.0998, "o", "ideal_short 0.24883194968032032\r\n"]
+[6.5606, "o", "Exit status 0\r\n"]

@@ -1,0 +1,6 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/planning/181-images", "timestamp": 1797884106}
+[0.0, "o", "2026-12-21T15:15:06.962127-05:00\r\n"]
+[0.0, "o", "$ python -u planning_images.py\r\n"]
+[8.6835, "o", "Scored images 144\r\n"]
+[16.3636, "o", "Scored images 288\r\n"]
+[16.5188, "o", "Exit status 0\r\n"]

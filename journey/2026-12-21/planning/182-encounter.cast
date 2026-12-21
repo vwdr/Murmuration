@@ -1,0 +1,6 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/planning/182-encounter", "timestamp": 1797884135}
+[0.0, "o", "2026-12-21T15:15:35.648881-05:00\r\n"]
+[0.0001, "o", "$ python -u planning_checks.py\r\n"]
+[0.6217, "o", "Minimum separation m 84.77436490047755 125.10684579738066\r\n"]
+[0.9124, "o", "Max position m, attitude rad 1.7974369311100732e-07 6.743858267404537e-09\r\n"]
+[1.0876, "o", "Exit status 0\r\n"]

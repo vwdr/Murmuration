@@ -1,0 +1,8 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/adaptive/126-pilot", "timestamp": 1797815186}
+[0.0, "o", "2026-12-20T20:06:26.104870-05:00\r\n"]
+[0.0, "o", "$ python -u adaptive_study.py --pilot\r\n"]
+[1.3134, "o", "scoring flock min m 206.4372933325579 changed fraction 0.7161458333333333\r\n"]
+[9.3773, "o", "scoring static min m 206.0488456878744 changed fraction 0.0\r\n"]
+[16.8552, "o", "scoring adapt1.35 min m 206.0488456878744 changed fraction 0.7213541666666666\r\n"]
+[24.2182, "o", "scoring adapt1.0 min m 206.0488456878744 changed fraction 0.7421875\r\n"]
+[32.1883, "o", "Exit status 0\r\n"]

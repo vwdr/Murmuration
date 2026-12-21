@@ -1,0 +1,7 @@
+# 2026-12-21 · A controller that declined every switch
+
+- 16:48 ET · [237](237-train.cast) reproduced the archived first observation, then evaluated five additional paired noise draws. Sign reversals motivated averaging the labels. Kept the frozen steering policy to isolate the role selector.
+- 16:49 · [239](239-flights.cast) exposed a failure on the larger source. Rejecting every candidate reproduced all-short. That tie cannot establish autonomous specialization.
+- 16:49 · [243](243-film.cast) reconstructed the largest observed penalty for declining a switch. On release 103047, target 0, switching vehicle 1 gave 0.76981 versus 0.83072 for declining. [242](242-repeat.cast) and the saved [repeat rows](../../../evidence/risk/repeat.csv) show a remaining penalty of 0.03673 on new draws. The [flight recording](../../../evidence/risk/Risk.mp4) and [final frame](../../../evidence/risk/Risk.png) use draw 0. The all-short and cautious policies follow the same commands. All eight meshes passed framing checks. Models enlarged 13×. Only completed second-leg exposures enter the displayed maps.
+- 16:50 · [244](244-confirm.cast) tested 192 fresh small-source releases. The tentative advantage over all-short disappeared. Keep all-short as the reference. Do not loosen the gate on these held releases. Test whether local measurements predict visibility amplitude before adding another communication round.
+- [245](245-decode.cast) decoded the full-resolution movie. [247](247-lint.cast) passed lint. [248](248-tests.cast) passed 97 tests.

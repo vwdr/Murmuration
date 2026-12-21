@@ -1,0 +1,8 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/risk/242-repeat", "timestamp": 1797889792}
+[0.0, "o", "2026-12-21T16:49:52.695913-05:00\r\n"]
+[0.0001, "o", "$ python -u risk_repeat.py\r\n"]
+[16.1453, "o", "0 {'contrast': 'cautious minus short', 'n': 96, 'mean': np.float64(0.0), 'lo': np.float64(0.0), 'hi': np.float64(0.0)}\r\n"]
+[16.1494, "o", "0 {'contrast': 'cautious minus repeated', 'n': 96, 'mean': np.float64(-0.002065413549882806), 'lo': np.float64(-0.0040875270744761315), 'hi': np.float64(-0.0002611387062549396)}\r\n"]
+[41.0653, "o", "1 {'contrast': 'cautious minus short', 'n': 96, 'mean': np.float64(-0.0007340662426232198), 'lo': np.float64(-0.004589983911896339), 'hi': np.float64(0.0028008258422714915)}\r\n"]
+[41.0695, "o", "1 {'contrast': 'cautious minus repeated', 'n': 96, 'mean': np.float64(-0.006287578175667978), 'lo': np.float64(-0.011617117726947682), 'hi': np.float64(-0.0018984228802459418)}\r\n"]
+[41.2616, "o", "Exit status 0\r\n"]

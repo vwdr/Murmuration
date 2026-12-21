@@ -64,4 +64,5 @@ Updated 21 December 2026. A check means the listed experiment ran and has eviden
 - [x] [Test individual credit, role shuffling, mixed apertures and equal RMS correlated signal](evidence/roles/README.md).
 - [x] [Test one-hop gain exchange, all-short fallback and bid blackout on fresh releases](evidence/bids/README.md).
 
-- [ ] Train on repeated noise draws and evaluate uncertainty-aware bids against matched random vetoes on new releases.
+- [x] [Repeat training observations and compare uncertainty gating with count-matched random selection](evidence/risk/README.md).
+- [ ] Test local visibility amplitude as a predictor on fresh releases. Retain all-short as the reference.

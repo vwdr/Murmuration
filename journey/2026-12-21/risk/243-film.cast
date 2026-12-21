@@ -1,0 +1,9 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/risk/243-film", "timestamp": 1797889797}
+[0.0, "o", "2026-12-21T16:49:57.198303-05:00\r\n"]
+[0.0001, "o", "$ python -u risk_movie.py\r\n"]
+[0.736, "o", "Release 103047 target 0\r\n"]
+[1.9965, "o", "short [] 0.8307185484231167\r\n"]
+[2.0815, "o", "cautious [] 0.8307185484231167\r\n"]
+[2.1706, "o", "repeated [1] 0.7698117574598076\r\n"]
+[9.4115, "o", "Verified all meshes and final maps 504\r\n"]
+[10.3126, "o", "Exit status 0\r\n"]

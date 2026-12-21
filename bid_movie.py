@@ -21,11 +21,17 @@ def render():
     print('Release',seed,'target',target)
     batch = prepare([seed],SURVEY_ARCSEC,False,SURVEY_WIDTH)
     _,roles = assignments(batch,[seed],target)
-    selected = np.concatenate([roles[p] for p in POLICIES])
-    paths,commands,gains,_ = flight(tuple(np.repeat(field,len(POLICIES),axis=0) for field in batch),
-                                    [seed]*len(POLICIES),selected)
+    replay_roles(batch,roles,target,seed,errors,POLICIES,LABELS,'One hop',
+                 CACHE/'Murmuration-Bids.mp4',ROOT/'Bids')
+
+
+def replay_roles(batch,roles,target,seed,errors,policies,labels,controller,master,destination):
+    """Verify all three flight scores and track the second policy's spacecraft."""
+    selected = np.concatenate([roles[p] for p in policies])
+    paths,commands,gains,_ = flight(tuple(np.repeat(field,len(policies),axis=0) for field in batch),
+                                    [seed]*len(policies),selected)
     spectra,counts,expected = [],[],[]
-    for j,policy in enumerate(POLICIES):
+    for j,policy in enumerate(policies):
         args = paths[j],commands[j],gains[j],seed,target
         error = measure(*args,DRAW_COUNT)[0]
         print(policy,np.flatnonzero(selected[j]),error)
@@ -41,8 +47,8 @@ def render():
     def verify(index,estimate):
         np.testing.assert_allclose(np.linalg.norm(estimate-truth),expected[index],rtol=0,atol=ERROR_TOL)
 
-    replay(paths,paths[...,7:11],np.stack(counts),spectra,truth,verify,LABELS,seed,
-           'One hop',CACHE/'Murmuration-Bids.mp4',ROOT/'Bids')
+    replay(paths,paths[...,7:11],np.stack(counts),spectra,truth,verify,labels,seed,
+           controller,master,destination)
 
 
 if __name__=='__main__':

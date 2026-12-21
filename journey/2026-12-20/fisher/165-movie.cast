@@ -1,0 +1,6 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/fisher/165-movie", "timestamp": 1797817716}
+[0.0, "o", "2026-12-20T20:48:36.765725-05:00\r\n"]
+[0.0001, "o", "$ python -u fisher_movie.py\r\n"]
+[0.8159, "o", "Release, target, angle, error difference 84016 0.707 0 4.267943959688131\r\n"]
+[0.816, "o", "Mean station SD, mas [27.02314805 27.02314805] [14.60804652 15.01320014]\r\n"]
+[7.5282, "o", "Exit status 0\r\n"]

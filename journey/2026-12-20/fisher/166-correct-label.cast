@@ -1,0 +1,6 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/fisher/166-correct-label", "timestamp": 1797817736}
+[0.0, "o", "2026-12-20T20:48:56.404140-05:00\r\n"]
+[0.0, "o", "$ python -u fisher_movie.py\r\n"]
+[0.7083, "o", "Release, target, angle, error difference 84016 0.707 0 4.267943959688131\r\n"]
+[0.7084, "o", "Mean station SD, mas [27.02314805 27.02314805] [14.60804652 15.01320014]\r\n"]
+[7.4602, "o", "Exit status 0\r\n"]

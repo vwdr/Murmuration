@@ -1,0 +1,5 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/adaptive/138-plot", "timestamp": 1797815529}
+[0.0, "o", "2026-12-20T20:12:09.360878-05:00\r\n"]
+[0.0, "o", "$ python swap_plot.py\r\n"]
+[0.8343, "o", "Largest adverse case 74087 11.856363592090002 7.6143477138349045\r\n"]
+[1.019, "o", "Exit status 0\r\n"]

@@ -1,0 +1,9 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/adaptive/136-swap", "timestamp": 1797815429}
+[0.0, "o", "2026-12-20T20:10:29.424350-05:00\r\n"]
+[0.0001, "o", "$ python -u adaptive_swap.py\r\n"]
+[1.6394, "o", "steering target None min range 176.2429502686158\r\n"]
+[22.3296, "o", "steering target 0.547 min range 176.2429502686158\r\n"]
+[42.5529, "o", "steering target 0.731 min range 176.2429502686158\r\n"]
+[61.1285, "o", "static {'base': 'static', 'correct': np.float64(7.392963821101711), 'baseline': np.float64(7.927619343131012), 'mean': np.float64(-0.5346555220292999), 'low': np.float64(-0.7330020533753495), 'high': np.float64(-0.32850694992882984), 'improved': np.int64(93)} [6.77401874 8.0119089 ] [7.39529421 8.45994447]\r\n"]
+[61.1346, "o", "swapped {'base': 'swapped', 'correct': np.float64(7.392963821101711), 'baseline': np.float64(7.937500510512039), 'mean': np.float64(-0.5445366894103278), 'low': np.float64(-0.7577644846323551), 'high': np.float64(-0.32132249915308103), 'improved': np.int64(90)} [6.77401874 8.0119089 ] [7.32927086 8.54573016]\r\n"]
+[61.322, "o", "Exit status 0\r\n"]

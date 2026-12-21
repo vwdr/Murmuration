@@ -1,0 +1,7 @@
+# 20 December 2026 · Neighbor forecasts and pointing
+
+Freeze before running. Primary contrast is collective minus link-aware local radius MAE under burst loss. Use releases 88000–88015 crossed with 0.573 and 0.707 arcsec, 0 and 90 degrees, width 1.15. Average eight paired draws and four skies inside each start. Bootstrap 20,000 whole starts. Retain flags. Require upper 95% bound below zero, no 100 m breaches, no extra missed exposures and no extra fuel for advancement.
+
+Compare Fisher, predicted availability, availability plus one-hop observation summaries, imitation, nominal RL and mixed-outage RL. Training starts 86000–86047 across widths and orientations. Validate on 87000–87015. Use learner seeds 11 and 22. The two RL arms share an imitation initialization. All arms coast when isolated. Compare clean and directed burst losses after the same 48-minute survey, including a forced 12-minute receiver outage in the burst condition. Use causal identity-specific forecasts. Keep the archive intact.
+
+Include post-survey attitude and voltage attenuation in synthetic observations. Check a separate numerical integration of the orbital dynamics, preserving controls and burn boundaries. These are hypothetical engineering cases, not hardware or STK validation. Secondary comparisons include link prediction error, pointing losses, fuel, coverage, local safety overrides, learned performance and orbit discrepancies.

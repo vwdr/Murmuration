@@ -1,0 +1,4 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/learning/144-report", "timestamp": 1797816435}
+[0.0, "o", "2026-12-20T20:27:15.786125-05:00\r\n"]
+[0.0, "o", "$ python pilot_report.py\r\n"]
+[0.2812, "o", "Exit status -6\r\n"]

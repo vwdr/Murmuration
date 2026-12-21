@@ -7,6 +7,7 @@ from burn_planning import EXPOSURE_SEC, GAIN_SCALE, global_plan, local_plan, SCI
 from fisher import PRIOR, forecast, jacobian, information, precision
 from rigid_flight import initialize, advance, rotate
 from planning_checks import encounter
+from compact_study import deployment, PLANAR_SCALE
 from planning_images import reconstruct, restored
 
 
@@ -65,6 +66,14 @@ class PlanningTests(unittest.TestCase):
         np.testing.assert_allclose(np.linalg.norm(end[...,7:11],axis=-1),1.,atol=1e-13)
         np.testing.assert_allclose(end[...,6],D.MASS-.75*D.THRUST*D.DT/D.VE,atol=1e-11,rtol=0)
         self.assertGreater(abs(end[...,11:]).max(),0.)
+
+    def test_deployment_preserves_velocity_and_projected_closure(self):
+        initial = deployment([91917])
+        np.testing.assert_array_equal(initial[...,3:],self.orbit[...,3:])
+        np.testing.assert_allclose(D.baselines(initial)[...,:2],
+                                   PLANAR_SCALE*D.baselines(self.orbit)[...,:2],atol=1e-8)
+        trajectory,_,_ = L.fly('fixed_ensemble',[91917],initial_orbit=initial)
+        np.testing.assert_array_equal(trajectory[:,0],initial)
 
     def test_blind_encounter(self):
         intervals = encounter()

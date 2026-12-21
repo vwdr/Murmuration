@@ -129,7 +129,7 @@ def avoid(rel,ok,u):
     return np.where(urgent[...,None],-axis/np.maximum(1e-12,D.norm(axis)),u)
 
 
-def fly(mode,seeds,noise=1.,*,update_at=None,weights=None,memory=None):
+def fly(mode,seeds,noise=1.,*,update_at=None,weights=None,memory=None,initial_orbit=None):
     if memory is not None and weights is None:
         raise ValueError("Memory requires an adaptive ensemble")
     if weights is not None:
@@ -137,7 +137,8 @@ def fly(mode,seeds,noise=1.,*,update_at=None,weights=None,memory=None):
             raise ValueError("Use a valid ensemble decision boundary")
         if weights.shape!=(len(seeds),D.N,10) or (weights<0).any() or not np.allclose(weights.sum(-1),1):
             raise ValueError("Invalid local mixture")
-    y = D.initial(seeds)
+    y = D.initial(seeds) if initial_orbit is None else initial_orbit.copy()
+    previous_position_m = None
     history,commands,gains = [y],[],[]
     rngs = [np.random.default_rng([s,800]) for s in seeds]
     if mode.startswith('survey'):
@@ -152,9 +153,9 @@ def fly(mode,seeds,noise=1.,*,update_at=None,weights=None,memory=None):
             eps = np.stack([g.normal(size=(D.N,6)) for g in rngs])
             obs[...,:6] += eps*np.array([.01]*3+[.0001]*3)*noise
             if memory is not None:
-                if k and SCIENCE[k-1]:
-                    memory.observe(previous, obs[..., :3], commands[-1], k-1)
-                previous = obs[..., :3]
+                if previous_position_m is not None and SCIENCE[k-1]:
+                    memory.observe(previous_position_m, obs[..., :3], commands[-1], k-1)
+                previous_position_m = obs[..., :3]
             rel,ok = D.edges(obs)
             rel = np.where(ok[...,None],rel,0.)
             gain = np.zeros_like(y[...,6])

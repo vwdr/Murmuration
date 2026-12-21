@@ -14,8 +14,8 @@ ROOT = Path('evidence/fisher')
 CACHE = Path('runs/fisher')
 
 
-def survey(seeds, target, rotated=False, width=1.15):
-    h, u, _ = L.fly('fixed_ensemble', seeds)
+def survey(seeds, target, rotated=False, width=1.15, *, initial_orbit=None):
+    h, u, _ = L.fly('fixed_ensemble', seeds, initial_orbit=initial_orbit)
     h, u = h[:, :CUT+1], u[:, :CUT]
     vis = measurements(sky_frame(h, rotated), seeds, target, width)
     b, v, ok = packets(h, u, seeds, vis)
@@ -46,20 +46,24 @@ def flight(batch, mode, noise=1., loss=0., actor=None, demos=None, sample=False)
         for k in range(CUT):
             mem.add(b[:, :, k], valid[:, :, k])
     states, commands, logps, rewards, diagnostics = [], [], [], [], []
+    previous_position_m = None
+    pending_forecast = None
     overrides = np.zeros(len(h), int)
     for k in range(CUT, D.STEPS+1):
         obs = y.copy()
         obs[..., :6] += noise*eps[:, k]
-        if k>CUT and L.SCIENCE[k-1]:
-            pair, seen = route(previous, obs[..., :3], commands[-1])
+        if previous_position_m is not None and L.SCIENCE[k-1]:
+            pair, seen = route(previous_position_m, obs[..., :3], commands[-1])
             seen &= links[:, k-1]>=loss
             if mem is not None:
                 mem.add(pair, seen)
             f += information(jacobian(pair, model), seen)
-        previous = obs[..., :3]
+        previous_position_m = obs[..., :3]
         if k>CUT and k%L.STRIDE==0:
-            rewards.append(np.log(precision(f)/initial)+social)
-            diagnostics.append(np.stack([prior_sd, predicted, 1000/np.sqrt(precision(f))], -1))
+            prior_precision, predicted_sd_mas, flock_score = pending_forecast
+            prior_sd_mas = 1000/np.sqrt(prior_precision)
+            rewards.append(np.log(precision(f)/prior_precision)+flock_score)
+            diagnostics.append(np.stack([prior_sd_mas, predicted_sd_mas, 1000/np.sqrt(precision(f))], -1))
         if k==D.STEPS:
             break
         rel, ok = D.edges(obs)
@@ -67,8 +71,6 @@ def flight(batch, mode, noise=1., loss=0., actor=None, demos=None, sample=False)
         rel = np.where(ok[..., None], rel, 0.)
         cmd = np.zeros_like(y[..., :3])
         if k%L.STRIDE==0:
-            initial = precision(f)
-            prior_sd = 1000/np.sqrt(initial)
             mass = y[..., 6]
             remaining = (D.STEPS-k)*D.DT
             options = L.actions(rel, ok)[..., 1:11, :]
@@ -94,8 +96,9 @@ def flight(batch, mode, noise=1., loss=0., actor=None, demos=None, sample=False)
             else:
                 raise ValueError(mode)
             cmd = np.take_along_axis(options, idx[..., None, None], -2)[..., 0, :]
-            predicted = np.take_along_axis(forecast_sd, idx[..., None], -1)[..., 0]
-            social = np.take_along_axis(flock, idx[..., None], -1)[..., 0]
+            predicted_sd_mas = np.take_along_axis(forecast_sd, idx[..., None], -1)[..., 0]
+            flock_score = np.take_along_axis(flock, idx[..., None], -1)[..., 0]
+            pending_forecast = precision(f), predicted_sd_mas, flock_score
         safe = L.avoid(rel, ok, cmd)
         overrides += (np.linalg.norm(safe-cmd, axis=-1)>1e-8).sum(-1)
         left = np.maximum(0, L.BUDGET-(D.MASS-y[..., 6:]))

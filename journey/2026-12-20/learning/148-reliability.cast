@@ -1,0 +1,7 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/learning/148-reliability", "timestamp": 1797816522}
+[0.0, "o", "2026-12-20T20:28:42.544046-05:00\r\n"]
+[0.0, "o", "$ python -u weight_check.py\r\n"]
+[2.8442, "o", "raw Brier 0.37869821962582034 accuracy 0.736328125 confidence 0.6825231446344503\r\n"]
+[2.8444, "o", "tempered Brier 0.46826478137655086 accuracy 0.736328125 confidence 0.5047399886300781\r\n"]
+[2.859, "o", "Paired Brier change 0.08956656175073055 [0.08235393 0.09686203]\r\n"]
+[3.01, "o", "Exit status 0\r\n"]

@@ -48,3 +48,13 @@ Updated 21 December 2026. A check means the listed experiment ran and has eviden
 - [ ] Extend the matched comparison of imitation, warm-start RL, scratch RL and classical planning on withheld targets. Count unsafe attempts and supervisor interventions. Report uncertainty across starts and training seeds.
 - [ ] Fit asymmetric lensed sources and mismatched profiles. Test radius bias and reconstruction residuals against a fixed array. Treat kilonova photometry as a separate target model requiring its own passbands and validation.
 - [ ] Verify the live macOS window. For Unity, verify coordinate handedness, baseline and signed delay on every exported frame before adding an independent camera.
+
+## Aperture study · 2026-12-21
+
+- [x] [Test conjugate-aware Fourier diversity against radial steering](evidence/aperture/README.md).
+- [x] Train with reconstruction returns and compare against imitation on common releases.
+- [x] Compare both directions of a target switch against staying on target.
+- [x] Implement receding-horizon centralized search over four joint burns.
+- [ ] Demonstrate autonomous specialization. Both sources selected short in the first experiment.
+- [ ] Compare mixed baselines at controlled signal level and test independent learner seeds.
+- [ ] Run independent STK exports through stk_compare.py. Analytic and DOP853 checks passed.

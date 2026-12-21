@@ -147,3 +147,5 @@ The two-layer edge network computes scalar coefficients from distance, relative 
 ## References
 
 [Earth constants and J2](https://ai-solutions.com/wp-content/uploads/2023/04/FreeFlyerUniversityGuide.pdf) · [Point lens geometry](https://www.physics.uwyo.edu/~mpierce/A5465/Lecture_18.pdf) · [NRAO baseline sensitivity](https://science.nrao.edu/facilities/vlba/docs/manuals/oss2013a/baseline-sensitivity) · [NRAO interferometry](https://www.aoc.nrao.edu/events/synthesis/2024/Perley-Geometry2024.pdf) · [Statistical teleodynamics](https://www.santafe.edu/events/arbitrage-equilibrium-and-the-invisible-hand-in-the-self-organizing-dynamics-of-ants-birds-and-people)
+
+[Matched aperture study and flight replay](evidence/aperture/README.md) · 21 December 2026

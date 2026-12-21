@@ -1,0 +1,4 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/aperture/213-terminal", "timestamp": 1797887766}
+[0.0, "o", "2026-12-21T16:16:06.567521-05:00\r\n"]
+[0.0001, "o", "$ ffmpeg -v error -y -framerate 1/4 -i runs/aperture/plot%d.png -vf fps=12 -pix_fmt yuv420p -c:v libx264 journey/2026-12-21/aperture/Plot.mp4\r\n"]
+[0.0602, "o", "Exit status 0\r\n"]

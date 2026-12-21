@@ -1,0 +1,4 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/local/120-decode", "timestamp": 1797814349}
+[0.0, "o", "2026-12-20T19:52:29.106308-05:00\r\n"]
+[0.0001, "o", "$ ffmpeg -y -v error -xerror -i runs/local/LocalFlight.mp4 -vf fps=12,scale=960:540 -crf 29 -movflags +faststart evidence/local/LocalFlight.mp4\r\n"]
+[0.7539, "o", "Exit status 0\r\n"]

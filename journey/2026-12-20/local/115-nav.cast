@@ -1,0 +1,8 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/local/115-nav", "timestamp": 1797814241}
+[0.0, "o", "2026-12-20T19:50:41.694202-05:00\r\n"]
+[0.0, "o", "$ python -c 'from local_study import run\r\nrun([\"fixed_flock\",\"fixed_ensemble\"],range(70000,70064),\"stress\",100.)'\r\n"]
+[1.0248, "o", "fixed_flock breaches 0 min 172.59736723593528 fuel 8.810348080032782\r\n"]
+[1.7696, "o", "fixed_ensemble breaches 0 min 172.59736723593528 fuel 8.810348080032782\r\n"]
+[2.9721, "o", "fixed_flock 2.6507 311.9688 3.6917 6.1249 0.0\r\n"]
+[2.9721, "o", "fixed_ensemble 2.7617 347.875 3.6525 5.9834 0.0\r\n"]
+[3.1398, "o", "Exit status 0\r\n"]

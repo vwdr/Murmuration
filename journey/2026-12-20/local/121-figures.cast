@@ -1,0 +1,6 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/local/121-figures", "timestamp": 1797814355}
+[0.0, "o", "2026-12-20T19:52:35.072643-05:00\r\n"]
+[0.0001, "o", "$ python local_figures.py\r\n"]
+[0.9359, "o", "Scheduled burns only 5 6 97.59563479455424 725\r\n"]
+[0.936, "o", "Local emergency override 5 6 120.85512912591734 495\r\n"]
+[1.1324, "o", "Exit status 0\r\n"]

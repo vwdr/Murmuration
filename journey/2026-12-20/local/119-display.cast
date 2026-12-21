@@ -1,0 +1,5 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/local/119-display", "timestamp": 1797814333}
+[0.0, "o", "2026-12-20T19:52:13.888020-05:00\r\n"]
+[0.0, "o", "$ python -u local_movie.py\r\n"]
+[0.7027, "o", "samples 1680 peak M\u03bb 0.8941276533636623\r\n"]
+[15.1931, "o", "Exit status 0\r\n"]

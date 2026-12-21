@@ -1,0 +1,8 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/local/111-avoid", "timestamp": 1797801990}
+[0.0, "o", "2026-12-20T16:26:30.575741-05:00\r\n"]
+[0.0001, "o", "$ python -c 'from local_flock import *\r\nfor mode in [\"science\",\"flock\",\"wrong\",\"survey11\"]:\r\n h,u,g=fly(mode,range(68000,68008));print(mode,D.closest(h[:,:-1],h[:,1:]).min(),np.count_nonzero(D.norm(u[:,SCIENCE])>0))'\r\n"]
+[0.6118, "o", "science 121.01629170601691 16\r\n"]
+[0.6119, "o", "flock 121.01629170601691 16\r\n"]
+[0.6119, "o", "wrong 121.01629170601691 20\r\n"]
+[0.6119, "o", "survey11 121.01629170601691 22\r\n"]
+[0.7615, "o", "Exit status 0\r\n"]

@@ -4,7 +4,13 @@ Can a flock keep enough distance to fly together while changing its geometry fas
 
 This Python research simulator flies eight independent spacecraft for two hours. Each acts on nearby relative positions and velocities. A synthetic 1.3 mm interferometer observes an extended source behind a point lens. The experiment compares a flocking expert, imitation learning, RL and a change to the training objective. The first browser demo is preserved in archive/browser. Its transient search is outside the current physics model.
 
-[Research checklist](CHECKLIST.md) · [Latest engineering journal](journey/2026-12-20/feedback/README.md)
+[Research checklist](CHECKLIST.md) · [Latest engineering journal](journey/2026-12-20/local/README.md)
+
+## Local decisions and the Einstein radius
+
+[New 3D flight](evidence/local/LocalFlight.mp4) · [Replication and limitations](evidence/local/README.md) · [Close approach](evidence/local/Approach.png)
+
+A shared local rule chose burn directions with three neighbors and a common prior. At equal propellant use the array reduced mean absolute radius error by 2.47% on 128 new starts. The gain depended on the assumed source width.
 
 ## Flight replay · 20 December 2026
 

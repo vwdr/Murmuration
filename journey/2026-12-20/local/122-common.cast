@@ -1,0 +1,10 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/local/122-common", "timestamp": 1797814377}
+[0.0, "o", "2026-12-20T19:52:57.147829-05:00\r\n"]
+[0.0001, "o", "$ python -u local_mask.py\r\n"]
+[0.5763, "o", "fixed_flock lost 91\r\n"]
+[0.5766, "o", "fixed_ensemble lost 78\r\n"]
+[0.5767, "o", "differing pair slots 13\r\n"]
+[2.1869, "o", "fixed_flock [np.float64(3.71224), np.float64(3.8904), np.float64(4.30964)]\r\n"]
+[3.7179, "o", "fixed_ensemble [np.float64(3.66876), np.float64(3.8949), np.float64(4.05514)]\r\n"]
+[3.7372, "o", "{'mode': 'fixed_ensemble', 'base': 'fixed_flock', 'field': 'mae_mas', 'radius': None, 'n': 128, 'lower_count': np.int64(80), 'mean_new': np.float64(3.8729320718028952), 'mean_base': np.float64(3.9707582434154385), 'mean_delta': np.float64(-0.09782617161254328), 'low': np.float64(-0.15956701760214403), 'high': np.float64(-0.033505065509691984)}\r\n"]
+[3.9381, "o", "Exit status 0\r\n"]

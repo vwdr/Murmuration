@@ -4,7 +4,13 @@
 
 This Python research simulator flies eight independent spacecraft for two hours. Each acts on nearby relative positions and velocities. A synthetic 1.3 mm interferometer observes an extended source behind a point lens. The experiment compares a flocking expert, imitation learning, RL and a change to the training objective. The first browser demo is preserved in archive/browser. Its transient search is outside the current physics model.
 
-[Research checklist](CHECKLIST.md) · [Latest engineering journal](journey/2026-12-20/fisher/README.md)
+[Research checklist](CHECKLIST.md) · [Latest engineering journal](journey/2026-12-20/network/README.md)
+
+## Science sharing during outages · 20 December 2026
+
+[Study and follow-up](evidence/network/README.md) · [M05 replay](evidence/network/Outage.mp4) · [Orbit residuals](evidence/network/orbit.csv)
+
+An eight-telescope fleet now exchanges completed baseline records and coasts during isolation. Under burst loss, sharing changed radius error by −0.034 mas [−0.109, +0.040]. The trial includes two learned policy seeds, an attitude-dependent voltage response and a separate DOP853 orbit check. Keep the simpler guidance reference until the benefit replicates.
 
 ## Local Fisher information · 20 December 2026
 

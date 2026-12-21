@@ -70,7 +70,7 @@ def actions(rel,ok):
     return THROTTLE*np.concatenate([base,D.teacher(rel,ok)[...,None,:]],axis=-2)
 
 
-def utility(rel,ok,act,mass,mode,remaining,weights=None):
+def utility(rel,ok,act,mass,mode,remaining,weights=None,*,memory=None):
     """Inputs have arbitrary agent axes, then action or neighbor. No fleet state."""
     # Predictor uses relative inertial coast plus self finite acceleration, neglecting tides.
     # Truth integration retains J2. Neighbor thrust is unknown.
@@ -94,6 +94,8 @@ def utility(rel,ok,act,mass,mode,remaining,weights=None):
     hazard = (np.maximum(0,(210-d)/100)**2*valid).sum(-1)
     drift = ((v[...,2]-dv[...,2])/.1)**2
     gain = ensemble(r,weights) if mode=='ensemble' else response(r,.40 if mode=='wrong' else PRIOR)
+    if memory is not None:
+        gain = gain*memory.discount(r)
     if mode=='flock':
         gain *= 0
     score = (.18*flock-spacing.sum(-1)-30*hazard+
@@ -101,11 +103,11 @@ def utility(rel,ok,act,mass,mode,remaining,weights=None):
     return score.mean(-1)-.025*np.linalg.norm(act,axis=-1)
 
 
-def decide(rel,ok,mass,mode,remaining,weights=None):
+def decide(rel,ok,mass,mode,remaining,weights=None,*,memory=None):
     options = actions(rel,ok)
     if mode.startswith('fixed_'):
         options = options[...,:11,:]
-    scores = utility(rel,ok,options,mass,mode.removeprefix("fixed_"),remaining,weights)
+    scores = utility(rel,ok,options,mass,mode.removeprefix("fixed_"),remaining,weights,memory=memory)
     if mode.startswith('fixed_'):
         idx = 1+scores[...,1:].argmax(-1)
         best = np.take_along_axis(options,idx[...,None,None],axis=-2)[...,0,:]
@@ -127,7 +129,9 @@ def avoid(rel,ok,u):
     return np.where(urgent[...,None],-axis/np.maximum(1e-12,D.norm(axis)),u)
 
 
-def fly(mode,seeds,noise=1.,*,update_at=None,weights=None):
+def fly(mode,seeds,noise=1.,*,update_at=None,weights=None,memory=None):
+    if memory is not None and weights is None:
+        raise ValueError("Memory requires an adaptive ensemble")
     if weights is not None:
         if mode!='fixed_ensemble' or update_at is None or update_at%STRIDE or not 0<update_at<D.STEPS:
             raise ValueError("Use a valid ensemble decision boundary")
@@ -147,6 +151,10 @@ def fly(mode,seeds,noise=1.,*,update_at=None,weights=None):
             obs = y.copy()
             eps = np.stack([g.normal(size=(D.N,6)) for g in rngs])
             obs[...,:6] += eps*np.array([.01]*3+[.0001]*3)*noise
+            if memory is not None:
+                if k and SCIENCE[k-1]:
+                    memory.observe(previous, obs[..., :3], commands[-1], k-1)
+                previous = obs[..., :3]
             rel,ok = D.edges(obs)
             rel = np.where(ok[...,None],rel,0.)
             gain = np.zeros_like(y[...,6])
@@ -158,7 +166,8 @@ def fly(mode,seeds,noise=1.,*,update_at=None,weights=None):
                     u = THROTTLE*D.limit(actor(torch.tensor(inp,dtype=torch.float32)).numpy().astype(float))
             elif mode!='coast':
                 current = weights if weights is not None and k>=update_at else None
-                u,gain = decide(rel,ok,y[...,6],mode,(D.STEPS-k)*D.DT,current)
+                u,gain = decide(rel,ok,y[...,6],mode,(D.STEPS-k)*D.DT,current,
+                                memory=memory if current is not None else None)
             if mode!="coast":
                 u = avoid(rel,ok,u)
             left = np.maximum(0,BUDGET-(D.MASS-y[...,6:]))

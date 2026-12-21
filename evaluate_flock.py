@@ -22,16 +22,16 @@ def policies():
                 yield name, seed, 'tempered', actor.eval()
 
 
-def score(h, u):
+def score(h, u, *, starts=STARTS, target=TARGET, source_width=1.35):
     use = SCIENCE[CUT:]
     mask = observing(u)[:, CUT:][:, use]
     b = D.baselines(h[:, CUT:])
     q = coords(((b[:, 1:]+b[:, :-1])/2)[:, use])
-    v = predict(TARGET, coords(b), 1.35)
-    sky = .15*((v[:, 1:]+v[:, :-1])[:, use]+4*predict(TARGET, q, 1.35))/6
+    v = predict(target, coords(b), source_width)
+    sky = .15*((v[:, 1:]+v[:, :-1])[:, use]+4*predict(target, q, source_width))/6
     data = []
     for i in range(len(h)):
-        phase, noise = draw(i % len(STARTS), STARTS.start)
+        phase, noise = draw(i % len(starts), starts.start)
         data.append((phase[:8, use]*sky[i]+noise[:8, use])*mask[i])
     data = np.stack(data)
     scores = np.empty((len(h), 8, len(EXTENDED), len(GRID)))

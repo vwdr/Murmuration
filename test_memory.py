@@ -57,3 +57,11 @@ class FourierTests(unittest.TestCase):
         m.add(b, np.ones(b.shape[:-1], bool))
         np.testing.assert_allclose(m.discount(b[:, :, None, None]), 1.)
         np.testing.assert_allclose(m.discount(b[..., [1, 0, 2]][:, :, None, None]), .75)
+
+    def test_real_nuisance_projection(self):
+        from memory_diagnostics import residual_norm
+        signal = np.array([[1.+0j, 0.]])
+        size = np.array([[0., 1.j]])
+        combined = 2*signal-3*size
+        np.testing.assert_allclose(residual_norm(signal, size, combined), 0., atol=1e-12)
+        np.testing.assert_allclose(residual_norm(signal, size, combined+1j*signal), 1.)

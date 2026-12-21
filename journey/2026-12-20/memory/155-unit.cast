@@ -1,0 +1,6 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/memory/155-unit", "timestamp": 1797817196}
+[0.0, "o", "2026-12-20T20:39:56.954333-05:00\r\n"]
+[0.0, "o", "$ python -u memory_movie.py\r\n"]
+[0.7668, "o", "Axis extent in kilowavelengths 1250.0\r\n"]
+[7.8349, "o", "Final cell totals [361, 385]\r\n"]
+[8.72, "o", "Exit status 0\r\n"]

@@ -1,0 +1,6 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/learning/140-outlier", "timestamp": 1797816182}
+[0.0, "o", "2026-12-20T20:23:02.077410-05:00\r\n"]
+[0.0, "o", "$ python adverse_plot.py\r\n"]
+[0.9187, "o", "Static mean, median, peak, draw 8.346274132186048 6.350497788601917 26.594705106268712 0 {'radius': '0.731', 'policy': 'static', 'draw': '0', 'error_mas': '-26.594705106268712', 'width': '1.6144976193283223', 'flag': '0'}\r\n"]
+[0.9188, "o", "Adaptive mean, median, peak, draw 16.770285532741013 4.554327290421211 169.00000000000003 2 {'radius': '0.731', 'policy': 'correct', 'draw': '2', 'error_mas': '169.00000000000003', 'width': '1.0685690050150098', 'flag': '1'}\r\n"]
+[1.1025, "o", "Exit status 0\r\n"]

@@ -1,0 +1,8 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-20/adaptive/129-held", "timestamp": 1797815234}
+[0.0, "o", "2026-12-20T20:07:14.582999-05:00\r\n"]
+[0.0001, "o", "$ python -u adaptive_study.py\r\n"]
+[3.4873, "o", "scoring flock min m 174.6757339151412 changed fraction 0.6952311197916667\r\n"]
+[20.2951, "o", "scoring static min m 174.57943762562076 changed fraction 0.0\r\n"]
+[38.3053, "o", "scoring adapt1.35 min m 174.57943762562076 changed fraction 0.7425130208333333\r\n"]
+[55.1416, "o", "scoring adapt1.0 min m 174.57943762562076 changed fraction 0.7606608072916667\r\n"]
+[74.0353, "o", "Exit status 0\r\n"]

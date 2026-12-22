@@ -1,0 +1,9 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/visibility/253-film", "timestamp": 1797890456}
+[0.0, "o", "2026-12-21T17:00:56.540133-05:00\r\n"]
+[0.0001, "o", "$ python -u visibility_movie.py\r\n"]
+[0.7769, "o", "Release 105044 target 0\r\n"]
+[2.0277, "o", "short [] 0.8267292828837286\r\n"]
+[2.1113, "o", "signal [5] 0.919112429991621\r\n"]
+[2.193, "o", "history [] 0.8267292828837286\r\n"]
+[8.9109, "o", "Verified all meshes and final maps 491\r\n"]
+[9.8659, "o", "Exit status 0\r\n"]

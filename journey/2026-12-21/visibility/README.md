@@ -1,0 +1,7 @@
+# 2026-12-21 · When power changed the wrong bid
+
+- 16:59 ET · [249](249-fit.cast) verified matching training geometry. Each collector had at least 72 packets. Both fitted power slopes were negative.
+- 17:00 · [251](251-study.cast) found no consistent improvement. On the larger sky the number of long roles rose from 31 with history alone to 52 with power. [252](252-audit.cast) isolated the prediction step on separate releases.
+- 17:01 · [253](253-film.cast) re-flew release 105044, selected after scoring for the largest signal penalty. Power sent vehicle 5 long. Error increased from 0.82673 to 0.91911 over three draws. [Recording](../../../evidence/visibility/Visibility.mp4) · [Frame](../../../evidence/visibility/Visibility.png). The camera follows the power policy, all eight meshes enlarged 13×. The maps show draw 0, independently checked to absolute tolerance 1e-9.
+- 23:33 · [254](254-repeat.cast) confirmed the penalty remained +0.13044 on six fresh science draws. A separate survey-noise change flipped one decision on this release. The project checkout remained intact when the session helper expired. Resumed in the same checkout.
+- 23:34 · [255](255-check.cast) tested a sign-agreement fallback on fresh releases. The larger source had fewer assignment changes. Neither source showed a reliable improvement over the unfiltered signal policy. Keep the fallback experimental. [256](256-video.cast) decoded the master, [257](257-lint.cast) checked code and [258](258-tests.cast) passed 101 tests.

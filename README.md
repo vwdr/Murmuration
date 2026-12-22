@@ -155,3 +155,5 @@ The two-layer edge network computes scalar coefficients from distance, relative 
 [One-hop role negotiation and noise repeats](evidence/bids/README.md) · 21 December 2026
 
 [Uncertainty-aware bidding and replication](evidence/risk/README.md) · 21 December 2026
+
+[Local visibility power and noise sensitivity](evidence/visibility/README.md) · 21 December 2026

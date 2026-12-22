@@ -24,9 +24,9 @@ MAX_NORM = .1
 LABELS = ('Truth','One burn','Two burns','Central search')
 
 
-def sky_tile(brightness):
+def sky_tile(brightness,limit=MAX_NORM):
     """Common linear intensity window for all unit-L2 sky maps."""
-    pixels = np.uint8(255*np.clip(brightness[::-1]/MAX_NORM,0,1))
+    pixels = np.uint8(255*np.clip(brightness[::-1]/limit,0,1))
     return Image.fromarray(pixels).resize((SIDE_PX,SIDE_PX),Image.Resampling.BICUBIC).convert('RGB')
 
 
@@ -44,13 +44,13 @@ def render():
            'Two burns',CACHE/'Aperture.mp4',ROOT/'Aperture')
 
 
-def replay(orbit,attitude,counts,spectra,truth,verify,labels,start,controller,master,destination,*,reconstructors=None):
+def replay(orbit,attitude,counts,spectra,truth,verify,labels,start,controller,master,destination,*,reconstructors=None,limit=MAX_NORM):
     """Track the second flight, comparing synchronized quiet integrations."""
     epoch_sec = D.DT*np.arange(CUT,D.STEPS+1)
     path = CubicHermiteSpline(epoch_sec,orbit[1,:,:,:3],orbit[1,:,:,3:6])
     rotations = [Slerp(epoch_sec,Rotation.from_quat(attitude[1,:,i,[1,2,3,0]].T))
                  for i in range(D.N)]
-    tiles = [sky_tile(truth)]+[Image.new('RGB',(SIDE_PX,SIDE_PX),INK) for _ in spectra]
+    tiles = [sky_tile(truth,limit)]+[Image.new('RGB',(SIDE_PX,SIDE_PX),INK) for _ in spectra]
     if reconstructors is None:
         reconstructors = [reconstruct]*len(spectra)
     final_frame = FRAMES_PER_STEP*(D.STEPS-CUT)
@@ -67,11 +67,11 @@ def replay(orbit,attitude,counts,spectra,truth,verify,labels,start,controller,ma
                 for j,(uv,vis) in enumerate(spectra):
                     end = counts[j,step-1]
                     estimate = restored(reconstructors[j](uv[:end],vis[:end]))
-                    tiles[j+1] = sky_tile(estimate)
+                    tiles[j+1] = sky_tile(estimate,limit)
                     if frame==final_frame:
                         verify(j,estimate)
             if len(spectra)==2 and elapsed%FRAMES_PER_STEP==0 and frame==elapsed:
-                tiles = tiles[:3]+[sky_tile(restored(I.dirty(*[axis[:counts[1,step-1]] for axis in spectra[1]])))
+                tiles = tiles[:3]+[sky_tile(restored(I.dirty(*[axis[:counts[1,step-1]] for axis in spectra[1]])),limit)
                                    if step and counts[1,step-1] else Image.new('RGB',(SIDE_PX,SIDE_PX),INK)]
             trail = path(np.linspace(max(epoch_sec[0],met_sec-1200),met_sec,48))
             trail -= trail.mean(1,keepdims=True)
@@ -98,7 +98,7 @@ def replay(orbit,attitude,counts,spectra,truth,verify,labels,start,controller,ma
             bar_px = round(.5*SIDE_PX/span_arcsec)
             pen.line((922,752,922+bar_px,752),fill=GRAY,width=3)
             text(pen,936+bar_px,752,'0.5 arcsec',16,GRAY,'mono')
-            text(pen,1530,752,'0–0.10   unit L2',16,GRAY,'mono','rm')
+            text(pen,1530,752,f'0–{limit:.2f}   unit L2',16,GRAY,'mono','rm')
             samples = counts[1,step-1] if step else 0
             stamp(pen,met_sec,f'{controller}    /    8 spacecraft',f'Mesh scale ×{MESH_SCALE:g}    /    Start {start}',
                   f'{samples} pair samples')

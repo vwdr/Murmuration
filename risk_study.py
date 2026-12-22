@@ -49,6 +49,14 @@ def compare(batch,seeds,target):
         for policy,chosen in roles.items():
             plans.append((j,policy,[chosen[j]]))
         plans.append((j,'uniform',subsets(roles['repeated'][j],roles['cautious'][j].sum())))
+    trials = score_plans(batch,seeds,target,plans)
+    bids = [dict(target=target,start=seeds[j],vehicle=v,gain=mean[j,v],spread=spread[j,v],
+                 accepted=int(roles['cautious'][j,v])) for j,v in zip(*np.nonzero(roles['repeated']),strict=True)]
+    return trials,bids
+
+
+def score_plans(batch,seeds,target,plans):
+    """Evaluate each release and role vector once, averaging any enumerated controls."""
     keys = [(j,*choice) for j,_,choices in plans for choice in choices]
     distinct,lookup = np.unique(keys,axis=0,return_inverse=True)
     indices = distinct[:,0]
@@ -66,9 +74,7 @@ def compare(batch,seeds,target):
                            alternatives=len(choices),error=scores[picks].mean(),
                            min_gap_m=metrics['gap_m'][picks].min(),fuel_g=metrics['fuel_g'][picks].mean(),
                            guards=metrics['guards'][picks].mean()))
-    bids = [dict(target=target,start=seeds[j],vehicle=v,gain=mean[j,v],spread=spread[j,v],
-                 accepted=int(roles['cautious'][j,v])) for j,v in zip(*np.nonzero(roles['repeated']),strict=True)]
-    return trials,bids
+    return trials
 
 
 def run(starts=STARTS,targets=range(len(TARGETS)),destination=ROOT):

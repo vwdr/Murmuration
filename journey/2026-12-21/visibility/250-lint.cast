@@ -1,0 +1,5 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/visibility/250-lint", "timestamp": 1797890411}
+[0.0, "o", "2026-12-21T17:00:11.570209-05:00\r\n"]
+[0.0, "o", "$ ruff check visibility_credit.py visibility_study.py risk_study.py\r\n"]
+[0.0377, "o", "All checks passed!\r\n"]
+[0.0384, "o", "Exit status 0\r\n"]

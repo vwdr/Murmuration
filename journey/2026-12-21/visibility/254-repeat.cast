@@ -1,0 +1,8 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/visibility/254-repeat", "timestamp": 1797913985}
+[0.0, "o", "2026-12-21T23:33:05.404543-05:00\r\n"]
+[0.0001, "o", "$ python -u visibility_repeat.py\r\n"]
+[9.6347, "o", "0 different survey decisions 42 of 96\r\n"]
+[9.6402, "o", "{'contrast': 'repeat signal minus history', 'n': 96, 'mean': np.float64(0.0013408296992560784), 'lo': np.float64(-0.002146138686977591), 'hi': np.float64(0.005365013476698027)}\r\n"]
+[12.8917, "o", "1 different survey decisions 9 of 96\r\n"]
+[12.896, "o", "{'contrast': 'repeat signal minus history', 'n': 96, 'mean': np.float64(-5.31926881099561e-06), 'lo': np.float64(-0.0032436885090691607), 'hi': np.float64(0.0031092879169932986)}\r\n"]
+[13.0978, "o", "Exit status 0\r\n"]

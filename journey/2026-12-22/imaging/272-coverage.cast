@@ -1,0 +1,9 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-22/imaging/272-coverage", "timestamp": 1797940360}
+[0.0, "o", "2026-12-22T06:52:40.458068-05:00\r\n"]
+[0.0001, "o", "$ python -u imaging_controls.py\r\n"]
+[6.8931, "o", "short done\r\n"]
+[13.0713, "o", "long done\r\n"]
+[13.072, "o", "radius_matched 0.8072503414795609\r\n"]
+[13.072, "o", "bounded_full 0.795026968906452\r\n"]
+[13.072, "o", "bounded_matched 0.802285191530468\r\n"]
+[13.2285, "o", "Exit status 0\r\n"]

@@ -1,0 +1,11 @@
+layout,method,shape_nominal,shape_quarter_noise,flux_mae_mjy,probe_rms_mjy
+original,ridge,0.75953,0.62318,73.54938,29.53793
+original,phot,0.74559,0.62301,7.18357,26.27711
+original,adaptive,0.74559,0.54776,7.18357,26.27711
+original,entropy,0.73363,0.54443,9.98359,25.46026
+original,clean,0.87736,0.61711,110.90673,38.65850
+compact,ridge,0.54747,0.41145,34.40532,21.53769
+compact,phot,0.52489,0.41335,6.96010,20.28528
+compact,adaptive,0.52489,0.31973,6.96010,20.28528
+compact,entropy,0.50693,0.31692,11.86371,18.80193
+compact,clean,0.67760,0.36917,87.47394,31.82059

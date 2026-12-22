@@ -20,17 +20,17 @@ def track(seed,layout):
         return tuple(flight_log[k] for k in ('path','commands','gains'))
 
 
-def run():
+def run(starts=STARTS,root=ROOT):
     CACHE.mkdir(parents=True,exist_ok=True)
-    ROOT.mkdir(parents=True,exist_ok=True)
+    root.mkdir(parents=True,exist_ok=True)
     rows = []
     for layout in LAYOUTS:
-        initial = deployment(STARTS) if layout=='compact' else None
-        prefix = survey(STARTS,SURVEY_ARCSEC,False,SURVEY_WIDTH,initial_orbit=initial)
-        batch = (*prefix[:5],*scenarios(STARTS))
-        paths,commands,gains,stats = flight(batch,STARTS,np.zeros((len(STARTS),D.N),bool))
+        initial = deployment(starts) if layout=='compact' else None
+        prefix = survey(starts,SURVEY_ARCSEC,False,SURVEY_WIDTH,initial_orbit=initial)
+        batch = (*prefix[:5],*scenarios(starts))
+        paths,commands,gains,stats = flight(batch,starts,np.zeros((len(starts),D.N),bool))
         gap_m = np.minimum(audit(prefix[0],prefix[1]),stats['gap_m'])
-        for i,seed in enumerate(STARTS):
+        for i,seed in enumerate(starts):
             np.savez(CACHE/f'{seed}-{layout}.npz',path=paths[i],commands=commands[i],gains=gains[i])
             samples = exposures(*track(seed,layout),seed)[0]
             radius_m = np.linalg.norm(samples[1],axis=1)
@@ -39,7 +39,7 @@ def run():
                              shortest_m=radius_m.min(),longest_m=radius_m.max(),
                              short_fraction=np.mean(radius_m<SHORT_M)))
         print(layout,'minimum gap m',gap_m.min(),'violations',sum(gap_m<D.KEEP))
-    write(ROOT/'flights.csv',rows)
+    write(root/'flights.csv',rows)
     assert all(r['min_mass_kg']>=D.DRY for r in rows)
 
 

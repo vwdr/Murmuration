@@ -1,0 +1,9 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-22/reliability/302-eht", "timestamp": 1797975823}
+[0.0, "o", "2026-12-22T16:43:43.537556-05:00\r\n"]
+[0.0001, "o", "$ /opt/anaconda3/bin/python -c 'from ehtim.imaging import imager_utils;from ehtim.observing.obs_helpers import ftmatrix'\r\n"]
+[1.9938, "o", "/private/tmp/Murmuration.g2y65HVE/runs/reliability/vendor/ehtim/__init__.py:57: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.\r\n"]
+[1.9939, "o", "  import pkg_resources\r\n"]
+[2.032, "o", "Warning: No NFFT installed!\r\n"]
+[2.032, "o", "Welcome to eht-imaging! v 1.3.2 \r\n"]
+[2.032, "o", "\r\n"]
+[2.2247, "o", "Exit status 0\r\n"]

@@ -1,0 +1,6 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-22/reliability/297-flights", "timestamp": 1797975770}
+[0.0, "o", "2026-12-22T16:42:50.276200-05:00\r\n"]
+[0.0, "o", "$ python -u reliability.py\r\n"]
+[2.7622, "o", "original minimum gap m 161.03655433960222 violations 0\r\n"]
+[3.3297, "o", "compact minimum gap m 155.7813694868624 violations 0\r\n"]
+[3.5208, "o", "Exit status 0\r\n"]

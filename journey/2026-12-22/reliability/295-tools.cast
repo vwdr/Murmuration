@@ -1,0 +1,9 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-22/reliability/295-tools", "timestamp": 1797975703}
+[0.0, "o", "2026-12-22T16:41:43.211713-05:00\r\n"]
+[0.0001, "o", "$ /opt/anaconda3/bin/python -m pip install --disable-pip-version-check --no-cache-dir --target runs/reliability/vendor --no-deps ehtim\r\n"]
+[5.4868, "o", "Collecting ehtim\r\n"]
+[10.7428, "o", "  Downloading ehtim-1.3.2-py3-none-any.whl.metadata (14 kB)\r\n"]
+[10.7656, "o", "Downloading ehtim-1.3.2-py3-none-any.whl (411 kB)\r\n"]
+[10.8284, "o", "Installing collected packages: ehtim\r\n"]
+[11.0419, "o", "Successfully installed ehtim-1.3.2\r\n"]
+[11.0643, "o", "Exit status 0\r\n"]

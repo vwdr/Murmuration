@@ -74,4 +74,6 @@ Updated 22 December 2026. A check means the listed experiment ran and has eviden
 - [x] Cross brightness with morphology and supply the same photometry to CLEAN.
 - [ ] Validate restored images against external software and verify release feasibility before resuming guidance.
 - [x] [Compare time-block selection with fixed ridge and entropy](journey/2026-12-22/inverse/README.md). No clear improvement over fixed entropy.
-- [ ] Repeat on unseen morphologies with calibration uncertainty before considering a new scientific reward.
+- [x] Repeat on unseen morphologies with calibration uncertainty before considering a new scientific reward.
+- [x] [Compare arcs, binary and jet skies under correlated station errors](journey/2026-12-22/reliability/README.md). Test multiscale restoration and bootstrap coverage. Cross-check entropy against eht-imaging operators.
+- [ ] Test entropy uncertainty and model bias from missing frequencies on independent sky families. Keep controller weights frozen.

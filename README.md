@@ -4,7 +4,7 @@
 
 This Python research simulator flies eight independent spacecraft for two hours. Each acts on nearby relative positions and velocities. A synthetic 1.3 mm interferometer observes an extended source behind a point lens. The experiment compares a flocking expert, imitation learning, RL and a change to the training objective. The first browser demo is preserved in archive/browser. Its transient search is outside the current physics model.
 
-[Research checklist](CHECKLIST.md) · [Latest engineering journal](journey/2026-12-22/inverse/README.md)
+[Research checklist](CHECKLIST.md) · [Latest engineering journal](journey/2026-12-22/reliability/README.md)
 
 ## Which baselines matter? · 21 December 2026
 

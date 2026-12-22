@@ -1,6 +1,6 @@
 # Murmuration research checklist
 
-Updated 21 December 2026. A check means the listed experiment ran and has evidence. Keep failed runs under journey. For each new result record the prior reference, proposed change, units, assumptions, baseline, held-out test and a counterexample. Describe a method as new to this project until a literature review establishes priority.
+Updated 22 December 2026. A check means the listed experiment ran and has evidence. Keep failed runs under journey. For each new result record the prior reference, proposed change, units, assumptions, baseline, held-out test and a counterexample. Describe a method as new to this project until a literature review establishes priority.
 
 ## Next planning experiment
 
@@ -68,4 +68,8 @@ Updated 21 December 2026. A check means the listed experiment ran and has eviden
 - [x] [Test measured local visibility power and interleaved consistency on fresh releases](evidence/visibility/README.md).
 - [x] [Track physical pairs and permute power within each receiver and integration](evidence/pairs/README.md).
 - [x] [Freeze flights and isolate sampling, noise and inverse-model error](evidence/imaging/README.md).
-- [ ] Test an independent total-flux measurement and noise-dependent regularization on fresh sources before changing guidance.
+- [x] [Test independent synthetic photometry and noise-scaled ridge on fresh skies](journey/2026-12-22/inverse/README.md).
+- [x] Compare positive CLEAN, relative entropy and ridge on two propagated deployments. Check Fourier operators against DUCC.
+- [ ] Recover or regenerate the trial archive, record the CLEAN failure and check the rounded means.
+- [ ] Cross brightness with morphology and supply the same photometry to CLEAN.
+- [ ] Validate restored images against external software and verify release feasibility before resuming guidance.

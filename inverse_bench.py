@@ -89,7 +89,7 @@ def fit(matrix,vis,sigma_jy,phot_jy=None,ridge=1.):
     return gaussian_filter(image,SIGMA_RAD/I.DX)
 
 
-def clean(uv,vis,sigma_jy):
+def clean(uv,vis,sigma_jy,phot_jy=None):
     """Positive Högbom components in Jy, with no cyclic shifts or residual add-back."""
     grid = np.arange(-2*HALF,2*HALF+1)*I.DX
     x,y = (np.exp(2j*np.pi*np.outer(freq,grid)) for freq in uv.T)
@@ -98,7 +98,12 @@ def clean(uv,vis,sigma_jy):
     crop = slice(HALF,HALF+width)
     residual = ((y[:,crop].T*vis)@x[:,crop]).real/len(vis)
     image = np.zeros((I.PIX,I.PIX))
-    threshold = STOP_SIGMA*sigma_jy/np.sqrt(len(vis))
+    weight = 0. if phot_jy is None else (sigma_jy/PHOT_SIGMA_JY)**2
+    if phot_jy is not None:
+        # The Fourier response of a total-flux measurement is unity everywhere.
+        beam = (beam*len(vis)+weight)/(len(vis)+weight)
+        residual = (residual*len(vis)+weight*phot_jy)/(len(vis)+weight)
+    threshold = STOP_SIGMA*sigma_jy/np.sqrt(len(vis)+weight)
     for iteration in range(MAX_CLEAN):
         row,col = np.unravel_index(residual.argmax(),residual.shape)
         peak = residual[row,col]

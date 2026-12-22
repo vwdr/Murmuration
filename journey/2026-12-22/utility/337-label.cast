@@ -1,0 +1,8 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-22/utility/337-label", "timestamp": 1797978169}
+[0.0, "o", "2026-12-22T17:22:49.928093-05:00\r\n"]
+[0.0, "o", "$ python -u utility_replay.py\r\n"]
+[0.9295, "o", "116106 arc coast samples 465 MSE 2676.5515929615744\r\n"]
+[1.0964, "o", "116106 arc full samples 484 MSE 3034.7001686156646\r\n"]
+[1.2617, "o", "116106 arc fuel samples 465 MSE 2695.1873612288123\r\n"]
+[7.5501, "o", "Verified all meshes and final maps 484\r\n"]
+[8.3087, "o", "Exit status 0\r\n"]

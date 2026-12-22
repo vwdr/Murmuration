@@ -44,7 +44,7 @@ def render():
            'Two burns',CACHE/'Aperture.mp4',ROOT/'Aperture')
 
 
-def replay(orbit,attitude,counts,spectra,truth,verify,labels,start,controller,master,destination,*,reconstructors=None,limit=MAX_NORM):
+def replay(orbit,attitude,counts,spectra,truth,verify,labels,start,controller,master,destination,*,reconstructors=None,limit=MAX_NORM,sample_label="pair samples"):
     """Track the second flight, comparing synchronized quiet integrations."""
     epoch_sec = D.DT*np.arange(CUT,D.STEPS+1)
     path = CubicHermiteSpline(epoch_sec,orbit[1,:,:,:3],orbit[1,:,:,3:6])
@@ -101,7 +101,7 @@ def replay(orbit,attitude,counts,spectra,truth,verify,labels,start,controller,ma
             text(pen,1530,752,f'0–{limit:.2f}   unit L2',16,GRAY,'mono','rm')
             samples = counts[1,step-1] if step else 0
             stamp(pen,met_sec,f'{controller}    /    8 spacecraft',f'Mesh scale ×{MESH_SCALE:g}    /    Start {start}',
-                  f'{samples} pair samples')
+                  f'{samples} {sample_label}')
             if frame==final_frame:
                 scene.save(destination.with_suffix('.png'))
             video.write(scene.tobytes())

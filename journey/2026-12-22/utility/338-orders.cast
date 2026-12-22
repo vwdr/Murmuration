@@ -1,0 +1,6 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-22/utility/338-orders", "timestamp": 1797978185}
+[0.0, "o", "2026-12-22T17:23:05.583259-05:00\r\n"]
+[0.0, "o", "$ python -u utility_order.py\r\n"]
+[4.3464, "o", "0 1152 fixed 1152 differ 16 risk active 144 risk sensitive 96\r\n"]
+[4.3465, "o", "1 1152 fixed 1152 differ 38 risk active 144 risk sensitive 96\r\n"]
+[4.5251, "o", "Exit status 0\r\n"]

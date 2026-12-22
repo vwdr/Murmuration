@@ -1,0 +1,9 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-22/utility/340-floor", "timestamp": 1797978249}
+[0.0, "o", "2026-12-22T17:24:09.844999-05:00\r\n"]
+[0.0, "o", "$ python -u utility_floor.py\r\n"]
+[17.6706, "o", "{'contrast': 'burns', 'n': 24, 'mean': np.float64(4.805555555555555), 'lo': np.float64(4.375), 'hi': np.float64(5.23628472222222)}\r\n"]
+[17.6719, "o", "{'contrast': 'withdrawn', 'n': 24, 'mean': np.float64(0.0625), 'lo': np.float64(0.020833333333333332), 'hi': np.float64(0.10416666666666667)}\r\n"]
+[17.6733, "o", "{'contrast': 'fuel_g', 'n': 24, 'mean': np.float64(0.32274018129404186), 'lo': np.float64(0.28118674558719187), 'hi': np.float64(0.36862741094287643)}\r\n"]
+[17.6747, "o", "{'contrast': 'coast_gain', 'n': 24, 'mean': np.float64(79.61541171396924), 'lo': np.float64(53.52063748805645), 'hi': np.float64(107.61787343065575)}\r\n"]
+[17.676, "o", "{'contrast': 'serial_gain', 'n': 24, 'mean': np.float64(-0.5014189706254156), 'lo': np.float64(-2.1883898689219454), 'hi': np.float64(0.8687141062073802)}\r\n"]
+[17.8575, "o", "Exit status 0\r\n"]

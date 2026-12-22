@@ -1,0 +1,8 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-22/utility/336-replay", "timestamp": 1797978154}
+[0.0, "o", "2026-12-22T17:22:34.591314-05:00\r\n"]
+[0.0, "o", "$ python -u utility_replay.py\r\n"]
+[0.909, "o", "116106 arc coast samples 465 MSE 2676.5515929615744\r\n"]
+[1.0749, "o", "116106 arc full samples 484 MSE 3034.7001686156646\r\n"]
+[1.2402, "o", "116106 arc science samples 484 MSE 3034.7001686156646\r\n"]
+[7.6918, "o", "Verified all meshes and final maps 484\r\n"]
+[8.4523, "o", "Exit status 0\r\n"]

@@ -72,8 +72,11 @@ Updated 22 December 2026. A check means the listed experiment ran and has eviden
 - [x] Compare positive CLEAN, relative entropy and ridge on two propagated deployments. Check Fourier operators against DUCC.
 - [x] Recover or regenerate the trial archive, record the CLEAN failure and check the rounded means.
 - [x] Cross brightness with morphology and supply the same photometry to CLEAN.
-- [ ] Validate restored images against external software and verify release feasibility before resuming guidance.
+- [ ] Check end-to-end external deconvolution and verify release feasibility before resuming guidance.
 - [x] [Compare time-block selection with fixed ridge and entropy](journey/2026-12-22/inverse/README.md). No clear improvement over fixed entropy.
 - [x] Repeat on unseen morphologies with calibration uncertainty before considering a new scientific reward.
 - [x] [Compare arcs, binary and jet skies under correlated station errors](journey/2026-12-22/reliability/README.md). Test multiscale restoration and bootstrap coverage. Cross-check entropy against eht-imaging operators.
 - [ ] Test entropy uncertainty and model bias from missing frequencies on independent sky families. Keep controller weights frozen.
+- [x] [Measure entropy bias and variance, construct invisible sky pairs and check restoration](journey/2026-12-22/missing/README.md).
+- [x] Compare single-vehicle counterfactual forecasts with realized MSE, coast and a uniform prior.
+- [ ] Test local-only forecasts, fuel penalties and a coast margin on fresh releases before training.

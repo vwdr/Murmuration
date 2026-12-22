@@ -1,0 +1,7 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-22/inverse/287-ducc", "timestamp": 1797941970}
+[0.0, "o", "2026-12-22T07:19:30.943303-05:00\r\n"]
+[0.0, "o", "$ /opt/anaconda3/bin/python validate_ducc.py\r\n"]
+[0.4854, "o", "ducc0 0.42.0\r\n"]
+[0.4855, "o", "forward relative L2 vs direct, DUCC 1.1446891838540023e-13 bilinear 0.0016441743309678946\r\n"]
+[0.4855, "o", "adjoint relative L2 vs direct, DUCC 8.032316690309632e-12 bilinear 0.04263517356900564\r\n"]
+[0.5029, "o", "Exit status 0\r\n"]

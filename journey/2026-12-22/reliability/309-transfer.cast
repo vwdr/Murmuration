@@ -1,0 +1,13 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-22/reliability/309-transfer", "timestamp": 1797975983}
+[0.0, "o", "2026-12-22T16:46:23.428443-05:00\r\n"]
+[0.0, "o", "$ python reliability_transfer.py\r\n"]
+[0.9099, "o", "original arc cutoff 21.65 coverage 0.895\r\n"]
+[0.91, "o", "original binary cutoff 15.71 coverage 0.652\r\n"]
+[0.91, "o", "original jet cutoff 20.83 coverage 0.946\r\n"]
+[0.91, "o", "compact arc cutoff 16.98 coverage 0.942\r\n"]
+[0.91, "o", "compact binary cutoff 14.1 coverage 0.774\r\n"]
+[0.91, "o", "compact jet cutoff 19.19 coverage 0.996\r\n"]
+[0.91, "o", "raw 0.16032847841322603\r\n"]
+[0.91, "o", "calibrated 0.8675295559058183\r\n"]
+[0.91, "o", "halfwidth_ujy 413.4064371308763\r\n"]
+[1.0999, "o", "Exit status 0\r\n"]

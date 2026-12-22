@@ -24,7 +24,7 @@ def measurements(h,seeds,radius,width):
     return signal*phase+I.SIGMA*(thermal[:,0]+1j*thermal[:,1])
 
 
-def packets(h,u,seeds,vis):
+def packets(h,u,seeds,vis,*,with_pairs=False):
     """Route only operational local pairs. Recreate the flight navigation stream."""
     if u.shape[1]!=CUT or h.shape[1]!=CUT+1 or vis.shape[1]!=CUT:
         raise ValueError('Only the completed first stage is admissible')
@@ -45,8 +45,11 @@ def packets(h,u,seeds,vis):
     # Preserve the correlator's canonical orientation for both endpoints.
     b = D.baselines(mid)[batch,step,pairs]
     v = vis[batch,step,pairs]
-    return tuple(np.swapaxes(a,1,2) for a in
+    routed = tuple(np.swapaxes(a,1,2) for a in
                  (np.where(ok[...,None],b,0.),np.where(ok,v,0.),ok))
+    if with_pairs:
+        return (*routed,np.where(ok,pairs,-1).swapaxes(1,2))
+    return routed
 
 
 def infer_local(b,v,ok):

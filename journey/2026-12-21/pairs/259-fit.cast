@@ -1,0 +1,6 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/pairs/259-fit", "timestamp": 1797914226}
+[0.0, "o", "2026-12-21T23:37:06.129444-05:00\r\n"]
+[0.0, "o", "$ python -u pair_credit.py\r\n"]
+[1.7644, "o", "Target 0 pair coefficients [ 0.00105374 -0.00275135  0.00473333]\r\n"]
+[2.0479, "o", "Target 1 pair coefficients [-5.34868014e-05  2.48709650e-03 -2.13354892e-04]\r\n"]
+[2.2481, "o", "Exit status 0\r\n"]

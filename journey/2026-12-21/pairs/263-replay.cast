@@ -1,0 +1,12 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-21/pairs/263-replay", "timestamp": 1797914310}
+[0.0, "o", "2026-12-21T23:38:30.711052-05:00\r\n"]
+[0.0001, "o", "$ python -u pair_movie.py\r\n"]
+[0.9833, "o", "Release 109042 target 0\r\n"]
+[2.4221, "o", "Repeat short 0.7809117617653628\r\n"]
+[2.5249, "o", "Repeat aligned 0.8606728569789688\r\n"]
+[2.6298, "o", "Repeat signal 0.7809117617653628\r\n"]
+[2.8647, "o", "short [] 0.7784778430861152\r\n"]
+[2.9614, "o", "aligned [1] 0.8670064604927562\r\n"]
+[3.0586, "o", "signal [] 0.7784778430861152\r\n"]
+[10.671, "o", "Verified all meshes and final maps 504\r\n"]
+[11.5679, "o", "Exit status 0\r\n"]

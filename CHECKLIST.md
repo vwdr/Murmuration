@@ -66,4 +66,5 @@ Updated 21 December 2026. A check means the listed experiment ran and has eviden
 
 - [x] [Repeat training observations and compare uncertainty gating with count-matched random selection](evidence/risk/README.md).
 - [x] [Test measured local visibility power and interleaved consistency on fresh releases](evidence/visibility/README.md).
-- [ ] Preserve baseline identity in the science utility and test it against a within-vehicle permutation of power across baselines.
+- [x] [Track physical pairs and permute power within each receiver and integration](evidence/pairs/README.md).
+- [ ] Freeze flight paths and isolate reconstruction error from incomplete sampling, sensor noise and inverse-model mismatch.

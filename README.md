@@ -157,3 +157,5 @@ The two-layer edge network computes scalar coefficients from distance, relative 
 [Uncertainty-aware bidding and replication](evidence/risk/README.md) · 21 December 2026
 
 [Local visibility power and noise sensitivity](evidence/visibility/README.md) · 21 December 2026
+
+[Pair identity and survey noise](evidence/pairs/README.md) · 21 December 2026

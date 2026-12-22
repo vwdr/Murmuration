@@ -19,7 +19,6 @@ CACHE = Path('runs/missing')
 REPEATS = 16
 SEEDS = STARTS[:8]
 ATOL_JY = 1e-11
-IDENTITY = np.eye(len(AXIS_PIX)**2)
 
 
 def dictionary():
@@ -40,8 +39,9 @@ def information(matrix):
 def posterior(gram,flux):
     """Inverse curvature in Jy², scaled to avoid division by faint components."""
     scale = np.sqrt(flux/ENTROPY_PER_JY)
-    factor = cho_factor(IDENTITY+scale[:,None]*gram*scale)
-    return scale[:,None]*cho_solve(factor,IDENTITY)*scale
+    identity = np.eye(len(flux))
+    factor = cho_factor(identity+scale[:,None]*gram*scale)
+    return scale[:,None]*cho_solve(factor,identity)*scale
 
 
 def estimate(matrix,vis,phot):

@@ -1,0 +1,6 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-22/utility/329-flights", "timestamp": 1797977911}
+[0.0, "o", "2026-12-22T17:18:31.808515-05:00\r\n"]
+[0.0001, "o", "$ python -u utility_releases.py\r\n"]
+[2.7229, "o", "original minimum gap m 147.16047903198506 violations 0\r\n"]
+[3.3842, "o", "compact minimum gap m 135.7958923651401 violations 0\r\n"]
+[3.6286, "o", "Exit status 0\r\n"]

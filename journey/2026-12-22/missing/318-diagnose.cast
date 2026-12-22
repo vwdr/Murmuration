@@ -1,0 +1,13 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-22/missing/318-diagnose", "timestamp": 1797976518}
+[0.0, "o", "2026-12-22T16:55:18.050744-05:00\r\n"]
+[0.0, "o", "$ python -u missing_modes.py\r\n"]
+[0.8573, "o", "115000 original residual fraction 2.4668228696943377e-08 maximum constraint 2.0949418058812984e-13\r\n"]
+[0.8794, "o", "Traceback (most recent call last):\r\n"]
+[0.8795, "o", "  File \"/private/tmp/Murmuration.g2y65HVE/missing_modes.py\", line 60, in <module>\r\n"]
+[0.8795, "o", "    run()\r\n"]
+[0.8795, "o", "    ~~~^^\r\n"]
+[0.8795, "o", "  File \"/private/tmp/Murmuration.g2y65HVE/missing_modes.py\", line 49, in run\r\n"]
+[0.8795, "o", "    assert abs(matched).max()<NULL_TOL_JY\r\n"]
+[0.8795, "o", "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n"]
+[0.8795, "o", "AssertionError\r\n"]
+[1.0725, "o", "Exit status 1\r\n"]

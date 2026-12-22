@@ -1,0 +1,12 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-22/missing/317-modes", "timestamp": 1797976506}
+[0.0, "o", "2026-12-22T16:55:06.459876-05:00\r\n"]
+[0.0, "o", "$ python -u missing_modes.py\r\n"]
+[0.9248, "o", "Traceback (most recent call last):\r\n"]
+[0.9249, "o", "  File \"/private/tmp/Murmuration.g2y65HVE/missing_modes.py\", line 59, in <module>\r\n"]
+[0.9249, "o", "    run()\r\n"]
+[0.9249, "o", "    ~~~^^\r\n"]
+[0.9249, "o", "  File \"/private/tmp/Murmuration.g2y65HVE/missing_modes.py\", line 48, in run\r\n"]
+[0.9249, "o", "    assert abs(matched).max()<NULL_TOL_JY\r\n"]
+[0.925, "o", "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n"]
+[0.925, "o", "AssertionError\r\n"]
+[1.1349, "o", "Exit status 1\r\n"]

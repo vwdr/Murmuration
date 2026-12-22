@@ -1,0 +1,10 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-22/missing/322-restore", "timestamp": 1797976572}
+[0.0, "o", "2026-12-22T16:56:12.604929-05:00\r\n"]
+[0.0001, "o", "$ /opt/anaconda3/bin/python -u validate_restoration.py\r\n"]
+[1.4148, "o", "check-compact-arc 0.2281018550642214\r\n"]
+[1.4149, "o", "Traceback (most recent call last):\r\n"]
+[1.415, "o", "  File \"/private/tmp/Murmuration.g2y65HVE/validate_restoration.py\", line 60, in <module>\r\n"]
+[1.415, "o", "    assert relative<LIMIT\r\n"]
+[1.415, "o", "           ^^^^^^^^^^^^^^\r\n"]
+[1.415, "o", "AssertionError\r\n"]
+[1.4739, "o", "Exit status 1\r\n"]

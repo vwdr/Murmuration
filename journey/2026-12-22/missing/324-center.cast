@@ -1,0 +1,10 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-22/missing/324-center", "timestamp": 1797976595}
+[0.0, "o", "2026-12-22T16:56:35.822285-05:00\r\n"]
+[0.0001, "o", "$ /opt/anaconda3/bin/python -u validate_restoration.py\r\n"]
+[0.5389, "o", "check-compact-arc 4.963295806019374e-14\r\n"]
+[0.5931, "o", "check-compact-binary 3.93696663178106e-14\r\n"]
+[0.6506, "o", "check-compact-jet 3.694222194987186e-14\r\n"]
+[0.6905, "o", "check-original-arc 8.476460031852478e-14\r\n"]
+[0.7317, "o", "check-original-binary 7.708510873604019e-14\r\n"]
+[0.7719, "o", "check-original-jet 8.789435572430778e-14\r\n"]
+[0.8266, "o", "Exit status 0\r\n"]

@@ -1,0 +1,13 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-22/missing/323-beam", "timestamp": 1797976588}
+[0.0, "o", "2026-12-22T16:56:28.273385-05:00\r\n"]
+[0.0, "o", "$ /opt/anaconda3/bin/python -u runs/missing/diagnose.py\r\n"]
+[0.4259, "o", "radius, ratio, kernel difference 8.827612687021993 1.3079371552339591 1.1102230246251565e-16\r\n"]
+[0.426, "o", "cov [[18.13958168  4.43931338]\r\n"]
+[0.4261, "o", " [ 4.43931338 16.26595349]] peak 1.0 0.1590614634356392\r\n"]
+[0.4365, "o", "check-compact-arc 0.2281018550642214\r\n"]
+[0.4366, "o", "Traceback (most recent call last):\r\n"]
+[0.4367, "o", "  File \"/private/tmp/Murmuration.g2y65HVE/runs/missing/diagnose.py\", line 66, in <module>\r\n"]
+[0.4367, "o", "    assert relative<LIMIT\r\n"]
+[0.4367, "o", "           ^^^^^^^^^^^^^^\r\n"]
+[0.4367, "o", "AssertionError\r\n"]
+[0.491, "o", "Exit status 1\r\n"]

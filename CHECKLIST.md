@@ -79,4 +79,6 @@ Updated 22 December 2026. A check means the listed experiment ran and has eviden
 - [ ] Test entropy uncertainty and model bias from missing frequencies on independent sky families. Keep controller weights frozen.
 - [x] [Measure entropy bias and variance, construct invisible sky pairs and check restoration](journey/2026-12-22/missing/README.md).
 - [x] Compare single-vehicle counterfactual forecasts with realized MSE, coast and a uniform prior.
-- [ ] Test local-only forecasts, fuel penalties and a coast margin on fresh releases before training.
+- [x] Test local-only forecasts, fuel penalties and a coast margin on fresh releases before training.
+- [x] [Audit one-hop overlap, scientific thresholds, collective error and bid convergence](journey/2026-12-22/utility/README.md).
+- [ ] Compare science and overlap under matched propellant, update links within rounds, and estimate marginal peer value. Keep learned weights frozen.

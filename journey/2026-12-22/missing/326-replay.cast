@@ -1,0 +1,6 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-22/missing/326-replay", "timestamp": 1797976668}
+[0.0, "o", "2026-12-22T16:57:48.207281-05:00\r\n"]
+[0.0001, "o", "$ python -u missing_movie.py\r\n"]
+[1.1374, "o", "max visibility difference Jy 5.251580583262979e-17\r\n"]
+[8.0962, "o", "Verified all meshes and final maps 504\r\n"]
+[8.9213, "o", "Exit status 0\r\n"]

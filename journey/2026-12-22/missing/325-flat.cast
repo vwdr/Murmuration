@@ -1,0 +1,6 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-22/missing/325-flat", "timestamp": 1797976618}
+[0.0, "o", "2026-12-22T16:56:58.332779-05:00\r\n"]
+[0.0, "o", "$ python -u missing_flat.py\r\n"]
+[3.6273, "o", "{'contrast': 'original', 'n': 24, 'mean': np.float64(2.0753433091031916), 'lo': np.float64(-5.5931735296090075), 'hi': np.float64(9.948968571163082)}\r\n"]
+[5.9717, "o", "{'contrast': 'compact', 'n': 24, 'mean': np.float64(1.7874774074393762), 'lo': np.float64(0.4084221454003333), 'hi': np.float64(3.5537639467524587)}\r\n"]
+[6.2082, "o", "Exit status 0\r\n"]

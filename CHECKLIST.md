@@ -67,4 +67,5 @@ Updated 21 December 2026. A check means the listed experiment ran and has eviden
 - [x] [Repeat training observations and compare uncertainty gating with count-matched random selection](evidence/risk/README.md).
 - [x] [Test measured local visibility power and interleaved consistency on fresh releases](evidence/visibility/README.md).
 - [x] [Track physical pairs and permute power within each receiver and integration](evidence/pairs/README.md).
-- [ ] Freeze flight paths and isolate reconstruction error from incomplete sampling, sensor noise and inverse-model mismatch.
+- [x] [Freeze flights and isolate sampling, noise and inverse-model error](evidence/imaging/README.md).
+- [ ] Test an independent total-flux measurement and noise-dependent regularization on fresh sources before changing guidance.

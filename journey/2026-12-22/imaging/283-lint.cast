@@ -1,0 +1,5 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-22/imaging/283-lint", "timestamp": 1797940562}
+[0.0, "o", "2026-12-22T06:56:02.335630-05:00\r\n"]
+[0.0, "o", "$ ruff check imaging_audit.py imaging_controls.py imaging_figure.py imaging_floor.py imaging_held.py imaging_movie.py imaging_report.py imaging_solver.py imaging_validation.py planning_movie.py test_imaging.py\r\n"]
+[0.009, "o", "All checks passed!\r\n"]
+[0.0096, "o", "Exit status 0\r\n"]

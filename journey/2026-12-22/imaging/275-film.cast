@@ -1,0 +1,6 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-22/imaging/275-film", "timestamp": 1797940465}
+[0.0, "o", "2026-12-22T06:54:25.813900-05:00\r\n"]
+[0.0, "o", "$ python -u imaging_movie.py\r\n"]
+[0.7987, "o", "Release 113012 target 1 fluxes (Jy) [0.7894706596024352, 2.6720619979613316, 0.2831784933952036]\r\n"]
+[7.6673, "o", "Verified all meshes and final maps 504\r\n"]
+[8.4421, "o", "Exit status 0\r\n"]

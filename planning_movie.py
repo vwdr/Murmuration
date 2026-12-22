@@ -44,13 +44,15 @@ def render():
            'Two burns',CACHE/'Aperture.mp4',ROOT/'Aperture')
 
 
-def replay(orbit,attitude,counts,spectra,truth,verify,labels,start,controller,master,destination):
+def replay(orbit,attitude,counts,spectra,truth,verify,labels,start,controller,master,destination,*,reconstructors=None):
     """Track the second flight, comparing synchronized quiet integrations."""
     epoch_sec = D.DT*np.arange(CUT,D.STEPS+1)
     path = CubicHermiteSpline(epoch_sec,orbit[1,:,:,:3],orbit[1,:,:,3:6])
     rotations = [Slerp(epoch_sec,Rotation.from_quat(attitude[1,:,i,[1,2,3,0]].T))
                  for i in range(D.N)]
     tiles = [sky_tile(truth)]+[Image.new('RGB',(SIDE_PX,SIDE_PX),INK) for _ in spectra]
+    if reconstructors is None:
+        reconstructors = [reconstruct]*len(spectra)
     final_frame = FRAMES_PER_STEP*(D.STEPS-CUT)
     vertices = geometry(False)[0]*MESH_SCALE
     encoder = subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24',
@@ -64,7 +66,7 @@ def replay(orbit,attitude,counts,spectra,truth,verify,labels,start,controller,ma
             if frame==elapsed and step and elapsed%FRAMES_PER_STEP==0 and SCIENCE[CUT+step-1] and counts[1,step-1]:
                 for j,(uv,vis) in enumerate(spectra):
                     end = counts[j,step-1]
-                    estimate = restored(reconstruct(uv[:end],vis[:end]))
+                    estimate = restored(reconstructors[j](uv[:end],vis[:end]))
                     tiles[j+1] = sky_tile(estimate)
                     if frame==final_frame:
                         verify(j,estimate)

@@ -1,0 +1,6 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-22/imaging/274-floor", "timestamp": 1797940438}
+[0.0, "o", "2026-12-22T06:53:58.583772-05:00\r\n"]
+[0.0, "o", "$ python -u imaging_floor.py\r\n"]
+[0.8537, "o", "Best representable errors [0.025375521458019613, 0.12916909453165168]\r\n"]
+[2.6523, "o", "Mean matched error 0.47362945062657175\r\n"]
+[2.8109, "o", "Exit status 0\r\n"]

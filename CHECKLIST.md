@@ -70,6 +70,8 @@ Updated 22 December 2026. A check means the listed experiment ran and has eviden
 - [x] [Freeze flights and isolate sampling, noise and inverse-model error](evidence/imaging/README.md).
 - [x] [Test independent synthetic photometry and noise-scaled ridge on fresh skies](journey/2026-12-22/inverse/README.md).
 - [x] Compare positive CLEAN, relative entropy and ridge on two propagated deployments. Check Fourier operators against DUCC.
-- [ ] Recover or regenerate the trial archive, record the CLEAN failure and check the rounded means.
-- [ ] Cross brightness with morphology and supply the same photometry to CLEAN.
+- [x] Recover or regenerate the trial archive, record the CLEAN failure and check the rounded means.
+- [x] Cross brightness with morphology and supply the same photometry to CLEAN.
 - [ ] Validate restored images against external software and verify release feasibility before resuming guidance.
+- [x] [Compare time-block selection with fixed ridge and entropy](journey/2026-12-22/inverse/README.md). No clear improvement over fixed entropy.
+- [ ] Repeat on unseen morphologies with calibration uncertainty before considering a new scientific reward.

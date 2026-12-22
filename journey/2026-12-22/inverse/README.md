@@ -52,3 +52,38 @@ python inverse_study.py
 ```
 
 Check regenerated means against the rounded table before using this run for training. The next experiment must hold morphology fixed while swapping only total brightness and preserve the noise draws. Test the zero-spacing term in CLEAN by adding its inverse-variance weighted constant to both the beam and dirty map before normalizing the beam peak. Compare to a standard restored CLEAN implementation using identical weights, masks, beams and residual units. Guidance stays frozen.
+
+## 15:34–15:37 ET · Recovery and follow-up
+
+The temporary Murmuration checkout survived. After the default workspace failed to launch, I selected the Mac's supported zsh shell and opened the existing checkout directly. Its study source matched the repository. [Recovery](290-archive.cast) checked all 2,880 unique trial keys and all 40 published means to absolute tolerance 5.001e−6. [Original run](288-bench.cast) · [Raw trials](../../../evidence/inverse/trials.csv) · [Intervals](../../../evidence/inverse/intervals.csv).
+
+### Why the experiment changed
+
+1. The first CLEAN comparison omitted the separate flux measurement. Give its dirty image a constant term wF and its beam a constant w, where w = (σvis/σF)². Start with unnormalized sums and divide both by N+w. Stop at 2σvis/√(N+w). A point-source regression test compares this update with four explicit zero spacings at a noise ratio of two. This remains positive component-only CLEAN.
+2. Brightness and morphology were coupled. Multiply the noise-free signal by the new flux ratio, shift photometry by the flux difference and reuse the original gain, phase, thermal noise and photometer residual. Cross 120 and 190 mJy with each morphology. Reproduce all 864 overlapping original solver scores to 1e−9. The Einstein angle and Gaussian width still change together.
+3. Repeated baselines in an integration share station errors. Hold out three contiguous blocks in turn, assigning a complete integration to one fold. For each candidate fit on the other blocks plus photometry and predict measured complex visibilities at the withheld midpoint coordinates. Minimize pooled complex squared residual in Jy². Only after selection, look up full-observation image scores. The choice uses no reference image. This is retrospective evaluation on familiar releases.
+
+### Mean normalized shape errors
+
+[Brightness swap](291-swap.cast) · [Draws](../../../evidence/inverse/cross.csv) · [Paired 95% intervals](../../../evidence/inverse/cross_intervals.csv). Ridge and entropy include photometry.
+
+| Release | Einstein angle (arcsec) | Flux (mJy) | Ridge | Entropy | CLEAN + flux | CLEAN |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 0.66 | 120 | .7842 | .8045 | .9165 | 1.0129 |
+| Original | 0.66 | 190 | .6987 | .7139 | .8126 | .9153 |
+| Original | 0.47 | 120 | .7800 | .7689 | .8446 | .8657 |
+| Original | 0.47 | 190 | .7070 | .6628 | .7105 | .7418 |
+| Compact | 0.66 | 120 | .5890 | .6105 | .7283 | .8678 |
+| Compact | 0.66 | 190 | .4987 | .4924 | .5818 | .7122 |
+| Compact | 0.47 | 120 | .5220 | .5057 | .5623 | .6317 |
+| Compact | 0.47 | 190 | .4608 | .4034 | .4270 | .4874 |
+
+The original deployment favored ridge for the extended morphology at both fluxes. Entropy won on the smaller morphology at both fluxes in both deployments. On the compact bright extended sky, entropy minus ridge was −0.0063 with interval [−0.0150, +0.0027]. Do not use a hard size threshold. Photometry helped CLEAN in all eight cell means.
+
+[Selection run](292-blocks.cast) · [Predictions](../../../evidence/inverse/selection.csv) · [Release bootstrap](../../../evidence/inverse/selection_intervals.csv). Across 576 choices the selector picked the better image 360 times versus 309 for fixed entropy. Mean errors were 0.63006 for fixed ridge, 0.62024 for fixed entropy, 0.61921 for selection and 0.60801 for a truth-assisted choice. Selected minus fixed entropy was −0.00104, 95% paired interval [−0.00406, +0.00195]. Resample the 24 releases together across all paired conditions, 10,000 replicates. No clear gain over fixed entropy. Keep RL frozen. Test with fresh geometries, independent skies and explicit calibration uncertainty before relying on selection.
+
+### Evidence and failures
+
+- [Replay](../../../evidence/inverse/Inverse.mp4) · [Frame](../../../evidence/inverse/Inverse.png) · [Checks](289-replay.cast). Release 114007, draw 0, 504 samples. This intentionally shows the original unconstrained CLEAN failure. The two Gaussian estimators use photometry. Mesh scale ×13. All final tiles were checked against recomputed maps.
+- [Failed suite](293-suite.cast) · [Terminal frame](Fixtures.png) · [Transcript replay](Fixtures.mp4) · [Corrected suite](294-suite.cast). Two new fixtures passed None in place of a command array and a visibility vector. The calls failed before reaching the checks. Supply shaped arrays, leaving estimator logic unchanged. All 113 tests passed. The terminal images were rendered from the recorded output, with the checkout prefix shortened.
+- Reproduction after the initial run uses inverse_recovery.py, inverse_movie.py, inverse_cross.py, inverse_select.py in that order, then python -m unittest discover. The replay requires FFmpeg.

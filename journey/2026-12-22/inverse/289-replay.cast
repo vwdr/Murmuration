@@ -1,0 +1,6 @@
+{"version": 2, "width": 110, "height": 32, "title": "2026-12-22/inverse/289-replay", "timestamp": 1797971681}
+[0.0, "o", "2026-12-22T15:34:41.139347-05:00\r\n"]
+[0.0, "o", "$ python -u inverse_movie.py\r\n"]
+[1.2846, "o", "114007 original 0 0 L2 [0.82305956 0.90574633 1.27832142]\r\n"]
+[7.5506, "o", "Verified all meshes and final maps 504\r\n"]
+[8.3634, "o", "Exit status 0\r\n"]

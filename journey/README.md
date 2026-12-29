@@ -20,7 +20,7 @@ Keep failures here, separate from validated results. For future work, run a name
 
 ## 00 · Wrong first deliverable
 
-The original browser demo used a shared maneuver table, normalized motion and an invented ring. The user wanted a research simulation built around imitation and decentralized control. Archived the demo intact in archive/browser. The old and new scores are incommensurate. The original CLI could not reach GitHub, root-level Git initialization was denied and browser preview was blocked. Those events predate recording. The nested checkout and authenticated connector enabled private synchronization.
+The original browser demo used a shared maneuver table, normalized motion and an invented ring. Archived the demo intact in archive/browser. The old and new scores are incommensurate. The original CLI could not reach GitHub, root-level Git initialization was denied and browser preview was blocked. Those events predate recording. The nested checkout and authenticated connector enabled private synchronization.
 
 ## 01 · Environment confusion
 
@@ -45,3 +45,22 @@ Recreate the time recording with `python replay.py --seed 20004 --models expert 
 ## 05 · Remaining defect
 
 Cold RL violated the 100 m threshold on start 30012 for all three seeds. Drift violated it on two starts. The survey reward improved images at higher fuel cost and lower margins. The closest survey run was survey22, start 30024 (recording 015). No safety guarantee follows. Before promoting a controller, test noisy sensing, actuator constraints, held-out skies and stronger analytical surveying baselines. Do not judge success from cumulative utility alone.
+
+## 29 December 2026 · Can the highest bid pick the most useful burn?
+
+Run `python utility_top_bid.py` from the project root with NumPy and Matplotlib.
+It writes ranking.csv and figure4.png in the working directory. This is a retrospective
+analysis of [archived commands](../evidence/utility/), with no controller changes.
+
+The first eligibility check failed. One scene offered just one positive bid.
+It belongs in the count of 259 harmful proposals out of 700, but provides no ranking
+choice. Requiring two or more leaves 143 scenes. The corrected table matches all
+143 archived comparisons. Top bids picked a best burn in 25.2% of these scenes
+versus 22.9% for a uniform draw. Tied top scores share credit.
+
+For the image error contrasts, average scenes within each of 24 releases before
+resampling releases. Withdrawing the top bid cost 1.37 (μJy/pixel)² more on average
+than withdrawing a uniform positive bid (95% interval −4.66 to 7.26). The interval
+includes zero. The withdrawal includes the guard response. In 21 of the 33 losses
+against coasting, the guided flight had no override. Test the information available
+to each bidder on identical candidate plans before attributing failures to the guard.
